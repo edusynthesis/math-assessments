@@ -354,7 +354,7 @@ const grade=p=>{for(const[g,b]of BOUND)if(p>=b)return String(g);return'U'};
 
 /* ---------- state ---------- */
 // Web app address of the 'GCSE attempts store' Apps Script (full attempts for the tutor view).
-const ATTEMPTS_ENDPOINT='';
+const ATTEMPTS_ENDPOINT='https://script.google.com/macros/s/AKfycbw81csab5ubChwEYxiR3wCApJItZf_qcA987i7p8HmLJAK07QMw5PCJwv5zRE-qw8h4eg/exec';
 let tutor=false;
 const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbw9L4eW2DEioBLEVDY8fxSjkOZkd9P3DdSjdDO0adCRi-TfA8zPWes3W97bXf2ZLuAF/exec';
 let S={view:'start',test:null,ans:{},start:0,student:'',sel:TOPICS.map(t=>t.k),last:null};
