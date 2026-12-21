@@ -101,6 +101,11 @@ label.f{display:block;font-weight:600;margin:0 0 6px}
 .res.ok{background:var(--okbg);border:2px solid var(--ok)}
 .res.no{background:var(--badbg);border:2px solid var(--red)}
 .tag{border:1.5px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px}
+section.cover{background:#0A0A0A;color:#fff;border-radius:16px;padding:20px 22px;margin:0 0 18px}
+section.cover h2{color:#fff;font-size:26px;margin:4px 0 14px}section.cover h3{color:#fff;font:600 16px Inter,sans-serif;margin:14px 0 4px}section.cover ul{margin:0;padding-left:20px;color:#e6e6e6}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cgrid div{border:1.5px solid #8a8a8a;border-radius:10px;padding:8px 12px}.cgrid span{display:block;font-size:12px;color:#cfcfcf}.cgrid b{font-size:16px}
+.sech{border-top:4px solid var(--red);margin:26px 0 14px;padding-top:10px}.sech h2{margin:0 0 4px;font-size:24px}.sech p{margin:0;color:var(--mute)}
+.q .qn{color:var(--ink);font-weight:700}.tot{text-align:right;font-weight:600;font-size:14px;margin:10px 0 0}
 #confirm{display:none;margin:14px 0;padding:14px;border:2px solid var(--red);border-radius:12px}
 </style>
 <section id="v-test" hidden>
@@ -506,11 +511,23 @@ TOPICS.push(
  {k:'stats',n:'Averages, spread and scatter graphs',s:'Statistics'});
 for(const t of TOPICS)TN[t.k]=t;
 
+// 1 = needs a calculator (goes in Section B), 0 = non-calculator (Section A). One flag per generator, in order.
+const CALC={hist:[0,0,1,0],surd:[0,0,0,0,0],sform:[0,1,0,1],alg:[0,0,1,0],pct:[1,1,1],prob:[0,1,0,1],trig:[1,1,1,1,1],graph:[1,0,1,0],sim:[0,0,0],circ:[0,0,0,1],coord:[0,0,0,0],nfdp:[0,0,0],ratio:[0,1,1,1],afrac:[0,0,0],eqn:[0,0,0],ineq:[0,0,0],seq:[0,0,1],func:[0,0,0,0],proof:[0,0],angle:[0,0,0],rtrig:[1,1,0,1],mens:[0,0,1,1,0],vec:[0,1,0],trans:[0,0,0],venn:[0,0,0],stats:[1,1,0,0]};
 function build(keys){
- const gap=keys.length===GAP.length&&GAP.every(k=>keys.includes(k));const per=keys.length===TOPICS.length?1:gap?2:Math.max(1,Math.min(6,Math.round(12/keys.length)));const qs=[];
- for(const k of keys){const gens=shuf(G[k]);for(let i=0;i<per;i++){let q;for(let t=0;t<5;t++){try{q=gens[i%gens.length]();break}catch(e){}}if(q)qs.push(q)}}
+ const gap=keys.length===GAP.length&&GAP.every(k=>keys.includes(k));const per=keys.length===TOPICS.length?1:gap?2:Math.max(1,Math.min(6,Math.round(12/keys.length)));
+ const qs=[],capA=Math.ceil(keys.length*per*.52);let nA=0;
+ const onlyA=k=>(CALC[k]||[0]).every(f=>!f),ks=[...shuf(keys.filter(onlyA)),...shuf(keys.filter(k=>!onlyA(k)))];
+ for(const k of ks){const idx=shuf(G[k].map((_,i)=>i)),fl=CALC[k]||[];
+  for(let i=0;i<per;i++){let gi=idx[i%idx.length];
+   if(!fl[gi]&&nA>=capA){const c=idx.find(j=>fl[j]);if(c!==undefined)gi=c}
+   let q;for(let t=0;t<5;t++){try{q=G[k][gi]();break}catch(e){}}
+   if(q){q.sec=fl[gi]?'B':'A';if(q.sec==='A')nA++;qs.push(q)}}}
+ const ord=t=>TOPICS.findIndex(x=>x.k===t);
+ qs.sort((a,b)=>(a.sec<b.sec?-1:a.sec>b.sec?1:0)||a.marks-b.marks||ord(a.topic)-ord(b.topic));
  return qs.map((q,i)=>({...q,id:'q'+i}));
 }
+const SECT={A:['Section A: Non-calculator','You must not use a calculator in this section.'],B:['Section B: Calculator','You may use a calculator in this section.']};
+const secHead=(sec,n,m)=>`<div class="sech"><h2>${SECT[sec][0]}</h2><p>${SECT[sec][1]} ${n} question${n===1?'':'s'}, ${m} marks.</p></div>`;
 
 /* ---------- marking ---------- */
 function num(s){s=String(s).replace(/−/g,'-').replace(/[^0-9.\/\-]/g,'');const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return +m[1]/ +m[2];return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
@@ -552,21 +569,28 @@ function renderStart(){
 }
 
 function renderTest(){
- const t=S.test;$('tname').textContent=(S.student||'Student')+' · '+t.length+' questions';
- $('qs').innerHTML=t.map((q,i)=>`<article class="q" id="${q.id}"><h3><span>Q${i+1}</span><span class="tag">${TN[q.topic].n}</span><span>${q.marks} mark${q.marks>1?'s':''}</span></h3><div class="tx">${q.text}</div>${
+ const t=S.test,T=t.reduce((a,q)=>a+q.marks,0),cnt=sec=>t.filter(q=>(q.sec||'A')===sec),mk=a=>a.reduce((x,q)=>x+q.marks,0);
+ $('tname').textContent=(S.student||'Student')+' · '+t.length+' questions';
+ let prev='',h=`<section class="cover"><p class="small" style="margin:0;color:#cfcfcf">EDUsynthesis practice paper</p><h2>GCSE Mathematics, Higher Tier</h2>
+  <div class="cgrid"><div><span>Candidate</span><b>${esc(S.student)}</b></div><div><span>Date</span><b>${new Date(S.start).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</b></div><div><span>Total marks</span><b>${T}</b></div><div><span>Suggested time</span><b>${Math.max(20,Math.round(T*1.1/5)*5)} minutes</b></div></div>
+  <h3>Instructions</h3><ul><li>Answer <b>all</b> questions.</li>${cnt('A').length?'<li><b>Section A</b>: you must <b>not</b> use a calculator.</li>':''}${cnt('B').length?'<li><b>Section B</b>: you may use a calculator.</li>':''}<li>Work on paper and show your method; only the final answer you enter here is marked.</li><li>Give answers to the accuracy asked for. If none is given, give exact values or 3 significant figures.</li><li>Diagrams are not accurately drawn unless stated.</li></ul>
+  <h3>Information</h3><ul><li>The marks for each question are shown next to it.</li><li>Questions in each section get harder as you go.</li></ul></section>`;
+ t.forEach((q,i)=>{const sc=q.sec||'A';if(sc!==prev){h+=secHead(sc,cnt(sc).length,mk(cnt(sc)));prev=sc}
+  h+=`<article class="q" id="${q.id}"><h3><span class="qn">Question ${i+1}</span></h3><div class="tx">${q.text}</div>${
   q.kind==='mc'?`<div class="opts" role="group">${q.choices.map((c,j)=>`<button data-q="${q.id}" data-c="${j}" aria-pressed="${S.ans[q.id]===j}">${c}</button>`).join('')}</div>`
-  :`<div class="ans"><input id="in-${q.id}" data-q="${q.id}" inputmode="decimal" autocomplete="off" aria-label="Answer to question ${i+1}" value="${esc(S.ans[q.id]??'')}" placeholder="${q.kind==='frac'?'e.g. 5/12':'Your answer'}"><button class="key" data-k="−" data-q="${q.id}" aria-label="Insert minus">−</button><button class="key" data-k="/" data-q="${q.id}" aria-label="Insert fraction slash">/</button><button class="key" data-k="." data-q="${q.id}" aria-label="Insert decimal point">.</button></div>`}</article>`).join('');
- progress();
+  :`<div class="ans"><input id="in-${q.id}" data-q="${q.id}" inputmode="decimal" autocomplete="off" aria-label="Answer to question ${i+1}" value="${esc(S.ans[q.id]??'')}" placeholder="${q.kind==='frac'?'e.g. 5/12':'Your answer'}"><button class="key" data-k="−" data-q="${q.id}" aria-label="Insert minus">−</button><button class="key" data-k="/" data-q="${q.id}" aria-label="Insert fraction slash">/</button><button class="key" data-k="." data-q="${q.id}" aria-label="Insert decimal point">.</button></div>`}<p class="tot">(Total for Question ${i+1} is ${q.marks} mark${q.marks>1?'s':''})</p></article>`});
+ h+=`<p class="tot" style="text-align:center;font-size:16px;margin:18px 0">TOTAL FOR PAPER IS ${T} MARKS</p>`;
+ $('qs').innerHTML=h;progress();
 }
 function progress(){const n=S.test.filter(q=>S.ans[q.id]!==undefined&&S.ans[q.id]!=='').length;$('answered').textContent=`${n} of ${S.test.length} answered`;$('meter').style.width=(100*n/S.test.length)+'%'}
 
 function results(a,qs){ // a = record; qs = live questions (optional)
  const tops=Object.entries(a.topics).map(([k,v])=>({k,...v,p:Math.round(100*v.s/v.t)}));
  return `<div class="banner"><div class="big">${a.pct}%</div><div><h2 style="margin:0 0 6px;color:#fff;font-size:26px">${esc(a.student)} · ${a.score} / ${a.total} marks</h2>
-  <p>Predicted grade ${esc(a.grade)} on the November boundaries · ${a.pct>=95?'Target of 95% reached':'Target 95%: '+(95-a.pct)+' percentage points to go'}</p><p>${fmtDate(a.submittedAt)} · ${a.mins} min</p></div></div>
+  <p>Predicted grade ${esc(a.grade)} on the November boundaries · ${a.pct>=95?'Target of 95% reached':'Target 95%: '+(95-a.pct)+' percentage points to go'}</p>${a.sections?`<p>${Object.entries(a.sections).sort().map(([k,v])=>`Section ${k} (${k==='A'?'non-calculator':'calculator'}): ${v.s}/${v.t}`).join(' · ')}</p>`:''}<p>${fmtDate(a.submittedAt)} · ${a.mins} min</p></div></div>
   <div class="row" style="margin-bottom:8px"><button class="primary" data-pdf="${esc(a.id||'')}">Download report (PDF)</button><button data-new="1">New assessment</button></div>
   <h2>By topic</h2><div class="bars">${tops.map(t=>`<div class="bar"><span>${TN[t.k]?.n||esc(t.k)} <span class="small">(${t.s}/${t.t})</span></span><span class="tk"><i style="width:${t.p}%;background:${t.p>=95?'var(--ok)':t.p>=60?'var(--ink)':'var(--red)'}"></i></span><strong>${t.p}%</strong></div>`).join('')}</div>
-  <h2>Question review</h2>${a.items.map((it,i)=>{const q=qs?.[i];return`<article class="q"><h3><span>Q${i+1}</span><span class="tag">${TN[it.t]?.n||''}</span><span>${it.s} / ${it.m}</span></h3><div class="tx">${q?q.text:esc(it.q)}</div>
+  <h2>Question review</h2>${a.items.map((it,i)=>{const q=qs?.[i],hd=it.sec&&it.sec!==a.items[i-1]?.sec?`<div class="sech"><h2>${SECT[it.sec][0]}</h2></div>`:'';return hd+`<article class="q"><h3><span class="qn">Question ${i+1}</span><span class="tag">${TN[it.t]?.n||''}</span><span>${it.s} / ${it.m}</span></h3><div class="tx">${q?q.text:esc(it.q)}</div>
   <div class="res ${it.s===it.m?'ok':'no'}"><strong>${it.s===it.m?'Correct':it.s>0?'Part marks':'Not correct'}.</strong> Your answer: ${esc(it.a||'(blank)')} · Correct answer: ${q?q.show:esc(it.c)}<br><span class="small" style="color:inherit">Method: ${q?q.work:esc(it.w)}</span></div></article>`}).join('')}`;
 }
 
@@ -616,8 +640,9 @@ function askSubmit(){const left=S.test.filter(q=>S.ans[q.id]===undefined||S.ans[
 async function submit(){
  $('confirm').style.display='none';clearInterval(clock);const qs=S.test;let score=0,total=0;const topics={},items=[];
  for(const q of qs){const g=S.ans[q.id],s=mark(q,g);score+=s;total+=q.marks;(topics[q.topic]??={s:0,t:0});topics[q.topic].s+=s;topics[q.topic].t+=q.marks;
-  items.push({t:q.topic,q:plain(q.text),a:q.kind==='mc'?(g===undefined?'':plain(q.choices[g])):String(g??''),c:plain(q.show),w:plain(q.work),s,m:q.marks})}
- const pct=Math.round(100*score/total),rec={student:S.student,mode:S.mode||'daily',submittedAt:Date.now(),mins:Math.max(1,Math.round((Date.now()-S.start)/60000)),score,total,pct,grade:grade(pct),topics,items};
+  items.push({sec:q.sec||'A',t:q.topic,q:plain(q.text),a:q.kind==='mc'?(g===undefined?'':plain(q.choices[g])):String(g??''),c:plain(q.show),w:plain(q.work),s,m:q.marks})}
+ const sections={};for(const q of qs){const sc=q.sec||'A';(sections[sc]??={s:0,t:0});sections[sc].t+=q.marks;sections[sc].s+=mark(q,S.ans[q.id])}
+ const pct=Math.round(100*score/total),rec={sections,student:S.student,mode:S.mode||'daily',submittedAt:Date.now(),mins:Math.max(1,Math.round((Date.now()-S.start)/60000)),score,total,pct,grade:grade(pct),topics,items};
  rec.id=await save(rec);S.last={rec,qs};S.test=null;S.ans={};lsSet('inprogress',null);showResult(rec,qs);
 }
 function showResult(rec,qs){show('result');$('v-result').innerHTML=results(rec,qs)}
@@ -640,7 +665,7 @@ async function save(rec){
 function mergeLocal(list){const loc=lsGet('attempts')||[];const ids=new Set(list.map(a=>a.id));return[...list,...loc.filter(a=>!ids.has(a.id))].sort((a,b)=>a.submittedAt-b.submittedAt)}
 
 /* ---------- PDF ---------- */
-const MAP={'√':'sqrt','∛':'cbrt','∜':'4th root ','π':'pi','²':'^2','³':'^3','⁻':'-','¹':'1','≤':'<=','≥':'>=','×':'x','÷':'/','−':'-','°':' deg','£':'GBP ','θ':'theta','–':'-','—':'-','…':'...','’':"'",'‘':"'",'“':'"','”':'"','·':'-','½':'1/2','₀':'0','₁':'1','₂':'2','₃':'3'};
+const MAP={'√':'sqrt','∛':'cbrt','∜':'4th root ','π':'pi','²':'^2','³':'^3','⁻':'-','¹':'1','≤':'<=','≥':'>=','×':'x','÷':'/','−':'-','°':' deg','£':'GBP ','θ':'theta','–':'-','—':'-','…':'...','’':"'",'‘':"'",'“':'"','”':'"','·':'-','½':'1/2','₀':'0','₁':'1','₂':'2','₃':'3','ⁿ':'^n','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','′':"'",'∩':' n ','∪':' u ','ξ':'E','≠':'!=','ᵀ':'','⅓':'1/3','⅔':'2/3','⁄':'/'};
 const safe=s=>String(s??'').replace(/(\d)\u0307(\d*?)(\d)\u0307/g,'($1$2$3 recurring)').replace(/(\d)\u0307/g,'($1 recurring)').replace(/[^\x00-\x7E]/g,c=>MAP[c]??'');
 function pdfStart(title,who){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});const head=()=>{d.setFillColor(10,10,10);d.rect(0,0,210,22,'F');d.setFillColor(240,39,17);d.rect(0,22,210,1.5,'F');d.setFont('helvetica','bold');d.setFontSize(16);d.setTextColor(255,255,255);d.text('EDU',14,13);d.setTextColor(240,39,17);d.text('synthesis',14+d.getTextWidth('EDU'),13);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(200,200,200);d.text('...infinite learning.',14,18);d.setTextColor(255,255,255);d.setFontSize(10);d.text(safe(title),196,11,{align:'right'});d.text(safe(who),196,17,{align:'right'})};head();
  const c={d,y:32,head};c.need=h=>{if(c.y+h>282){d.addPage();head();c.y=32}};c.txt=(s,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);d.setTextColor(...(o.col||[10,10,10]));const L=d.splitTextToSize(safe(s),o.w||182);const lh=(o.size||10)*.45;for(const l of L){c.need(lh);d.text(l,o.x||14,c.y);c.y+=lh}c.y+=o.after??1.5};return c}
@@ -650,11 +675,12 @@ function attemptPDF(a){
  const c=pdfStart('Assessment report',a.student),d=c.d;
  c.txt(a.student,{b:1,size:18,after:2});c.txt(`${fmtDate(a.submittedAt)}  |  ${({daily:'Full GCSE Higher assessment',gap:'Mock-gap assessment',focus:'Topic-focus assessment'}[a.mode]||'Assessment')}  |  ${a.mins} min`,{size:10,col:[80,80,80],after:5});
  c.need(26);d.setFillColor(10,10,10);d.roundedRect(14,c.y,182,22,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(26);d.setTextColor(240,39,17);d.text(a.pct+'%',20,c.y+14.5);d.setFontSize(12);d.setTextColor(255,255,255);d.text(`${a.score} / ${a.total} marks   |   Predicted grade ${a.grade}`,62,c.y+10);d.setFont('helvetica','normal');d.setFontSize(10);d.text(a.pct>=95?'Target of 95% reached':`Target 95%: ${95-a.pct} percentage points to go`,62,c.y+16);c.y+=30;
+ if(a.sections)c.txt(Object.entries(a.sections).sort().map(([k,v])=>`Section ${k} (${k==='A'?'non-calculator':'calculator'}): ${v.s}/${v.t} (${Math.round(100*v.s/v.t)}%)`).join('     '),{b:1,size:11,after:4});
  c.txt('Performance by topic',{b:1,size:13,after:3});pdfBars(c,Object.entries(a.topics).map(([k,v])=>({label:`${TN[k]?.n||k} (${v.s}/${v.t})`,p:Math.round(100*v.s/v.t)})));
  const weak=Object.entries(a.topics).map(([k,v])=>({k,p:v.s/v.t})).filter(x=>x.p<.95).sort((x,y)=>x.p-y.p);
  if(weak.length){c.txt('Focus next',{b:1,size:13,after:2});for(const w of weak.slice(0,4))c.txt(`- ${TN[w.k]?.n}: ${rev(TN[w.k])}.`,{after:1})}c.y+=4;
  c.txt('Question review',{b:1,size:13,after:3});
- a.items.forEach((it,i)=>{c.need(22);c.txt(`Q${i+1}  ${TN[it.t]?.n||''}  -  ${it.s}/${it.m} ${it.s===it.m?'(correct)':'(not correct)'}`,{b:1,size:10,col:it.s===it.m?[13,122,56]:[200,30,10],after:1});c.txt(it.q,{size:9.5,after:1});c.txt(`Answer given: ${it.a||'(blank)'}     Correct answer: ${it.c}`,{size:9.5,after:1});c.txt(`Method: ${it.w}`,{size:9,col:[80,80,80],after:4})});
+ a.items.forEach((it,i)=>{if(it.sec&&it.sec!==a.items[i-1]?.sec){c.need(30);c.y+=2;c.txt(SECT[it.sec][0],{b:1,size:12,col:[240,39,17],after:2})}c.need(22);c.txt(`Question ${i+1}  ${TN[it.t]?.n||''}  -  ${it.s}/${it.m} ${it.s===it.m?'(correct)':'(not correct)'}`,{b:1,size:10,col:it.s===it.m?[13,122,56]:[200,30,10],after:1});c.txt(it.q,{size:9.5,after:1});c.txt(`Answer given: ${it.a||'(blank)'}     Correct answer: ${it.c}`,{size:9.5,after:1});c.txt(`Method: ${it.w}`,{size:9,col:[80,80,80],after:4})});
  return pdfEnd(c)}
 function progressPDF(name){
  const list=attempts.filter(a=>a.student===name),c=pdfStart('Progress report',name),d=c.d,ts=topicStats(list),avg=Math.round(list.reduce((s,a)=>s+a.pct,0)/list.length);
