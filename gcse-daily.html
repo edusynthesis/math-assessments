@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDUsynthesis | GCSE Higher daily assessment</title>
+<meta property="og:image" content="https://edusynthesis.github.io/math-assessments/EDUsynthesis_OG_Banner.png">
+<meta name="description" content="An online GCSE Higher maths assessment platform. Each attempt builds a new set of questions across eleven exam topics, with typed and multiple-choice answers that are marked automatically. Every attempt is saved to a shared record, with topic performance, a progress trend against a 95% target, and PDF reports to download. Like an online quiz, test tracker or exam practice dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0A0A0A);--ink:light-dark(#0A0A0A,#F4F4F4);--mute:light-dark(#4a4a4a,#bdbdbd);--line:light-dark(#5a5a5a,#a3a3a3);--soft:light-dark(#f2f2f2,#191919);--red:#F02711;--redt:light-dark(#c41d0a,#ff6a52);--ok:light-dark(#0d7a38,#57d98e);--okbg:light-dark(#e3f5ea,#10301e);--badbg:light-dark(#fde6e2,#3a120c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.primary{background:var(--red);border-color:var(--red);color:#fff}
+input,select{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0A0A0A;color:#fff;border-bottom:4px solid var(--red)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{font-family:Poppins,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.brand b{color:var(--red);font-weight:700}
+.brand small{display:block;font:400 12px Inter,sans-serif;color:#c9c9c9}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+nav button{background:transparent;color:#fff;border-color:#8a8a8a}
+nav button[aria-current=true]{background:#fff;color:#0A0A0A;border-color:#fff}
+#note{padding:10px 20px;background:var(--soft);border-bottom:2px solid var(--line);font-size:14px}
+#note:empty{display:none}
+</style>
+<header><div class="wrap"><div class="brand"><img src="assets/lockup_dark.png" alt="EDUsynthesis" style="height:44px;width:auto;display:block"><small>GCSE Higher daily assessment</small></div>
+<nav aria-label="Sections"><button data-v="start" aria-current="true">Take a test</button><button data-v="history">My attempts</button><button data-v="progress">My progress</button></nav></div></header>
+<div id="note" role="status"></div>
+
+<style>
+main{padding:28px 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 20px}
+.card{border:2px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+label.f{display:block;font-weight:600;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{font-weight:500;font-size:15px;padding:8px 12px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat div{border:2px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:700 30px Poppins,sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.target{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+.target b{color:var(--red)}
+.target span{color:#cfcfcf}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<main class="wrap" id="app">
+<section id="v-start">
+ <div class="hero">
+  <div>
+   <h1>Daily assessment</h1>
+   <p class="lead">Every attempt builds a new set of questions from the November mock topics. Answers are marked as soon as the test is submitted. Each result goes to your tutor automatically and is kept here on this device.</p>
+   <div class="card">
+    <label class="f" for="student">Your name</label>
+    <input id="student" autocomplete="off" placeholder="Type your full name" style="width:100%;max-width:420px">
+    <p class="f" style="margin:18px 0 0">Topics <span class="small">(all 11 = daily test of 22 questions; fewer = topic-focus test)</span></p>
+    <div class="chips" id="topics"></div>
+    <div class="row"><button class="primary" id="go">Start assessment</button><button id="allt">Select all topics</button></div>
+    <p class="small" id="startmsg" style="margin:10px 0 0"></p>
+   </div>
+  </div>
+  <div class="card" id="summary"></div>
+ </div>
+</section>
+
+<style>
+.tbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 0;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tbar .meter{flex:1 1 160px;height:12px;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.tbar .meter i{display:block;height:100%;background:var(--red);width:0}
+.q{border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.q h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap}
+.q .tx{font-size:17px;margin-bottom:12px}
+.qt{border-collapse:collapse;margin:10px 0;font-size:15px}
+.qt th,.qt td{border:1.5px solid var(--line);padding:6px 12px;text-align:left}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opts button{text-align:left;font-weight:500}
+.opts button[aria-pressed=true]{border-color:var(--red);background:var(--badbg)}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ans input{width:200px}
+.key{min-width:48px;padding:8px}
+.res{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px}
+.res.ok{background:var(--okbg);border:2px solid var(--ok)}
+.res.no{background:var(--badbg);border:2px solid var(--red)}
+.tag{border:1.5px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px}
+#confirm{display:none;margin:14px 0;padding:14px;border:2px solid var(--red);border-radius:12px}
+</style>
+<section id="v-test" hidden>
+ <div class="tbar"><strong id="tname"></strong><span id="clock" class="small">0:00</span><div class="meter" aria-hidden="true"><i id="meter"></i></div><span id="answered" class="small"></span><button class="primary" id="submit">Submit</button></div>
+ <div id="qs"></div>
+ <div id="confirm"><p id="cmsg" style="margin:0 0 10px"></p><div class="row"><button class="primary" id="cyes">Submit now</button><button id="cno">Keep working</button></div></div>
+ <div class="row"><button class="primary" id="submit2">Submit assessment</button><button id="quit">Abandon test</button></div>
+</section>
+
+<style>
+.banner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#0A0A0A;color:#fff;border-radius:18px;padding:24px;margin-bottom:20px}
+@media(max-width:600px){.banner{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(44px,8vw,72px)/1 Poppins,sans-serif;color:var(--red)}
+.banner p{margin:4px 0;color:#e2e2e2}
+.bars{display:grid;gap:8px;margin:8px 0 20px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .tk{grid-column:1/-1}}
+.tk{height:16px;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.tk i{display:block;height:100%}
+h2{font-size:24px;margin:24px 0 12px}
+</style>
+<section id="v-result" hidden></section>
+
+<style>
+table.list{width:100%;border-collapse:collapse;font-size:15px}
+table.list th,table.list td{border-bottom:1.5px solid var(--line);padding:10px 8px;text-align:left;vertical-align:middle}
+table.list th{font-weight:600;border-bottom-width:2.5px}
+table.list td button{min-height:44px;padding:6px 12px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1.5px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.trend{width:100%;height:240px;display:block;border:2px solid var(--line);border-radius:12px}
+</style>
+<section id="v-history" hidden>
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><h1 style="font-size:36px">Attempts</h1><label class="row"><span class="small">Student</span><select id="hfilter"></select></label></div>
+ <div id="hlist"></div>
+</section>
+<section id="v-progress" hidden>
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><h1 style="font-size:36px" id="ptitle">Progress</h1><div class="row"><label class="row"><span class="small">Student</span><select id="pfilter"></select></label><button class="primary" id="ppdf">Download progress report (PDF)</button></div></div>
+ <div id="pbody"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(!v);return v};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const M='−',neg=s=>String(s).replace(/^-/,M);
+const fx=(x,dp=4)=>neg(String(+(+x).toFixed(dp)));
+const sf=x=>(+x).toPrecision(3);const sig=(x,n)=>x===0?0:+(+x).toPrecision(n);
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const fs=([n,d])=>d===1?neg(n):neg(n)+'/'+d;
+const D=Math.PI/180;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>String(h??'').replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<\/tr>/g,'; ').replace(/<\/t[dh]>/g,' | ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const $=id=>document.getElementById(id);
+const pt=([x,y])=>`(${neg(x)}, ${neg(y)})`;
+function mc(topic,marks,text,correct,wrongs,work){const set=[correct];for(const w of wrongs){if(!set.includes(w))set.push(w);if(set.length===4)break}const ch=shuf(set);return{topic,marks,text,kind:'mc',choices:ch,ans:ch.indexOf(correct),show:correct,work}}
+function nq(topic,marks,text,ans,o={}){return{topic,marks,text,kind:o.kind||'num',ans,frac:o.frac,tol:o.tol??1e-6,mode:o.mode,show:o.show??fx(ans),work:o.work||''}}
+function poly(cs){const dg=cs.length-1;let s='';cs.forEach((c,i)=>{if(!c)return;const d=dg-i,ab=Math.abs(c),co=(ab===1&&d>0)?'':ab,v=d===0?'':d===1?'x':d===2?'x²':'x³';s+=s?(c<0?` ${M} `:' + '):(c<0?M:'');s+=co+v});return s||'0'}
+const br=(p,a)=>`(${p===1?'':p}x ${a<0?M:'+'} ${Math.abs(a)})`;
+const coefx=f=>{const[n,d]=f;if(d===1)return n===1?'':n===-1?M:neg(n);return`${n<0?M:''}(${Math.abs(n)}/${d})`};
+const lineStr=(m,c)=>{const cs=c[0]===0?'':c[0]<0?` ${M} ${fs([-c[0],c[1]])}`:` + ${fs(c)}`;return m[0]===0?`y = ${fs(c)}`:`y = ${coefx(m)}x${cs}`};
+const fsub=(a,b)=>fr(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),fmul=(a,b)=>fr(a[0]*b[0],a[1]*b[1]);
+
+/* ---------- topics ---------- */
+const TOPICS=[
+ {k:'hist',n:'Histograms',day:1},
+ {k:'surd',n:'Surds, indices, recurring decimals',day:2},
+ {k:'sform',n:'Standard form, estimation, bounds',day:3},
+ {k:'alg',n:'Expanding and quadratics',day:4},
+ {k:'pct',n:'Reverse %, interest, density',day:5},
+ {k:'prob',n:'Probability',day:6},
+ {k:'trig',n:'Sine rule, cosine rule, area',day:8},
+ {k:'graph',n:'Trig graphs, transformations, iteration',day:9},
+ {k:'sim',n:'Similarity and congruence',day:10},
+ {k:'circ',n:'Circles, sectors, Pythagoras',day:11},
+ {k:'coord',n:'Coordinate geometry',day:12}];
+const TN=Object.fromEntries(TOPICS.map(t=>[t.k,t]));
+
+/* ---------- question generators ---------- */
+const LAY=[[0,10,30,35,50,60],[0,20,30,40,60,80],[0,5,15,25,40,50],[0,10,20,25,40,60]];
+const bars=()=>{const b=pick(LAY);return b.slice(0,-1).map((lo,i)=>({lo,hi:b[i+1],fd:ri(2,25)/5}))};
+const htab=(bs,col,h='Time (t min)')=>`<table class="qt"><tr><th>${h}</th><th>${col}</th></tr>${bs.map(x=>`<tr><td>${x.lo} &lt; t ≤ ${x.hi}</td><td>${col==='Frequency'?Math.round(x.fd*(x.hi-x.lo)):fx(x.fd)}</td></tr>`).join('')}</table>`;
+const tot=bs=>bs.reduce((s,x)=>s+Math.round(x.fd*(x.hi-x.lo)),0);
+const POW=[[4,2,2],[8,3,2],[9,2,3],[16,2,4],[16,4,2],[25,2,5],[27,3,3],[32,5,2],[64,3,4],[64,2,8],[81,4,3],[125,3,5]];
+const ROOT={2:'√',3:'∛',4:'∜'};
+const THM=[
+ ['O is the centre. Angle AOB = 2 × angle ACB, both standing on arc AB.','Angle at the centre is twice the angle at the circumference'],
+ ['AB is a diameter and C is on the circle, so angle ACB = 90°.','Angle in a semicircle is 90°'],
+ ['TA is a tangent at A and O is the centre, so angle OAT = 90°.','Tangent is perpendicular to the radius'],
+ ['C and D are on the same side of chord AB, so angle ACB = angle ADB.','Angles in the same segment are equal'],
+ ['ABCD has all four corners on the circle, so angle ABC + angle ADC = 180°.','Opposite angles of a cyclic quadrilateral add up to 180°'],
+ ['TA is a tangent and AB a chord, so angle TAB = angle ACB in the other segment.','Alternate segment theorem'],
+ ['TA and TB are tangents from the point T, so TA = TB.','Tangents from an external point are equal in length']];
+const CONG=[
+ ['all three sides of one triangle equal the three sides of the other','SSS'],
+ ['two sides and the angle between them are equal','SAS'],
+ ['two angles and a corresponding side are equal','ASA (or AAS)'],
+ ['a right angle each, equal hypotenuses and one other equal side','RHS']];
+
+const G={
+hist:[
+ ()=>{const w=pick([5,10,15,20,25]),fd=ri(2,24)/5,f=Math.round(fd*w),a=pick([0,10,20,30]);
+  return R()<.5?nq('hist',1,`A class ${a} &lt; t ≤ ${a+w} has frequency ${f}. Work out its frequency density.`,fd,{tol:.001,work:`FD = frequency ÷ class width = ${f} ÷ ${w} = ${fx(fd)}`})
+  :nq('hist',1,`On a histogram, the bar for ${a} &lt; t ≤ ${a+w} has frequency density ${fx(fd)}. How many people does it represent?`,f,{tol:.001,work:`Frequency = FD × width = ${fx(fd)} × ${w} = ${f}`})},
+ ()=>{const bs=bars(),lo=bs[0].lo,hi=bs.at(-1).hi,a=ri(lo/5+1,hi/5-3)*5,b=ri(a/5+1,hi/5-1)*5;let s=0;const parts=[];
+  for(const x of bs){const o=Math.max(0,Math.min(b,x.hi)-Math.max(a,x.lo));if(o>0){s+=o*x.fd;parts.push(`${o} × ${fx(x.fd)}`)}}
+  return nq('hist',2,`A histogram of waiting times has these bars.${htab(bs,'Frequency density')}Estimate the number of people who waited between ${a} and ${b} minutes.`,Math.round(s),{tol:.01,work:`Add the bar areas inside ${a}–${b}: ${parts.join(' + ')} = ${Math.round(s)}`})},
+ ()=>{const bs=bars(),T=tot(bs),p=pick([10,15,20,25,30]),n=T*p/100;let need=n,cut=bs[0].lo;
+  for(let i=bs.length-1;i>=0;i--){const x=bs[i],f=x.fd*(x.hi-x.lo);if(need<=f){cut=x.hi-need/x.fd;break}need-=f}
+  return nq('hist',3,`A histogram of waiting times has these bars.${htab(bs,'Frequency density')}The ${p}% of people who waited longest get a voucher. Estimate the shortest wait that earns a voucher.`,cut,{tol:.6,show:fx(cut,1)+' minutes',work:`Total = ${T}; ${p}% of ${T} = ${fx(n,2)} people. Count back from the top bar: ${fx(cut,1)} minutes`})},
+ ()=>{const bs=bars(),T=tot(bs),lo=bs[0].lo,hi=bs.at(-1).hi,x0=ri(lo/5+1,hi/5-1)*5;let s=0;for(const x of bs){const o=Math.max(0,x.hi-Math.max(x0,x.lo));if(o>0)s+=o*x.fd}s=Math.round(s);const f=fr(s,T);
+  return nq('hist',2,`The table shows the times taken by ${T} people.${htab(bs,'Frequency')}Estimate the fraction of people who took longer than ${x0} minutes. Give it in its simplest form.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:`Frequency densities let you split the bar at ${x0}: about ${s} people out of ${T}`})}],
+surd:[
+ ()=>{const b=pick([2,3,5,6,7]),a=ri(2,6),c=ri(2,6),add=R()<.5||a===c,r=add?a+c:a-c,t=k=>k===1?`√${b}`:k===-1?`${M}√${b}`:`${neg(k)}√${b}`;
+  return mc('surd',2,`Simplify fully √${a*a*b} ${add?'+':M} √${c*c*b}`,t(r),[t(add?(Math.abs(a-c)||a*c):a+c),`√${Math.abs(add?a*a*b+c*c*b:a*a*b-c*c*b)}`,t(a*c),`${r}√${2*b}`,t(r+1)],`√${a*a*b} = ${a}√${b} and √${c*c*b} = ${c}√${b}`)},
+ ()=>{const[n,k,r]=pick(POW),m=pick([1,2,3].filter(x=>x%k!==0)),s=R()<.5?-1:1,v=r**m,f=s>0?[v,1]:[1,v];
+  return nq('surd',2,`Evaluate ${n}<sup>${s<0?M:''}${m}/${k}</sup>. Give a whole number or a fraction.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:`The root of order ${k} of ${n} is ${r}; ${r}<sup>${m}</sup> = ${v}${s<0?'; the negative power gives the reciprocal':''}`})},
+ ()=>{if(R()<.5){let d;do{d=ri(10,98)}while(d%11===0);const f=fr(d,99),ds=String(d);
+   return nq('surd',2,`Write 0.${ds[0]}\u0307${ds[1]}\u0307 as a fraction in its simplest form.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:`Let x = 0.${ds}${ds}…; 100x − x = 99x = ${d}, so x = ${d}/99 = ${fs(f)}`})}
+  const a=ri(1,9),b=ri(0,9);const num=9*a+b,f=fr(num,90);
+  return nq('surd',2,`Write 0.${a}${b}\u0307 as a fraction in its simplest form.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:`Let x = 0.${a}${b}${b}…; 100x − 10x = 90x = ${10*a+b} − ${a} = ${num}, so x = ${num}/90 = ${fs(f)}`})},
+ ()=>{const n=pick([2,3,5,6,7,10,11]),k=pick([2,3,4,5,6,8,9,10,12,14,15]),g=gcd(k,n),p=k/g,q=n/g,F=(p,q)=>`${p===1?'':p}√${n}${q===1?'':'/'+q}`;
+  return mc('surd',2,`Rationalise the denominator of ${k}/√${n}. Simplify fully.`,F(p,q),[F(k,1),F(1,n),F(k,n),`${k}/${n}`,F(k,n*n)],`Multiply top and bottom by √${n}: ${k}√${n}/${n} = ${F(p,q)}`)},
+ ()=>{const B=pick([2,3,5]),r=pick([2,3,4]),p=pick([3,5,7]),S=ri(6,12),f=fr(2*r*S-p*r+2,2*r);
+  return nq('surd',3,`${B}<sup>x</sup> = ${B}<sup>n</sup> ÷ ${ROOT[r]}${B} and ${B}<sup>y</sup> = (√${B})<sup>${p}</sup>. Given that x + y = ${S}, work out the value of n. Give a fraction if needed.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:`x = n ${M} 1/${r}, y = ${p}/2, so n = ${S} ${M} ${p}/2 + 1/${r} = ${fs(f)}`})}],
+sform:[
+ ()=>{const a=ri(11,99)/10,b=ri(2,9),m=ri(-6,9),n=ri(-9,6);let v=+(a*b).toFixed(2),e=m+n;const raw=v;if(v>=10){v=+(v/10).toFixed(3);e++}
+  const S=(x,p)=>`${fx(x,3)} × 10<sup>${neg(p)}</sup>`;
+  return mc('sform',2,`Work out (${fx(a)} × 10<sup>${neg(m)}</sup>) × (${b} × 10<sup>${neg(n)}</sup>). Give your answer in standard form.`,S(v,e),[raw>=10?S(raw,m+n):S(v,e+1),S(v,e-1),S(v,m*n),S(v,e+2)],`${fx(a)} × ${b} = ${fx(raw,2)} and 10<sup>${neg(m)}</sup> × 10<sup>${neg(n)}</sup> = 10<sup>${neg(m+n)}</sup>${raw>=10?'; then adjust so the number is between 1 and 10':''}`)},
+ ()=>{const x=ri(51,99)/10,y=ri(11,49)/10,t=pick(['div','sub','mul']);
+  if(t==='div'){const a=(x+.05)/(y-.05);return nq('sform',2,`a = ${x} and b = ${y}, both correct to 1 decimal place. Work out the upper bound of a ÷ b, to 3 significant figures.`,a,{mode:'sf3',show:sf(a),work:`Upper bound = UB of a ÷ LB of b = ${fx(x+.05,2)} ÷ ${fx(y-.05,2)}`})}
+  if(t==='sub'){const a=+((x-.05)-(y+.05)).toFixed(2);return nq('sform',2,`a = ${x} and b = ${y}, both correct to 1 decimal place. Work out the lower bound of a ${M} b.`,a,{tol:.001,work:`Lower bound = LB of a ${M} UB of b = ${fx(x-.05,2)} ${M} ${fx(y+.05,2)}`})}
+  const a=(x+.05)*(y+.05);return nq('sform',2,`a = ${x} and b = ${y}, both correct to 1 decimal place. Work out the upper bound of a × b, to 3 significant figures.`,a,{mode:'sf3',show:sf(a),work:`${fx(x+.05,2)} × ${fx(y+.05,2)} = ${fx(a,4)}`})},
+ ()=>{const A=pick([20,30,40,50,60,70,80,90]),B=pick([.2,.3,.4,.5,.6]),C=pick([.02,.04,.05,.2,.4,.5]);
+  const a=+(A*(1+(R()-.5)*.08)).toFixed(1),b=+(B*(1+(R()-.5)*.1)).toFixed(3),c=+(C*(1+(R()-.5)*.1)).toFixed(4),ans=+(A*B/C).toPrecision(10);
+  return nq('sform',2,`Work out an estimate for (${a} × ${b}) ÷ ${c}. Round each number to 1 significant figure first.`,ans,{tol:.01,work:`${A} × ${B} ÷ ${C} = ${fx(ans)}`})},
+ ()=>{const d=pick([100,150,200,250,300,400]),t=ri(150,400)/10,ub=(d+.5)/(t-.05),lb=(d-.5)/(t+.05);
+  return nq('sform',2,`A runner covers ${d} m, correct to the nearest metre, in ${t} s, correct to the nearest 0.1 s. Work out the upper bound of the speed, to 3 significant figures.`,ub,{mode:'sf3',show:sf(ub)+' m/s',work:`${d+.5} ÷ ${fx(t-.05,2)} (largest distance ÷ smallest time); the lower bound would be ${fx(lb,3)}`})}],
+alg:[
+ ()=>{const p=pick([1,1,2,3]),a=nz(-5,5),b=nz(-5,5),c=nz(-5,5),c3=p,c2=p*(b+c)+a,c1=p*b*c+a*(b+c),c0=a*b*c;
+  return mc('alg',3,`Expand and simplify ${br(p,a)}${br(1,b)}${br(1,c)}`,poly([c3,c2,c1,c0]),[poly([c3,c2,-c1,c0]),poly([c3,-c2,c1,c0]),poly([c3,c2,c1,-c0]),poly([c3,c2+1,c1,c0]),poly([c3,c2,c1+2,c0])],`${br(1,b)}${br(1,c)} = ${poly([1,b+c,b*c])}, then multiply by ${br(p,a)} and collect like terms`)},
+ ()=>{const a=ri(1,9),b=ri(1,6),r=ri(b+2,12),A=(r+a)*(r-b);
+  return nq('alg',3,`A rectangle is (x + ${a}) cm long and (x ${M} ${b}) cm wide. Its area is ${A} cm². Work out the value of x.`,r,{work:`${poly([1,a-b,-(a*b)])} = ${A}, so ${poly([1,a-b,-(a*b+A)])} = 0. x = ${r} (the other root is negative)`})},
+ ()=>{let p,q,s,Dd;do{p=ri(2,5);q=nz(-9,9);s=ri(1,9);Dd=q*q+4*p*s}while(Number.isInteger(Math.sqrt(Dd)));const x=(-q+Math.sqrt(Dd))/(2*p);
+  return nq('alg',3,`Solve ${poly([p,q,-s])} = 0. Give the positive solution to 2 decimal places.`,x,{tol:.0051,show:x.toFixed(2),work:`x = (${neg(-q)} ± √${Dd}) ÷ ${2*p}`})},
+ ()=>{const L=ri(8,20),h=ri(2,6),w=ri(h+1,h+6),V=L*w*h,S=2*(L*w+w*h+L*h);
+  return nq('alg',4,`A solid cuboid has volume ${V} cm³ and total surface area ${S} cm². Its length is ${L} cm, and its width is greater than its height. Work out the height.`,h,{show:h+' cm',work:`wh = ${w*h}; ${L}(w + h) = ${S/2-w*h}, so w + h = ${w+h}. h² ${M} ${w+h}h + ${w*h} = 0 gives h = ${h} or ${w}. Width > height, so h = ${h}`})}],
+pct:[
+ ()=>{const O=ri(3,40)*400,p=pick([10,20,25,30,40,50]),l=pick([5,10,15,20,25]),mid=O*(100+p)/100,F=mid*(100-l)/100,[A,B]=pick([['Ade','Bisi'],['Femi','Kemi'],['Tolu','Zara'],['Sam','Ife']]);
+  return nq('pct',3,`${A} bought a car and sold it to ${B}, making a ${p}% profit. ${B} later sold it for £${F} and made a ${l}% loss. How much did ${A} pay for the car?`,O,{show:'£'+O,work:`${B} paid ${F} ÷ ${(100-l)/100} = ${mid}; ${A} paid ${mid} ÷ ${(100+p)/100} = ${O}`})},
+ ()=>{if(R()<.5){const P=ri(20,90)*100,r=pick([1.5,2,2.5,2.8,3,3.2,3.5,4,4.5]),n=ri(2,6),v=P*(1+r/100)**n;
+   return nq('pct',3,`£${P} is invested at ${r}% compound interest per year. Work out its value after ${n} years, to the nearest penny.`,v,{tol:.011,show:'£'+v.toFixed(2),work:`${P} × ${1+r/100}<sup>${n}</sup>`})}
+  const P=ri(10,40)*1000,r1=pick([2,2.5,3]),r2=pick([1.5,3.5,4]),r3=pick([2,3,4.5]),L=P*(1+r1/100)**3,S=P*(1+r2/100)**2*(1+r3/100);
+  return nq('pct',4,`Two people each invest £x for 3 years. Account A pays ${r1}% compound interest per year and ends at £${L.toFixed(2)}. Account B pays ${r2}% per year for two years, then ${r3}% for the third year. Work out the final value of account B.`,S,{tol:.02,show:'£'+S.toFixed(2),work:`x = ${L.toFixed(2)} ÷ ${1+r1/100}³ = ${P}; then ${P} × ${1+r2/100}² × ${1+r3/100}`})},
+ ()=>{const vA=ri(5,30)*10,vB=ri(5,30)*10,dA=ri(6,19)/10,dB=ri(6,19)/10,m=dA*vA+dB*vB,d=m/(vA+vB);
+  return nq('pct',3,`${vA} cm³ of liquid A (density ${dA} g/cm³) is mixed with ${vB} cm³ of liquid B (density ${dB} g/cm³). Work out the density of the mixture, to 3 significant figures.`,d,{mode:'sf3',show:sf(d)+' g/cm³',work:`Mass = ${fx(dA*vA)} + ${fx(dB*vB)} = ${fx(m)} g; density = ${fx(m)} ÷ ${vA+vB}`})}],
+prob:[
+ ()=>{const r=ri(2,7),b=ri(2,7),t=r+b,ty=pick(['rr','same','diff']);let num,txt;
+  if(ty==='rr'){num=r*(r-1);txt='both red'}else if(ty==='same'){num=r*(r-1)+b*(b-1);txt='the same colour'}else{num=2*r*b;txt='different colours'}
+  const f=fr(num,t*(t-1));
+  return nq('prob',3,`A bag holds ${r} red and ${b} blue counters. Two are taken at random without replacement. Work out the probability that they are ${txt}. Give a fraction in its simplest form.`,f[0]/f[1],{kind:'frac',frac:f,show:fs(f),work:ty==='rr'?`${r}/${t} × ${r-1}/${t-1}`:ty==='same'?`${r}/${t} × ${r-1}/${t-1} + ${b}/${t} × ${b-1}/${t-1}`:`2 × ${r}/${t} × ${b}/${t-1}`})},
+ ()=>{const p=ri(2,8)/10,a=ri(5,9)/10,c=ri(1,5)/10,ans=p*a*a+p*(1-a)*c+(1-p)*c*a+(1-p)*(1-c)*c;
+  return nq('prob',4,`If it rains on one day, the probability that it rains the next day is ${a}. If it does not rain, the probability that it rains the next day is ${c}. The probability of rain on Monday is ${p}. Work out the probability that it rains on Wednesday.`,ans,{tol:.0006,show:fx(ans,4),work:`Add the four routes ending in rain: RRR + R,NR,R + NR,R,R + NR,NR,R = ${fx(p*a*a,4)} + ${fx(p*(1-a)*c,4)} + ${fx((1-p)*c*a,4)} + ${fx((1-p)*(1-c)*c,4)}`})},
+ ()=>{const k=ri(1,4),s=`n + ${k}`,s1=k===1?'n':`n + ${k-1}`,cor=k===1?`(n ${M} 1)/(n + 1)`:`n(n ${M} 1)/((${s})(${s1}))`;
+  return mc('prob',2,`A bag holds n orange sweets and ${k} white sweet${k>1?'s':''}. Two are eaten at random. Which expression is the probability that both are orange?`,cor,[`n²/(${s})²`,`n(n ${M} 1)/(${s})²`,`(n ${M} 1)/(${s1})`,`n/(${s}) + (n ${M} 1)/(${s1})`],`P = n/(${s}) × (n ${M} 1)/(${s1})`)},
+ ()=>{const p=ri(3,9)/10,n=ri(2,4),ans=1-(1-p)**n;
+  return nq('prob',2,`The probability that a player scores a penalty is ${p}. Each penalty is independent. The player takes ${n} penalties. Work out the probability of at least one goal.`,ans,{tol:.0006,show:fx(ans,4),work:`1 ${M} ${fx(1-p)}<sup>${n}</sup>`})}],
+trig:[
+ ()=>{const b=ri(50,150)/10,c=ri(50,150)/10,A=ri(25,140),a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A*D));
+  return nq('trig',3,`In triangle ABC, AB = ${c} cm, AC = ${b} cm and angle BAC = ${A}°. Work out the length of BC, to 3 s.f.`,a,{mode:'sf3',show:sf(a)+' cm',work:`BC² = ${b}² + ${c}² ${M} 2 × ${b} × ${c} × cos ${A}° (cosine rule)`})},
+ ()=>{let A,B;do{A=ri(30,85);B=ri(30,85)}while(A+B>160);const a=ri(50,150)/10,b=a*Math.sin(B*D)/Math.sin(A*D);
+  return nq('trig',3,`In triangle ABC, angle A = ${A}°, angle B = ${B}° and BC = ${a} cm. Work out the length of AC, to 3 s.f.`,b,{mode:'sf3',show:sf(b)+' cm',work:`AC/sin ${B}° = ${a}/sin ${A}° (sine rule)`})},
+ ()=>{const a=ri(40,140)/10,b=ri(40,140)/10,C=ri(25,150),ar=.5*a*b*Math.sin(C*D);
+  return nq('trig',2,`A triangle has sides ${a} cm and ${b} cm with an included angle of ${C}°. Work out its area, to 3 s.f.`,ar,{mode:'sf3',show:sf(ar)+' cm²',work:`Area = ½ × ${a} × ${b} × sin ${C}°`})},
+ ()=>{let p,q,r;do{p=ri(40,120)/10;q=ri(40,120)/10;r=ri(60,180)/10}while(!(r>p&&r>q&&p+q>r+1));const ang=Math.acos((p*p+q*q-r*r)/(2*p*q))/D;
+  return nq('trig',3,`A triangle has sides ${p} cm, ${q} cm and ${r} cm. Work out its largest angle, to 1 decimal place.`,ang,{tol:.06,show:ang.toFixed(1)+'°',work:`The largest angle is opposite ${r}: cos θ = (${p}² + ${q}² ${M} ${r}²) ÷ (2 × ${p} × ${q})`})},
+ ()=>{const B=ri(95,120),C=ri(25,45),DC=ri(100,150)/10,BD=DC*Math.sin(C*D)/Math.sin(B*D),AB=ri(80,130)/10,X=ri(60,95),AD=Math.sqrt(BD*BD+AB*AB-2*BD*AB*Math.cos(X*D));
+  return nq('trig',5,`In triangle BCD, angle DBC = ${B}°, angle BCD = ${C}° and DC = ${DC} cm. In triangle ABD, AB = ${AB} cm and angle ABD = ${X}°. Work out the length of AD, to 3 s.f.`,AD,{mode:'sf3',show:sf(AD)+' cm',work:`Sine rule: BD = ${DC} × sin ${C}° ÷ sin ${B}° = ${fx(BD,3)}; cosine rule: AD² = BD² + ${AB}² ${M} 2 × BD × ${AB} × cos ${X}°`})}],
+graph:[
+ ()=>{const fn=pick(['sin','cos']),k=pick([1,2,3,4,6,7,8,9])/10*(R()<.4?-1:1);let sol,al;
+  if(fn==='sin'){al=Math.asin(Math.abs(k))/D;sol=k>0?[al,180-al]:[180+al,360-al]}else{al=Math.acos(k)/D;sol=[al,360-al]}
+  const f=v=>v.toFixed(1)+'°',S=a=>`${f(a[0])}, ${f(a[1])}`,base=fn==='sin'?al:Math.acos(Math.abs(k))/D,pool=[base,180-base,180+base,360-base],pairs=[];
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs.push(S([pool[i],pool[j]]));
+  return mc('graph',2,`Solve ${fn} x = ${neg(k)} for 0 ≤ x ≤ 360. Give answers to 1 decimal place.`,S(sol),shuf(pairs).concat([`${f(sol[0])} only`]),`Calculator: ${fn}⁻¹(${neg(k)}) = ${fn==='sin'&&k<0?M+al.toFixed(1):f(fn==='sin'?al:al)}; use the symmetry of the ${fn} graph`)},
+ ()=>{const p=nz(-4,4),q=nz(-4,5),a=ri(1,4),T=[[`f(x + ${a})`,[p-a,q],'maximum'],[`f(x ${M} ${a})`,[p+a,q],'maximum'],[`f(x) + ${a}`,[p,q+a],'maximum'],[`f(x) ${M} ${a}`,[p,q-a],'maximum'],[`${M}f(x)`,[p,-q],'minimum'],[`f(${M}x)`,[-p,q],'maximum']],t=pick(T);
+  return mc('graph',2,`The graph of y = f(x) has a maximum point at ${pt([p,q])}. Write down the ${t[2]} point of the graph of y = ${t[0]}.`,pt(t[1]),T.filter(x=>x!==t).map(x=>pt(x[1])).concat([pt([p,q])]),`${t[0]} moves (or reflects) the graph, so ${pt([p,q])} goes to ${pt(t[1])}`)},
+ ()=>{const a=ri(2,6),b=ri(2,12),sg=pick([1,-1]),x0=pick([1,1.5,2,2.5]),f=x=>Math.cbrt(sg>0?a*x+b:b-a*x),x1=f(x0),x2=f(x1),x3=f(x2);
+  return nq('graph',3,`Use the iteration formula x<sub>n+1</sub> = ∛(${sg>0?`${a}x<sub>n</sub> + ${b}`:`${b} ${M} ${a}x<sub>n</sub>`}) with x<sub>0</sub> = ${x0}. Work out x<sub>3</sub> to 4 decimal places.`,x3,{tol:.00006,show:x3.toFixed(4),work:`x₁ = ${x1.toFixed(4)}, x₂ = ${x2.toFixed(4)}, x₃ = ${x3.toFixed(4)} (keep full values with ANS)`})},
+ ()=>{const a=ri(2,7),b=ri(3,15),sg=pick([1,-1]),cor=sg>0?`${poly([1,0,-a,-b])} = 0`:`${poly([1,0,a,-b])} = 0`,v=(x,y)=>`${poly([1,0,x,y])} = 0`;
+  return mc('graph',2,`The iteration x<sub>n+1</sub> = ∛(${sg>0?`${a}x<sub>n</sub> + ${b}`:`${b} ${M} ${a}x<sub>n</sub>`}) gives a solution of which equation?`,cor,[v(sg>0?a:-a,-b),v(sg>0?-a:a,b),v(sg>0?a:-a,b),`${poly([1,sg>0?-a:a,-b])} = 0`],`Cube both sides: x³ = ${sg>0?`${a}x + ${b}`:`${b} ${M} ${a}x`}, then rearrange`)}],
+sim:[
+ ()=>{let r1,r2;do{r1=ri(1,5);r2=ri(r1+1,7)}while(gcd(r1,r2)>1);const k=ri(1,6);
+  if(R()<.5)return nq('sim',3,`Two similar solids have surface areas in the ratio ${r1*r1} : ${r2*r2}. The larger has volume ${k*r2**3} cm³. Work out the volume of the smaller solid.`,k*r1**3,{show:k*r1**3+' cm³',work:`Length ratio ${r1} : ${r2}, so volume ratio ${r1**3} : ${r2**3}; ${k*r2**3} × ${r1**3}/${r2**3}`});
+  return nq('sim',3,`Two similar solids have volumes in the ratio ${r1**3} : ${r2**3}. The smaller has surface area ${k*r1*r1} cm². Work out the surface area of the larger.`,k*r2*r2,{show:k*r2*r2+' cm²',work:`Length ratio ${r1} : ${r2}, so area ratio ${r1*r1} : ${r2*r2}; ${k*r1*r1} × ${r2*r2}/${r1*r1}`})},
+ ()=>{let p,q;do{p=ri(1,4);q=ri(p+1,6)}while(gcd(p,q)>1);const g=gcd(p*p,q*q-p*p);
+  return mc('sim',3,`ABC and DAB are similar isosceles triangles, with AB = AC and AD = BD. C lies on BD and BC : CD = ${p*p/g} : ${(q*q-p*p)/g}. Find the ratio AB : AD.`,`${p} : ${q}`,[`${p*p} : ${q*q}`,`${q} : ${p}`,`${p} : ${q-p}`,`${p*p} : ${q*q-p*p}`,`${p+1} : ${q}`],`Let BC = ${p*p}k and BD = ${q*q}k. AB² = BC × BD, so AB = ${p*q}k and AD = BD = ${q*q}k`)},
+ ()=>{const c=pick(CONG);return mc('sim',1,`Two triangles have ${c[0]}. Which condition proves they are congruent?`,c[1],shuf(CONG.map(x=>x[1]).filter(x=>x!==c[1])).concat(['AAA']),`This is the ${c[1]} condition`)}],
+circ:[
+ ()=>{let r,t,arc;do{r=pick([3,4,5,6,8,9,10,12]);t=pick([40,45,60,72,80,90,100,120,135,144,150,160,200,216,240,270]);arc=t*2*r/360}while(!Number.isInteger(arc));const ar=t*r*r/360;
+  return nq('circ',4,`A sector has radius ${r} cm and arc length ${arc}π cm. Its area is Nπ cm². Work out N.`,ar,{tol:.01,show:fx(ar,2)+'π cm²',work:`θ/360 × ${2*r}π = ${arc}π gives θ = ${t}°; area = ${t}/360 × ${r*r}π`})},
+ ()=>{const m=pick([1,2,3,4,5,8,9]),x=180/(m+1),abd=ri(5,x-6);
+  return nq('circ',3,`A, B, C and D lie on a circle, and SBT is the tangent at B with S on the same side as A. Angle BAD : angle BCD = ${m} : 1 and angle ABD = ${abd}°. Work out angle SBA.`,x-abd,{show:(x-abd)+'°',work:`Opposite angles of a cyclic quadrilateral add to 180°, so angle BCD = ${x}°. Alternate segment theorem: angle SBD = ${x}°. Angle SBA = ${x} ${M} ${abd} = ${x-abd}°`})},
+ ()=>{const t=pick(THM);return mc('circ',1,`${t[0]} Which reason is this?`,t[1],shuf(THM.map(x=>x[1]).filter(x=>x!==t[1])),`${t[1]}`)},
+ ()=>{const a=ri(3,15),b=ri(3,15),c=ri(3,25),d=Math.sqrt(a*a+b*b+c*c);
+  return nq('circ',2,`A cuboid measures ${a} cm by ${b} cm by ${c} cm. Work out the length of its longest diagonal, to 3 s.f.`,d,{mode:'sf3',show:sf(d)+' cm',work:`√(${a}² + ${b}² + ${c}²) = √${a*a+b*b+c*c}`})}],
+coord:[
+ ()=>{const m=pick([[2,1],[3,1],[-2,1],[1,2],[-1,3],[4,1],[-3,2],[2,3]]),mp=fr(-m[1],m[0]),px=ri(-3,3)*mp[1],py=ri(-6,6),c=fsub([py,1],fmul(mp,[px,1])),c0=ri(-5,5);
+  return mc('coord',3,`Find the equation of the line through ${pt([px,py])} that is perpendicular to ${lineStr(m,[c0,1])}.`,lineStr(mp,c),[lineStr(m,fsub([py,1],fmul(m,[px,1]))),lineStr(fr(m[1],m[0]),fsub([py,1],fmul(fr(m[1],m[0]),[px,1]))),lineStr(mp,fr(c[0]+2*c[1],c[1])),lineStr(fr(-m[0],m[1]),fsub([py,1],fmul(fr(-m[0],m[1]),[px,1])))],`Perpendicular gradient = ${fs(mp)} (negative reciprocal); substitute ${pt([px,py])} to find c = ${fs(c)}`)},
+ ()=>{const a=ri(1,4),b=ri(1,4),ux=nz(-3,3),uy=nz(-3,3),P=[ri(-8,2),ri(-6,3)],Q=[P[0]+a*ux,P[1]+a*uy],Rr=[Q[0]+b*ux,Q[1]+b*uy];
+  return mc('coord',3,`P${pt(P)} and Q${pt(Q)} lie on a straight line PQR, with PQ : QR = ${a} : ${b}. Find the coordinates of R.`,pt(Rr),[pt([Q[0]+a*ux,Q[1]+a*uy]),pt([P[0]+b*ux,P[1]+b*uy]),pt([Q[0]-b*ux,Q[1]-b*uy]),pt([Rr[0],Q[1]+b*uy+1])],`P to Q is ${a} parts of (${neg(ux)}, ${neg(uy)}); add ${b} more parts to Q`)},
+ ()=>{for(let i=0;i<300;i++){const r2=pick([25,50,65,85,100,125,130,145,169]),pts=[];for(let x=-13;x<=13;x++){const y=Math.sqrt(r2-x*x);if(Number.isInteger(y)){pts.push([x,y]);if(y)pts.push([x,-y])}}
+   const Ps=pts.filter(p=>p[0]>0&&p[1]>0),Qs=[...new Set(pts.map(p=>p[0]))].filter(x=>x<0);if(!Ps.length||!Qs.length)continue;
+   const P=pick(Ps),Qx=pick(Qs),qy=Math.sqrt(r2-Qx*Qx);if(!qy)continue;const g1=(P[1]-qy)/(P[0]-Qx),g2=(P[1]+qy)/(P[0]-Qx);if((g1>0)===(g2>0))continue;
+   const Qy=g1>0?qy:-qy,g=fr(P[1]-Qy,P[0]-Qx),kf=fsub([P[1],1],fmul(g,[P[0],1]));
+   return nq('coord',5,`Circle C has centre (0, 0) and passes through P${pt(P)}. Line L passes through P and through the point Q on C whose x-coordinate is ${neg(Qx)}. L has a positive gradient and crosses the y-axis at (0, k). Work out the value of k.`,kf[0]/kf[1],{tol:.005,show:fs(kf),work:`r² = ${r2}; Q = ${pt([Qx,Qy])} (the other point gives a negative gradient); gradient = ${fs(g)}; k = ${fs(kf)}`})}
+  return nq('coord',5,`Circle C has centre (0, 0) and passes through P(5, 10). Line L passes through P and through the point Q on C whose x-coordinate is ${M}2. L has a positive gradient and crosses the y-axis at (0, k). Work out the value of k.`,-5,{work:'r² = 125; Q = (−2, −11); gradient 3; k = −5'})},
+ ()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(Math.abs(a)===Math.abs(b));const r2=a*a+b*b,E=(x,y)=>`${poly([x,0]).replace(/^$/,'')}`;
+  const ln=(x,y)=>`${x===1?'':x===-1?M:neg(x)}x ${y<0?M:'+'} ${Math.abs(y)===1?'':Math.abs(y)}y = ${r2}`;
+  return mc('coord',3,`P${pt([a,b])} lies on the circle x² + y² = ${r2}. Which is the equation of the tangent at P?`,ln(a,b),[ln(b,a),ln(a,-b),ln(-a,b),`y = ${fs(fr(b,a))==='1'?'':fs(fr(b,a))}x`],`Radius gradient = ${fs(fr(b,a))}, tangent gradient = ${fs(fr(-a,b))}; this rearranges to ${ln(a,b)}`)}]
+};
+
+function build(keys){
+ const per=keys.length===TOPICS.length?2:Math.max(2,Math.min(6,Math.round(12/keys.length)));const qs=[];
+ for(const k of keys){const gens=shuf(G[k]);for(let i=0;i<per;i++){let q;for(let t=0;t<5;t++){try{q=gens[i%gens.length]();break}catch(e){}}if(q)qs.push(q)}}
+ return qs.map((q,i)=>({...q,id:'q'+i}));
+}
+
+/* ---------- marking ---------- */
+function num(s){s=String(s).replace(/−/g,'-').replace(/[^0-9.\/\-]/g,'');const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return +m[1]/ +m[2];return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+function mark(q,raw){
+ if(q.kind==='mc')return raw===q.ans?q.marks:0;
+ const s=String(raw??'').trim();if(!s)return 0;const v=num(s);if(isNaN(v))return 0;
+ if(q.kind==='frac'){const[n,d]=q.frac;if(Math.abs(v-n/d)>1e-9)return 0;const m=s.replace(/−/g,'-').replace(/\s/g,'').match(/^(-?\d+)\/(-?\d+)$/);return m&&gcd(+m[1],+m[2])!==1?Math.max(0,q.marks-1):q.marks}
+ if(q.mode==='sf3')return(sig(v,3)===sig(q.ans,3)||Math.abs(v-q.ans)<1e-9)?q.marks:0;
+ return Math.abs(v-q.ans)<=q.tol+1e-9?q.marks:0;
+}
+const BOUND=[[9,72.1],[8,61.7],[7,50.8],[6,39.2],[5,28.3],[4,17.1],[3,12.5]];
+const grade=p=>{for(const[g,b]of BOUND)if(p>=b)return String(g);return'U'};
+
+/* ---------- state ---------- */
+const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbw9L4eW2DEioBLEVDY8fxSjkOZkd9P3DdSjdDO0adCRi-TfA8zPWes3W97bXf2ZLuAF/exec';
+let S={view:'start',test:null,ans:{},start:0,student:'',sel:TOPICS.map(t=>t.k),last:null};
+let attempts=[],db=null,dl=null,dbState='loading';
+const LS='edus-assess-',lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch{}};
+const note=t=>{$('note').textContent=t||''};
+
+/* ---------- views ---------- */
+function show(v){S.view=v;for(const s of['start','test','result','history','progress'])$('v-'+s).hidden=s!==v;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v===v||(v==='test'||v==='result')&&b.dataset.v==='start')));
+ if(v==='start')renderStart();if(v==='history')renderHistory();if(v==='progress')renderProgress();window.scrollTo(0,0)}
+
+function renderStart(){
+ $('topics').innerHTML=TOPICS.map(t=>`<button class="chip" data-k="${t.k}" aria-pressed="${S.sel.includes(t.k)}">${t.n}</button>`).join('');
+ const name=S.student||$('student').value,mine=attempts.filter(a=>!name||a.student===name),last=mine.at(-1),best=mine.reduce((m,a)=>Math.max(m,a.pct),0);
+ $('summary').innerHTML=`<h2 style="margin:0 0 14px;font-size:22px">${name?esc(name):'All students'}</h2><div class="stat">
+  <div class="target"><b>95%</b><span>Target score</span></div>
+  <div><b>${last?last.pct+'%':'–'}</b><span>Latest attempt${last?' · grade '+esc(last.grade):''}</span></div>
+  <div><b>${mine.length?best+'%':'–'}</b><span>Best score</span></div>
+  <div><b>${mine.length}</b><span>Attempts recorded</span></div></div>
+  <p class="small" style="margin:14px 0 0">Results are sent to your tutor when you submit, and saved on this device.</p>`;
+}
+
+function renderTest(){
+ const t=S.test;$('tname').textContent=(S.student||'Student')+' · '+t.length+' questions';
+ $('qs').innerHTML=t.map((q,i)=>`<article class="q" id="${q.id}"><h3><span>Q${i+1}</span><span class="tag">${TN[q.topic].n}</span><span>${q.marks} mark${q.marks>1?'s':''}</span></h3><div class="tx">${q.text}</div>${
+  q.kind==='mc'?`<div class="opts" role="group">${q.choices.map((c,j)=>`<button data-q="${q.id}" data-c="${j}" aria-pressed="${S.ans[q.id]===j}">${c}</button>`).join('')}</div>`
+  :`<div class="ans"><input id="in-${q.id}" data-q="${q.id}" inputmode="decimal" autocomplete="off" aria-label="Answer to question ${i+1}" value="${esc(S.ans[q.id]??'')}" placeholder="${q.kind==='frac'?'e.g. 5/12':'Your answer'}"><button class="key" data-k="−" data-q="${q.id}" aria-label="Insert minus">−</button><button class="key" data-k="/" data-q="${q.id}" aria-label="Insert fraction slash">/</button><button class="key" data-k="." data-q="${q.id}" aria-label="Insert decimal point">.</button></div>`}</article>`).join('');
+ progress();
+}
+function progress(){const n=S.test.filter(q=>S.ans[q.id]!==undefined&&S.ans[q.id]!=='').length;$('answered').textContent=`${n} of ${S.test.length} answered`;$('meter').style.width=(100*n/S.test.length)+'%'}
+
+function results(a,qs){ // a = record; qs = live questions (optional)
+ const tops=Object.entries(a.topics).map(([k,v])=>({k,...v,p:Math.round(100*v.s/v.t)}));
+ return `<div class="banner"><div class="big">${a.pct}%</div><div><h2 style="margin:0 0 6px;color:#fff;font-size:26px">${esc(a.student)} · ${a.score} / ${a.total} marks</h2>
+  <p>Predicted grade ${esc(a.grade)} on the November boundaries · ${a.pct>=95?'Target of 95% reached':'Target 95%: '+(95-a.pct)+' percentage points to go'}</p><p>${fmtDate(a.submittedAt)} · ${a.mins} min</p></div></div>
+  <div class="row" style="margin-bottom:8px"><button class="primary" data-pdf="${esc(a.id||'')}">Download report (PDF)</button><button data-new="1">New assessment</button></div>
+  <h2>By topic</h2><div class="bars">${tops.map(t=>`<div class="bar"><span>${TN[t.k]?.n||esc(t.k)} <span class="small">(${t.s}/${t.t})</span></span><span class="tk"><i style="width:${t.p}%;background:${t.p>=95?'var(--ok)':t.p>=60?'var(--ink)':'var(--red)'}"></i></span><strong>${t.p}%</strong></div>`).join('')}</div>
+  <h2>Question review</h2>${a.items.map((it,i)=>{const q=qs?.[i];return`<article class="q"><h3><span>Q${i+1}</span><span class="tag">${TN[it.t]?.n||''}</span><span>${it.s} / ${it.m}</span></h3><div class="tx">${q?q.text:esc(it.q)}</div>
+  <div class="res ${it.s===it.m?'ok':'no'}"><strong>${it.s===it.m?'Correct':it.s>0?'Part marks':'Not correct'}.</strong> Your answer: ${esc(it.a||'(blank)')} · Correct answer: ${q?q.show:esc(it.c)}<br><span class="small" style="color:inherit">Method: ${q?q.work:esc(it.w)}</span></div></article>`}).join('')}`;
+}
+
+function fmtDate(ts){try{return new Date(ts).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch{return''}}
+function students(){return[...new Set(attempts.map(a=>a.student))].sort()}
+function fillSel(id,cur){const s=$(id),list=students();s.innerHTML=(id==='hfilter'?'<option value="">All students</option>':'')+list.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')}
+
+function renderHistory(){
+ fillSel('hfilter',$('hfilter').value||S.student);const f=$('hfilter').value,list=attempts.filter(a=>!f||a.student===f).slice().reverse();
+ $('hlist').innerHTML=list.length?`<table class="list stack"><thead><tr><th>Date</th><th>Student</th><th>Score</th><th>%</th><th>Grade</th><th>Type</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${fmtDate(a.submittedAt)}</td><td>${esc(a.student)}</td><td>${a.score}/${a.total}</td><td><strong>${a.pct}%</strong></td><td>${esc(a.grade)}</td><td>${a.mode==='daily'?'Daily':'Topic focus'}</td><td><div class="row"><button data-view="${esc(a.id)}">View</button><button data-pdf="${esc(a.id)}">PDF</button></div></td></tr>`).join('')}</tbody></table>`
+ :`<p class="lead">No attempts on this device yet. Finished tests appear here.</p>`;
+}
+
+function topicStats(list){return TOPICS.map(t=>{let s=0,T=0;for(const a of list){const v=a.topics?.[t.k];if(v){s+=v.s;T+=v.t}}const lastA=[...list].reverse().find(a=>a.topics?.[t.k]);const l=lastA?Math.round(100*lastA.topics[t.k].s/lastA.topics[t.k].t):null;return{...t,avg:T?Math.round(100*s/T):null,last:l,cnt:list.filter(a=>a.topics?.[t.k]).length}})}
+
+function renderProgress(){
+ const list0=students();const cur=$('pfilter').value||S.student||list0[0]||'';fillSel('pfilter',cur);const name=$('pfilter').value;
+ const list=attempts.filter(a=>a.student===name);$('ptitle').textContent=name?`Progress: ${name}`:'Progress';$('ppdf').hidden=!list.length;
+ if(!list.length){$('pbody').innerHTML='<p class="lead">No attempts recorded for this student yet.</p>';return}
+ const ts=topicStats(list),avg=Math.round(list.reduce((s,a)=>s+a.pct,0)/list.length),best=Math.max(...list.map(a=>a.pct)),weak=ts.filter(t=>t.avg!==null).sort((a,b)=>a.avg-b.avg).slice(0,3);
+ $('pbody').innerHTML=`<div class="stat" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px"><div class="target"><b>${list.at(-1).pct}%</b><span>Latest · target 95%</span></div><div><b>${best}%</b><span>Best</span></div><div><b>${avg}%</b><span>Average</span></div><div><b>${list.length}</b><span>Attempts</span></div></div>
+ <h2>Score by attempt</h2><svg class="trend" id="trend" role="img" aria-label="Score by attempt against the 95% target"></svg>
+ <h2>Topic performance</h2><div class="bars">${ts.map(t=>`<div class="bar"><span>${t.n} <span class="small">${t.avg===null?'(not tested)':`(latest ${t.last}%)`}</span></span><span class="tk"><i style="width:${t.avg??0}%;background:${(t.avg??0)>=95?'var(--ok)':(t.avg??0)>=60?'var(--ink)':'var(--red)'}"></i></span><strong>${t.avg===null?'–':t.avg+'%'}</strong></div>`).join('')}</div>
+ <h2>Focus next</h2><ul>${weak.map(t=>`<li><strong>${t.n}</strong>: ${t.avg}% on average. Revise Day ${t.day} of the retake pack.</li>`).join('')}</ul>`;
+ drawTrend(list);
+}
+let trendRO=null,trendList=[];
+function drawTrend(list){trendList=list;const svg=$('trend');if(!svg)return;if(trendRO)trendRO.disconnect();trendRO=new ResizeObserver(()=>paint());trendRO.observe(svg);paint()}
+function paint(){const svg=$('trend');if(!svg)return;const W=svg.clientWidth||600,H=240,l=40,r=16,t=16,b=30,list=trendList,n=list.length;
+ const X=i=>l+(n<2?(W-l-r)/2:i*(W-l-r)/(n-1)),Y=p=>t+(100-p)*(H-t-b)/100;let s='';
+ for(const g of[0,25,50,75,100])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)" stroke-width="1" opacity=".5"/><text x="${l-8}" y="${Y(g)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${g}</text>`;
+ s+=`<line x1="${l}" x2="${W-r}" y1="${Y(95)}" y2="${Y(95)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-r}" y="${Y(95)-6}" text-anchor="end" font-size="12" fill="var(--redt)">95% target</text>`;
+ s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${list.map((a,i)=>X(i)+','+Y(a.pct)).join(' ')}"/>`;
+ list.forEach((a,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(a.pct)}" r="5" fill="${a.pct>=95?'var(--ok)':'var(--red)'}" stroke="var(--bg)" stroke-width="2"/>`;if(n<=16||i%Math.ceil(n/16)===0)s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${i+1}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+
+/* ---------- test flow ---------- */
+let clock=null;
+function startTest(){
+ const name=$('student').value.trim();if(!name){$('startmsg').textContent='Type the student’s name first.';$('student').focus();return}
+ if(!S.sel.length){$('startmsg').textContent='Choose at least one topic.';return}
+ S.student=name;lsSet('student',name);S.test=build(S.sel);S.ans={};S.start=Date.now();S.mode=S.sel.length===TOPICS.length?'daily':'focus';saveProgress();show('test');renderTest();tick();
+}
+function tick(){clearInterval(clock);clock=setInterval(()=>{if(S.view!=='test')return;const s=Math.floor((Date.now()-S.start)/1000);$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000)}
+function saveProgress(){lsSet('inprogress',S.test?{test:S.test,ans:S.ans,start:S.start,student:S.student,mode:S.mode}:null)}
+function askSubmit(){const left=S.test.filter(q=>S.ans[q.id]===undefined||S.ans[q.id]==='').length;if(!left)return submit();$('cmsg').textContent=`${left} question${left>1?'s are':' is'} unanswered. Submit anyway?`;$('confirm').style.display='block';$('confirm').scrollIntoView({block:'center'})}
+async function submit(){
+ $('confirm').style.display='none';clearInterval(clock);const qs=S.test;let score=0,total=0;const topics={},items=[];
+ for(const q of qs){const g=S.ans[q.id],s=mark(q,g);score+=s;total+=q.marks;(topics[q.topic]??={s:0,t:0});topics[q.topic].s+=s;topics[q.topic].t+=q.marks;
+  items.push({t:q.topic,q:plain(q.text),a:q.kind==='mc'?(g===undefined?'':plain(q.choices[g])):String(g??''),c:plain(q.show),w:plain(q.work),s,m:q.marks})}
+ const pct=Math.round(100*score/total),rec={student:S.student,mode:S.mode||'daily',submittedAt:Date.now(),mins:Math.max(1,Math.round((Date.now()-S.start)/60000)),score,total,pct,grade:grade(pct),topics,items};
+ rec.id=await save(rec);S.last={rec,qs};S.test=null;S.ans={};lsSet('inprogress',null);showResult(rec,qs);
+}
+function showResult(rec,qs){show('result');$('v-result').innerHTML=results(rec,qs)}
+async function save(rec){
+ const id='local-'+rec.submittedAt;const loc=lsGet('attempts')||[];loc.push({...rec,id});lsSet('attempts',loc);attempts=mergeLocal(attempts);
+ const tops=TOPICS.filter(t=>rec.topics[t.k]).map(t=>{const v=rec.topics[t.k];return`${t.n} ${v.s}/${v.t} (${Math.round(100*v.s/v.t)}%)`});
+ const weak=Object.entries(rec.topics).map(([k,v])=>({k,p:v.s/v.t})).filter(x=>x.p<.95).sort((a,b)=>a.p-b.p).slice(0,3).map(x=>`${TN[x.k].n} (Day ${TN[x.k].day})`);
+ const wrong=rec.items.map((it,i)=>({...it,i})).filter(it=>it.s<it.m).map(it=>`Q${it.i+1} ${TN[it.t]?.n}: answered "${it.a||'blank'}", correct ${it.c}`);
+ try{await fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({
+  date:new Date(rec.submittedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
+  assessment:'GCSE Higher daily assessment ('+(rec.mode==='daily'?'daily, all topics':'topic focus')+')',
+  curriculum:`Edexcel GCSE Higher · ${new Date(rec.submittedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${rec.mins} min · Topics: ${tops.join('; ')} · Revise: ${weak.join('; ')||'none'} · Lost marks: ${wrong.join(' | ')||'none'}`,
+  studentName:rec.student,
+  score:`${rec.score}/${rec.total} (${rec.pct}%)`,
+  readiness:`Predicted grade ${rec.grade} · ${rec.pct>=95?'95% target reached':(95-rec.pct)+' points below the 95% target'}`
+ })});rec.sent=true}catch(e){rec.sent=false;note('This result could not be sent to your tutor (no internet connection?). It is saved on this device; download the PDF and send it instead.')}
+ return id;
+}
+function mergeLocal(list){const loc=lsGet('attempts')||[];const ids=new Set(list.map(a=>a.id));return[...list,...loc.filter(a=>!ids.has(a.id))].sort((a,b)=>a.submittedAt-b.submittedAt)}
+
+/* ---------- PDF ---------- */
+const MAP={'√':'sqrt','∛':'cbrt','∜':'4th root ','π':'pi','²':'^2','³':'^3','⁻':'-','¹':'1','≤':'<=','≥':'>=','×':'x','÷':'/','−':'-','°':' deg','£':'GBP ','θ':'theta','–':'-','—':'-','…':'...','’':"'",'‘':"'",'“':'"','”':'"','·':'-','½':'1/2','₀':'0','₁':'1','₂':'2','₃':'3'};
+const safe=s=>String(s??'').replace(/(\d)\u0307(\d*?)(\d)\u0307/g,'($1$2$3 recurring)').replace(/(\d)\u0307/g,'($1 recurring)').replace(/[^\x00-\x7E]/g,c=>MAP[c]??'');
+function pdfStart(title,who){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});const head=()=>{d.setFillColor(10,10,10);d.rect(0,0,210,22,'F');d.setFillColor(240,39,17);d.rect(0,22,210,1.5,'F');d.setFont('helvetica','bold');d.setFontSize(16);d.setTextColor(255,255,255);d.text('EDU',14,13);d.setTextColor(240,39,17);d.text('synthesis',14+d.getTextWidth('EDU'),13);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(200,200,200);d.text('...infinite learning.',14,18);d.setTextColor(255,255,255);d.setFontSize(10);d.text(safe(title),196,11,{align:'right'});d.text(safe(who),196,17,{align:'right'})};head();
+ const c={d,y:32,head};c.need=h=>{if(c.y+h>282){d.addPage();head();c.y=32}};c.txt=(s,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);d.setTextColor(...(o.col||[10,10,10]));const L=d.splitTextToSize(safe(s),o.w||182);const lh=(o.size||10)*.45;for(const l of L){c.need(lh);d.text(l,o.x||14,c.y);c.y+=lh}c.y+=o.after??1.5};return c}
+function pdfEnd(c){const d=c.d,n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(110,110,110);d.text('Prepared by Olusegun Ilori, EDUsynthesis',14,291);d.text(`Page ${i} of ${n}`,196,291,{align:'right'})}return d.output('blob')}
+function pdfBars(c,rows){const d=c.d;for(const r of rows){c.need(8);d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(10,10,10);d.text(safe(r.label),14,c.y+3.5);d.setDrawColor(90,90,90);d.setLineWidth(.3);d.rect(100,c.y,70,4.5);if(r.p!==null){d.setFillColor(...(r.p>=95?[13,122,56]:r.p>=60?[10,10,10]:[240,39,17]));d.rect(100,c.y,70*r.p/100,4.5,'F')}d.text(r.p===null?'-':r.p+'%'+(r.extra?'  '+safe(r.extra):''),174,c.y+3.5);c.y+=7}c.y+=5}
+function attemptPDF(a){
+ const c=pdfStart('Assessment report',a.student),d=c.d;
+ c.txt(a.student,{b:1,size:18,after:2});c.txt(`${fmtDate(a.submittedAt)}  |  ${a.mode==='daily'?'Daily assessment':'Topic-focus assessment'}  |  ${a.mins} min`,{size:10,col:[80,80,80],after:5});
+ c.need(26);d.setFillColor(10,10,10);d.roundedRect(14,c.y,182,22,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(26);d.setTextColor(240,39,17);d.text(a.pct+'%',20,c.y+14.5);d.setFontSize(12);d.setTextColor(255,255,255);d.text(`${a.score} / ${a.total} marks   |   Predicted grade ${a.grade}`,62,c.y+10);d.setFont('helvetica','normal');d.setFontSize(10);d.text(a.pct>=95?'Target of 95% reached':`Target 95%: ${95-a.pct} percentage points to go`,62,c.y+16);c.y+=30;
+ c.txt('Performance by topic',{b:1,size:13,after:3});pdfBars(c,Object.entries(a.topics).map(([k,v])=>({label:`${TN[k]?.n||k} (${v.s}/${v.t})`,p:Math.round(100*v.s/v.t)})));
+ const weak=Object.entries(a.topics).map(([k,v])=>({k,p:v.s/v.t})).filter(x=>x.p<.95).sort((x,y)=>x.p-y.p);
+ if(weak.length){c.txt('Focus next',{b:1,size:13,after:2});for(const w of weak.slice(0,4))c.txt(`- ${TN[w.k]?.n}: revise Day ${TN[w.k]?.day} of the retake pack.`,{after:1})}c.y+=4;
+ c.txt('Question review',{b:1,size:13,after:3});
+ a.items.forEach((it,i)=>{c.need(22);c.txt(`Q${i+1}  ${TN[it.t]?.n||''}  -  ${it.s}/${it.m} ${it.s===it.m?'(correct)':'(not correct)'}`,{b:1,size:10,col:it.s===it.m?[13,122,56]:[200,30,10],after:1});c.txt(it.q,{size:9.5,after:1});c.txt(`Answer given: ${it.a||'(blank)'}     Correct answer: ${it.c}`,{size:9.5,after:1});c.txt(`Method: ${it.w}`,{size:9,col:[80,80,80],after:4})});
+ return pdfEnd(c)}
+function progressPDF(name){
+ const list=attempts.filter(a=>a.student===name),c=pdfStart('Progress report',name),d=c.d,ts=topicStats(list),avg=Math.round(list.reduce((s,a)=>s+a.pct,0)/list.length);
+ c.txt(name,{b:1,size:18,after:2});c.txt(`${list.length} attempt${list.length>1?'s':''} from ${fmtDate(list[0].submittedAt)} to ${fmtDate(list.at(-1).submittedAt)}  |  Target 95%`,{col:[80,80,80],after:5});
+ c.txt(`Latest ${list.at(-1).pct}% (grade ${list.at(-1).grade})   Best ${Math.max(...list.map(a=>a.pct))}%   Average ${avg}%`,{b:1,size:12,after:5});
+ c.txt('Score by attempt',{b:1,size:13,after:3});c.need(62);const x0=24,y0=c.y,W=168,H=50,n=list.length,X=i=>x0+(n<2?W/2:i*W/(n-1)),Y=p=>y0+H-p*H/100;
+ d.setDrawColor(150,150,150);d.setLineWidth(.2);for(const g of[0,50,100]){d.line(x0,Y(g),x0+W,Y(g));d.setFontSize(8);d.setTextColor(90,90,90);d.text(String(g),x0-3,Y(g)+1,{align:'right'})}
+ d.setDrawColor(240,39,17);d.setLineWidth(.5);d.setLineDashPattern([2,1.5],0);d.line(x0,Y(95),x0+W,Y(95));d.setLineDashPattern([],0);d.setTextColor(240,39,17);d.text('95% target',x0+W,Y(95)-1.5,{align:'right'});
+ d.setDrawColor(10,10,10);d.setLineWidth(.7);for(let i=1;i<n;i++)d.line(X(i-1),Y(list[i-1].pct),X(i),Y(list[i].pct));list.forEach((a,i)=>{d.setFillColor(...(a.pct>=95?[13,122,56]:[240,39,17]));d.circle(X(i),Y(a.pct),1.2,'F')});c.y=y0+H+9;
+ c.txt('Topic performance (average across attempts)',{b:1,size:13,after:3});pdfBars(c,ts.map(t=>({label:t.n,p:t.avg,extra:t.last===null?'':`latest ${t.last}%`})));
+ const weak=ts.filter(t=>t.avg!==null&&t.avg<95).sort((a,b)=>a.avg-b.avg).slice(0,4);if(weak.length){c.txt('Focus next',{b:1,size:13,after:2});for(const w of weak)c.txt(`- ${w.n} (${w.avg}%): revise Day ${w.day} of the retake pack.`,{after:1});c.y+=3}
+ c.txt('All attempts',{b:1,size:13,after:3});const cols=[14,74,104,124,144],row=(v,b)=>{c.need(6);d.setFont('helvetica',b?'bold':'normal');d.setFontSize(9.5);d.setTextColor(10,10,10);v.forEach((x,i)=>d.text(safe(x),cols[i],c.y));c.y+=2;d.setDrawColor(160,160,160);d.setLineWidth(.2);d.line(14,c.y,196,c.y);c.y+=4};
+ row(['Date','Score','%','Grade','Type'],1);for(const a of[...list].reverse())row([fmtDate(a.submittedAt),a.score+'/'+a.total,a.pct+'%',a.grade,a.mode==='daily'?'Daily':'Topic focus']);
+ return pdfEnd(c)}
+async function savePDF(blob,name){
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+ catch(e){note('The PDF could not be downloaded on this device. Try again on a computer or in another browser.')}
+}
+const fname=(n,kind,ts)=>{const dt=new Date(ts||Date.now());const ds=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;return`${String(n).replace(/[^A-Za-z0-9 \-]/g,'').trim()||'Student'} ${kind} ${ds}.pdf`};
+
+/* ---------- events ---------- */
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;if(v==='start'&&S.test){show('test');progress();return}show(v)});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;S.sel=S.sel.includes(k)?S.sel.filter(x=>x!==k):[...S.sel,k];b.setAttribute('aria-pressed',S.sel.includes(k))});
+$('allt').addEventListener('click',()=>{S.sel=TOPICS.map(t=>t.k);renderStart()});
+$('go').addEventListener('click',startTest);
+$('student').addEventListener('input',e=>{S.student=e.target.value.trim();renderStart()});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.q;
+ if(b.dataset.c!==undefined){S.ans[id]=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+ else if(b.dataset.k){const inp=$('in-'+id);const k=b.dataset.k==='−'?'-':b.dataset.k;const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;inp.value=inp.value.slice(0,st)+k+inp.value.slice(en);S.ans[id]=inp.value;inp.focus();try{inp.setSelectionRange(st+1,st+1)}catch{}}
+ progress();saveProgress()});
+$('qs').addEventListener('input',e=>{const id=e.target.dataset.q;if(!id)return;S.ans[id]=e.target.value;progress();saveProgress()});
+$('submit').addEventListener('click',askSubmit);$('submit2').addEventListener('click',askSubmit);
+$('cyes').addEventListener('click',submit);$('cno').addEventListener('click',()=>{$('confirm').style.display='none'});
+$('quit').addEventListener('click',()=>{S.test=null;S.ans={};lsSet('inprogress',null);clearInterval(clock);show('start')});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.new){show('start')}
+ if(b.dataset.view!==undefined){const a=attempts.find(x=>x.id===b.dataset.view);if(a)showResult(a,null)}
+ if(b.dataset.pdf!==undefined){const a=attempts.find(x=>x.id===b.dataset.pdf)||S.last?.rec;if(!a)return;if(!window.jspdf){note('The PDF tool is still loading. Try again in a moment.');return}await savePDF(attemptPDF(a),fname(a.student,'assessment',a.submittedAt))}});
+$('hfilter').addEventListener('change',renderHistory);$('pfilter').addEventListener('change',renderProgress);
+$('ppdf').addEventListener('click',async()=>{const n=$('pfilter').value;if(!n)return;if(!window.jspdf){note('The PDF tool is still loading. Try again in a moment.');return}await savePDF(progressPDF(n),fname(n,'progress report'))});
+addEventListener('claude:export',e=>e.detail.setRows('#hlist table',attempts.map(a=>({Date:fmtDate(a.submittedAt),Student:a.student,Score:`${a.score}/${a.total}`,Percent:a.pct+'%',Grade:a.grade}))));
+
+function renderAll(){if(S.view==='start')renderStart();if(S.view==='history')renderHistory();if(S.view==='progress')renderProgress()}
+
+/* ---------- boot ---------- */
+function start(data){
+ S.student=lsGet('student')||'';$('student').value=S.student;
+ const ip=data?.test?data:lsGet('inprogress');
+ if(ip?.test){Object.assign(S,{test:ip.test,ans:ip.ans||{},start:ip.start||Date.now(),student:ip.student||S.student,mode:ip.mode});show('test');renderTest();tick()}else show('start');
+ window.claude?.hot?.snapshot?.(()=>({test:S.test,ans:S.ans,start:S.start,student:S.student,mode:S.mode}));
+ connect();
+}
+function connect(){dbState='local';attempts=mergeLocal([]);renderAll()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
