@@ -41,6 +41,7 @@ nav button[aria-current=true]{background:#fff;color:#0A0A0A;border-color:#fff}
 <header><div class="wrap"><div class="brand"><img src="assets/lockup_dark.png" alt="EDUsynthesis" style="height:44px;width:auto;display:block"><small>GCSE Higher daily assessment</small></div>
 <nav aria-label="Sections"><button data-v="start" aria-current="true">Take a test</button><button data-v="history">My attempts</button><button data-v="progress">My progress</button><button data-v="tutor">Tutor</button></nav></div></header>
 <div id="note" role="status"></div>
+<div id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="box"><div class="top"><strong id="vtitle">Show me how</strong><button id="vclose" aria-label="Close the video">Close</button></div><video id="vplayer" controls playsinline preload="metadata"></video><p id="vnote">This video shows the method with different numbers. Use the same steps on your question.</p></div></div>
 
 <style>
 main{padding:28px 0 64px}
@@ -106,6 +107,19 @@ section.cover h2{color:#fff;font-size:26px;margin:4px 0 14px}section.cover h3{co
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cgrid div{border:1.5px solid #8a8a8a;border-radius:10px;padding:8px 12px}.cgrid span{display:block;font-size:12px;color:#cfcfcf}.cgrid b{font-size:16px}
 .sech{border-top:4px solid var(--red);margin:26px 0 14px;padding-top:10px}.sech h2{margin:0 0 4px;font-size:24px}.sech p{margin:0;color:var(--mute)}
 .q .qn{color:var(--ink);font-weight:700}.tot{text-align:right;font-weight:600;font-size:14px;margin:10px 0 0}
+.q h3{align-items:center}
+button.help{margin-left:auto;min-height:44px;padding:6px 14px;border-color:var(--red);color:var(--redt);background:var(--bg);display:inline-flex;align-items:center;gap:8px;font-size:15px}
+button.help::before{content:'';width:0;height:0;border-left:11px solid var(--red);border-top:7px solid transparent;border-bottom:7px solid transparent}
+button.help[data-seen]{background:var(--badbg)}
+.helped{border:1.5px solid var(--red);color:var(--redt);border-radius:999px;padding:0 10px;font-size:13px}
+#vmodal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px}
+#vmodal.on{display:flex}
+#vmodal .box{width:min(100%,1000px);background:#0A0A0A;border:2px solid #8a8a8a;border-radius:16px;padding:12px;color:#fff}
+#vmodal .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#vmodal .top strong{flex:1;font-family:Poppins,Inter,sans-serif}
+#vmodal .top button{background:#0A0A0A;color:#fff;border-color:#bdbdbd}
+#vmodal video{display:block;width:100%;max-height:calc(100vh - 140px);border-radius:10px;background:#000;aspect-ratio:16/9}
+#vmodal p{margin:8px 2px 0;font-size:14px;color:#cfcfcf}
 #confirm{display:none;margin:14px 0;padding:14px;border:2px solid var(--red);border-radius:12px}
 </style>
 <section id="v-test" hidden>
@@ -513,6 +527,12 @@ for(const t of TOPICS)TN[t.k]=t;
 
 // 1 = needs a calculator (goes in Section B), 0 = non-calculator (Section A). One flag per generator, in order.
 const CALC={hist:[0,0,1,0],surd:[0,0,0,0,0],sform:[0,1,0,1],alg:[0,0,1,0],pct:[1,1,1],prob:[0,1,0,1],trig:[1,1,1,1,1],graph:[1,0,1,0],sim:[0,0,0],circ:[0,0,0,1],coord:[0,0,0,0],nfdp:[0,0,0],ratio:[0,1,1,1],afrac:[0,0,0],eqn:[0,0,0],ineq:[0,0,0],seq:[0,0,1],func:[0,0,0,0],proof:[0,0],angle:[0,0,0],rtrig:[1,1,0,1],mens:[0,0,1,1,0],vec:[0,1,0],trans:[0,0,0],venn:[0,0,0],stats:[1,1,0,0]};
+// "Show me how" explainer videos, one per question type (topic key + generator number)
+const VID_DIR='gcse-videos/';
+const VIDS=new Set(Object.entries(CALC).flatMap(([k,f])=>f.map((_,i)=>k+'-'+(i+1))));
+const hasVid=v=>!!v&&VIDS.has(v);
+function openVid(vid,label){const m=$('vmodal'),p=$('vplayer');$('vtitle').textContent='Show me how'+(label?': '+label:'');p.src=VID_DIR+vid+'.mp4';m.classList.add('on');$('vclose').focus();try{p.play().catch(()=>{})}catch{}}
+function closeVid(){const m=$('vmodal'),p=$('vplayer');try{p.pause()}catch{}p.removeAttribute('src');try{p.load()}catch{}m.classList.remove('on')}
 function build(keys){
  const gap=keys.length===GAP.length&&GAP.every(k=>keys.includes(k));const per=keys.length===TOPICS.length?1:gap?2:Math.max(1,Math.min(6,Math.round(12/keys.length)));
  const qs=[],capA=Math.ceil(keys.length*per*.52);let nA=0;
@@ -521,7 +541,7 @@ function build(keys){
   for(let i=0;i<per;i++){let gi=idx[i%idx.length];
    if(!fl[gi]&&nA>=capA){const c=idx.find(j=>fl[j]);if(c!==undefined)gi=c}
    let q;for(let t=0;t<5;t++){try{q=G[k][gi]();break}catch(e){}}
-   if(q){q.sec=fl[gi]?'B':'A';if(q.sec==='A')nA++;qs.push(q)}}}
+   if(q){q.sec=fl[gi]?'B':'A';q.vid=k+'-'+(gi+1);if(q.sec==='A')nA++;qs.push(q)}}}
  const ord=t=>TOPICS.findIndex(x=>x.k===t);
  qs.sort((a,b)=>(a.sec<b.sec?-1:a.sec>b.sec?1:0)||a.marks-b.marks||ord(a.topic)-ord(b.topic));
  return qs.map((q,i)=>({...q,id:'q'+i}));
@@ -546,7 +566,7 @@ const grade=p=>{for(const[g,b]of BOUND)if(p>=b)return String(g);return'U'};
 const ATTEMPTS_ENDPOINT='https://script.google.com/macros/s/AKfycbw81csab5ubChwEYxiR3wCApJItZf_qcA987i7p8HmLJAK07QMw5PCJwv5zRE-qw8h4eg/exec';
 let tutor=false;
 const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbw9L4eW2DEioBLEVDY8fxSjkOZkd9P3DdSjdDO0adCRi-TfA8zPWes3W97bXf2ZLuAF/exec';
-let S={view:'start',test:null,ans:{},start:0,student:'',sel:TOPICS.map(t=>t.k),last:null};
+let S={view:'start',test:null,ans:{},help:{},start:0,student:'',sel:TOPICS.map(t=>t.k),last:null};
 let attempts=[],db=null,dl=null,dbState='loading';
 const LS='edus-assess-',lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch{}};
 const note=t=>{$('note').textContent=t||''};
@@ -576,7 +596,7 @@ function renderTest(){
   <h3>Instructions</h3><ul><li>Answer <b>all</b> questions.</li>${cnt('A').length?'<li><b>Section A</b>: you must <b>not</b> use a calculator.</li>':''}${cnt('B').length?'<li><b>Section B</b>: you may use a calculator.</li>':''}<li>Work on paper and show your method; only the final answer you enter here is marked.</li><li>Give answers to the accuracy asked for. If none is given, give exact values or 3 significant figures.</li><li>Diagrams are not accurately drawn unless stated.</li></ul>
   <h3>Information</h3><ul><li>The marks for each question are shown next to it.</li><li>Questions in each section get harder as you go.</li></ul></section>`;
  t.forEach((q,i)=>{const sc=q.sec||'A';if(sc!==prev){h+=secHead(sc,cnt(sc).length,mk(cnt(sc)));prev=sc}
-  h+=`<article class="q" id="${q.id}"><h3><span class="qn">Question ${i+1}</span></h3><div class="tx">${q.text}</div>${
+  h+=`<article class="q" id="${q.id}"><h3><span class="qn">Question ${i+1}</span>${hasVid(q.vid)?`<button class="help" data-help="${q.id}"${S.help[q.id]?' data-seen="1"':''}>Show me how</button>`:''}</h3><div class="tx">${q.text}</div>${
   q.kind==='mc'?`<div class="opts" role="group">${q.choices.map((c,j)=>`<button data-q="${q.id}" data-c="${j}" aria-pressed="${S.ans[q.id]===j}">${c}</button>`).join('')}</div>`
   :`<div class="ans"><input id="in-${q.id}" data-q="${q.id}" inputmode="decimal" autocomplete="off" aria-label="Answer to question ${i+1}" value="${esc(S.ans[q.id]??'')}" placeholder="${q.kind==='frac'?'e.g. 5/12':'Your answer'}"><button class="key" data-k="−" data-q="${q.id}" aria-label="Insert minus">−</button><button class="key" data-k="/" data-q="${q.id}" aria-label="Insert fraction slash">/</button><button class="key" data-k="." data-q="${q.id}" aria-label="Insert decimal point">.</button></div>`}<p class="tot">(Total for Question ${i+1} is ${q.marks} mark${q.marks>1?'s':''})</p></article>`});
  h+=`<p class="tot" style="text-align:center;font-size:16px;margin:18px 0">TOTAL FOR PAPER IS ${T} MARKS</p>`;
@@ -587,20 +607,21 @@ function progress(){const n=S.test.filter(q=>S.ans[q.id]!==undefined&&S.ans[q.id
 function results(a,qs){ // a = record; qs = live questions (optional)
  const tops=Object.entries(a.topics).map(([k,v])=>({k,...v,p:Math.round(100*v.s/v.t)}));
  return `<div class="banner"><div class="big">${a.pct}%</div><div><h2 style="margin:0 0 6px;color:#fff;font-size:26px">${esc(a.student)} · ${a.score} / ${a.total} marks</h2>
-  <p>Predicted grade ${esc(a.grade)} on the November boundaries · ${a.pct>=95?'Target of 95% reached':'Target 95%: '+(95-a.pct)+' percentage points to go'}</p>${a.sections?`<p>${Object.entries(a.sections).sort().map(([k,v])=>`Section ${k} (${k==='A'?'non-calculator':'calculator'}): ${v.s}/${v.t}`).join(' · ')}</p>`:''}<p>${fmtDate(a.submittedAt)} · ${a.mins} min</p></div></div>
+  <p>Predicted grade ${esc(a.grade)} on the November boundaries · ${a.pct>=95?'Target of 95% reached':'Target 95%: '+(95-a.pct)+' percentage points to go'}</p>${a.sections?`<p>${Object.entries(a.sections).sort().map(([k,v])=>`Section ${k} (${k==='A'?'non-calculator':'calculator'}): ${v.s}/${v.t}`).join(' · ')}</p>`:''}<p>${fmtDate(a.submittedAt)} · ${a.mins} min${helpLine(a)?' · '+helpLine(a):''}</p></div></div>
   <div class="row" style="margin-bottom:8px"><button class="primary" data-pdf="${esc(a.id||'')}">Download report (PDF)</button><button data-new="1">New assessment</button></div>
   <h2>By topic</h2><div class="bars">${tops.map(t=>`<div class="bar"><span>${TN[t.k]?.n||esc(t.k)} <span class="small">(${t.s}/${t.t})</span></span><span class="tk"><i style="width:${t.p}%;background:${t.p>=95?'var(--ok)':t.p>=60?'var(--ink)':'var(--red)'}"></i></span><strong>${t.p}%</strong></div>`).join('')}</div>
-  <h2>Question review</h2>${a.items.map((it,i)=>{const q=qs?.[i],hd=it.sec&&it.sec!==a.items[i-1]?.sec?`<div class="sech"><h2>${SECT[it.sec][0]}</h2></div>`:'';return hd+`<article class="q"><h3><span class="qn">Question ${i+1}</span><span class="tag">${TN[it.t]?.n||''}</span><span>${it.s} / ${it.m}</span></h3><div class="tx">${q?q.text:esc(it.q)}</div>
+  <h2>Question review</h2>${a.items.map((it,i)=>{const q=qs?.[i],hd=it.sec&&it.sec!==a.items[i-1]?.sec?`<div class="sech"><h2>${SECT[it.sec][0]}</h2></div>`:'';return hd+`<article class="q"><h3><span class="qn">Question ${i+1}</span><span class="tag">${TN[it.t]?.n||''}</span><span>${it.s} / ${it.m}</span>${it.h?`<span class="helped">Used Show me how${it.h>1?' ('+it.h+'×)':''}</span>`:''}${hasVid(it.v||q?.vid)?`<button class="help" data-vid="${esc(it.v||q?.vid)}" data-label="${esc(TN[it.t]?.n||'')}">Show me how</button>`:''}</h3><div class="tx">${q?q.text:esc(it.q)}</div>
   <div class="res ${it.s===it.m?'ok':'no'}"><strong>${it.s===it.m?'Correct':it.s>0?'Part marks':'Not correct'}.</strong> Your answer: ${esc(it.a||'(blank)')} · Correct answer: ${q?q.show:esc(it.c)}<br><span class="small" style="color:inherit">Method: ${q?q.work:esc(it.w)}</span></div></article>`}).join('')}`;
 }
 
+function helpLine(a){const n=a.helpQs??(a.items||[]).filter(it=>it.h).length;return n?`Show me how used on ${n} question${n>1?'s':''}`:''}
 function fmtDate(ts){try{return new Date(ts).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch{return''}}
 function students(){return[...new Set(attempts.map(a=>a.student))].sort()}
 function fillSel(id,cur){const s=$(id),list=students();s.innerHTML=(id==='hfilter'?'<option value="">All students</option>':'')+list.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')}
 
 function renderHistory(){
  fillSel('hfilter',$('hfilter').value||S.student);const f=$('hfilter').value,list=attempts.filter(a=>!f||a.student===f).slice().reverse();
- $('hlist').innerHTML=list.length?`<table class="list stack"><thead><tr><th>Date</th><th>Student</th><th>Score</th><th>%</th><th>Grade</th><th>Type</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${fmtDate(a.submittedAt)}</td><td>${esc(a.student)}</td><td>${a.score}/${a.total}</td><td><strong>${a.pct}%</strong></td><td>${esc(a.grade)}</td><td>${({daily:'Full course',gap:'Mock gaps',focus:'Topic focus'}[a.mode]||'Topic focus')}</td><td><div class="row"><button data-view="${esc(a.id)}">View</button><button data-pdf="${esc(a.id)}">PDF</button></div></td></tr>`).join('')}</tbody></table>`
+ $('hlist').innerHTML=list.length?`<table class="list stack"><thead><tr><th>Date</th><th>Student</th><th>Score</th><th>%</th><th>Grade</th><th>Type</th><th>Show me how</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td>${fmtDate(a.submittedAt)}</td><td>${esc(a.student)}</td><td>${a.score}/${a.total}</td><td><strong>${a.pct}%</strong></td><td>${esc(a.grade)}</td><td>${({daily:'Full course',gap:'Mock gaps',focus:'Topic focus'}[a.mode]||'Topic focus')}</td><td>${(a.helpQs??(a.items||[]).filter(it=>it.h).length)||'None'}</td><td><div class="row"><button data-view="${esc(a.id)}">View</button><button data-pdf="${esc(a.id)}">PDF</button></div></td></tr>`).join('')}</tbody></table>`
  :`<p class="lead">No attempts on this device yet. Finished tests appear here.</p>`;
 }
 
@@ -632,18 +653,19 @@ let clock=null;
 function startTest(){
  const name=$('student').value.trim();if(!name){$('startmsg').textContent='Type the student’s name first.';$('student').focus();return}
  if(!S.sel.length){$('startmsg').textContent='Choose at least one topic.';return}
- S.student=name;lsSet('student',name);S.test=build(S.sel);S.ans={};S.start=Date.now();S.mode=S.sel.length===TOPICS.length?'daily':(S.sel.length===GAP.length&&GAP.every(k=>S.sel.includes(k)))?'gap':'focus';saveProgress();show('test');renderTest();tick();
+ S.student=name;lsSet('student',name);S.test=build(S.sel);S.ans={};S.help={};S.start=Date.now();S.mode=S.sel.length===TOPICS.length?'daily':(S.sel.length===GAP.length&&GAP.every(k=>S.sel.includes(k)))?'gap':'focus';saveProgress();show('test');renderTest();tick();
 }
 function tick(){clearInterval(clock);clock=setInterval(()=>{if(S.view!=='test')return;const s=Math.floor((Date.now()-S.start)/1000);$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000)}
-function saveProgress(){lsSet('inprogress',S.test?{test:S.test,ans:S.ans,start:S.start,student:S.student,mode:S.mode}:null)}
+function saveProgress(){lsSet('inprogress',S.test?{test:S.test,ans:S.ans,help:S.help,start:S.start,student:S.student,mode:S.mode}:null)}
 function askSubmit(){const left=S.test.filter(q=>S.ans[q.id]===undefined||S.ans[q.id]==='').length;if(!left)return submit();$('cmsg').textContent=`${left} question${left>1?'s are':' is'} unanswered. Submit anyway?`;$('confirm').style.display='block';$('confirm').scrollIntoView({block:'center'})}
 async function submit(){
  $('confirm').style.display='none';clearInterval(clock);const qs=S.test;let score=0,total=0;const topics={},items=[];
  for(const q of qs){const g=S.ans[q.id],s=mark(q,g);score+=s;total+=q.marks;(topics[q.topic]??={s:0,t:0});topics[q.topic].s+=s;topics[q.topic].t+=q.marks;
-  items.push({sec:q.sec||'A',t:q.topic,q:plain(q.text),a:q.kind==='mc'?(g===undefined?'':plain(q.choices[g])):String(g??''),c:plain(q.show),w:plain(q.work),s,m:q.marks})}
+  items.push({h:S.help[q.id]||0,v:q.vid||'',sec:q.sec||'A',t:q.topic,q:plain(q.text),a:q.kind==='mc'?(g===undefined?'':plain(q.choices[g])):String(g??''),c:plain(q.show),w:plain(q.work),s,m:q.marks})}
  const sections={};for(const q of qs){const sc=q.sec||'A';(sections[sc]??={s:0,t:0});sections[sc].t+=q.marks;sections[sc].s+=mark(q,S.ans[q.id])}
  const pct=Math.round(100*score/total),rec={sections,student:S.student,mode:S.mode||'daily',submittedAt:Date.now(),mins:Math.max(1,Math.round((Date.now()-S.start)/60000)),score,total,pct,grade:grade(pct),topics,items};
- rec.id=await save(rec);S.last={rec,qs};S.test=null;S.ans={};lsSet('inprogress',null);showResult(rec,qs);
+ rec.helpQs=items.filter(it=>it.h).length;rec.helpViews=items.reduce((n,it)=>n+(it.h||0),0);
+ rec.id=await save(rec);S.last={rec,qs};S.test=null;S.ans={};S.help={};lsSet('inprogress',null);showResult(rec,qs);
 }
 function showResult(rec,qs){show('result');$('v-result').innerHTML=results(rec,qs)}
 async function save(rec){
@@ -655,7 +677,7 @@ async function save(rec){
  try{await fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({
   date:new Date(rec.submittedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
   assessment:'GCSE Higher daily assessment ('+({daily:'full course',gap:'mock-gap topics',focus:'topic focus'}[rec.mode]||'topic focus')+')',
-  curriculum:`Edexcel GCSE Higher · ${new Date(rec.submittedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${rec.mins} min · Topics: ${tops.join('; ')} · Revise: ${weak.join('; ')||'none'} · Lost marks: ${wrong.join(' | ')||'none'}`,
+  curriculum:`Edexcel GCSE Higher · ${new Date(rec.submittedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${rec.mins} min · Topics: ${tops.join('; ')} · Revise: ${weak.join('; ')||'none'} · Lost marks: ${wrong.join(' | ')||'none'} · Show me how: ${rec.helpQs?rec.items.map((it,i)=>it.h?`Q${i+1} ${TN[it.t]?.n}${it.h>1?' ('+it.h+'x)':''}`:'').filter(Boolean).join('; '):'not used'}`,
   studentName:rec.student,
   score:`${rec.score}/${rec.total} (${rec.pct}%)`,
   readiness:`Predicted grade ${rec.grade} · ${rec.pct>=95?'95% target reached':(95-rec.pct)+' points below the 95% target'}`
@@ -675,12 +697,13 @@ function attemptPDF(a){
  const c=pdfStart('Assessment report',a.student),d=c.d;
  c.txt(a.student,{b:1,size:18,after:2});c.txt(`${fmtDate(a.submittedAt)}  |  ${({daily:'Full GCSE Higher assessment',gap:'Mock-gap assessment',focus:'Topic-focus assessment'}[a.mode]||'Assessment')}  |  ${a.mins} min`,{size:10,col:[80,80,80],after:5});
  c.need(26);d.setFillColor(10,10,10);d.roundedRect(14,c.y,182,22,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(26);d.setTextColor(240,39,17);d.text(a.pct+'%',20,c.y+14.5);d.setFontSize(12);d.setTextColor(255,255,255);d.text(`${a.score} / ${a.total} marks   |   Predicted grade ${a.grade}`,62,c.y+10);d.setFont('helvetica','normal');d.setFontSize(10);d.text(a.pct>=95?'Target of 95% reached':`Target 95%: ${95-a.pct} percentage points to go`,62,c.y+16);c.y+=30;
+ if(helpLine(a))c.txt(helpLine(a)+': '+a.items.map((it,i)=>it.h?'Q'+(i+1):'').filter(Boolean).join(', '),{b:1,size:11,col:[200,30,10],after:3});
  if(a.sections)c.txt(Object.entries(a.sections).sort().map(([k,v])=>`Section ${k} (${k==='A'?'non-calculator':'calculator'}): ${v.s}/${v.t} (${Math.round(100*v.s/v.t)}%)`).join('     '),{b:1,size:11,after:4});
  c.txt('Performance by topic',{b:1,size:13,after:3});pdfBars(c,Object.entries(a.topics).map(([k,v])=>({label:`${TN[k]?.n||k} (${v.s}/${v.t})`,p:Math.round(100*v.s/v.t)})));
  const weak=Object.entries(a.topics).map(([k,v])=>({k,p:v.s/v.t})).filter(x=>x.p<.95).sort((x,y)=>x.p-y.p);
  if(weak.length){c.txt('Focus next',{b:1,size:13,after:2});for(const w of weak.slice(0,4))c.txt(`- ${TN[w.k]?.n}: ${rev(TN[w.k])}.`,{after:1})}c.y+=4;
  c.txt('Question review',{b:1,size:13,after:3});
- a.items.forEach((it,i)=>{if(it.sec&&it.sec!==a.items[i-1]?.sec){c.need(30);c.y+=2;c.txt(SECT[it.sec][0],{b:1,size:12,col:[240,39,17],after:2})}c.need(22);c.txt(`Question ${i+1}  ${TN[it.t]?.n||''}  -  ${it.s}/${it.m} ${it.s===it.m?'(correct)':'(not correct)'}`,{b:1,size:10,col:it.s===it.m?[13,122,56]:[200,30,10],after:1});c.txt(it.q,{size:9.5,after:1});c.txt(`Answer given: ${it.a||'(blank)'}     Correct answer: ${it.c}`,{size:9.5,after:1});c.txt(`Method: ${it.w}`,{size:9,col:[80,80,80],after:4})});
+ a.items.forEach((it,i)=>{if(it.sec&&it.sec!==a.items[i-1]?.sec){c.need(30);c.y+=2;c.txt(SECT[it.sec][0],{b:1,size:12,col:[240,39,17],after:2})}c.need(22);c.txt(`Question ${i+1}  ${TN[it.t]?.n||''}  -  ${it.s}/${it.m} ${it.s===it.m?'(correct)':'(not correct)'}${it.h?'  -  used Show me how':''}`,{b:1,size:10,col:it.s===it.m?[13,122,56]:[200,30,10],after:1});c.txt(it.q,{size:9.5,after:1});c.txt(`Answer given: ${it.a||'(blank)'}     Correct answer: ${it.c}`,{size:9.5,after:1});c.txt(`Method: ${it.w}`,{size:9,col:[80,80,80],after:4})});
  return pdfEnd(c)}
 function progressPDF(name){
  const list=attempts.filter(a=>a.student===name),c=pdfStart('Progress report',name),d=c.d,ts=topicStats(list),avg=Math.round(list.reduce((s,a)=>s+a.pct,0)/list.length);
@@ -709,15 +732,19 @@ $('pAll').addEventListener('click',()=>{S.sel=TOPICS.map(t=>t.k);renderStart()})
 $('pGap').addEventListener('click',()=>{S.sel=GAP.slice();renderStart()});
 $('go').addEventListener('click',startTest);
 $('student').addEventListener('input',e=>{S.student=e.target.value.trim();renderStart()});
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.q;
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.help){const q=S.test.find(x=>x.id===b.dataset.help);if(!q)return;S.help[q.id]=(S.help[q.id]||0)+1;b.dataset.seen='1';saveProgress();openVid(q.vid,TN[q.topic]?.n);return}
+ const id=b.dataset.q;
  if(b.dataset.c!==undefined){S.ans[id]=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
  else if(b.dataset.k){const inp=$('in-'+id);const k=b.dataset.k==='−'?'-':b.dataset.k;const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;inp.value=inp.value.slice(0,st)+k+inp.value.slice(en);S.ans[id]=inp.value;inp.focus();try{inp.setSelectionRange(st+1,st+1)}catch{}}
  progress();saveProgress()});
 $('qs').addEventListener('input',e=>{const id=e.target.dataset.q;if(!id)return;S.ans[id]=e.target.value;progress();saveProgress()});
 $('submit').addEventListener('click',askSubmit);$('submit2').addEventListener('click',askSubmit);
 $('cyes').addEventListener('click',submit);$('cno').addEventListener('click',()=>{$('confirm').style.display='none'});
-$('quit').addEventListener('click',()=>{S.test=null;S.ans={};lsSet('inprogress',null);clearInterval(clock);show('start')});
+$('quit').addEventListener('click',()=>{S.test=null;S.ans={};S.help={};lsSet('inprogress',null);clearInterval(clock);show('start')});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vid){openVid(b.dataset.vid,b.dataset.label);return}
+ if(b.id==='vclose'){closeVid();return}
  if(b.dataset.new){show('start')}
  if(b.dataset.view!==undefined){const a=attempts.find(x=>x.id===b.dataset.view);if(a)showResult(a,null)}
  if(b.dataset.pdf!==undefined){const a=attempts.find(x=>x.id===b.dataset.pdf)||S.last?.rec;if(!a)return;if(!window.jspdf){note('The PDF tool is still loading. Try again in a moment.');return}await savePDF(attemptPDF(a),fname(a.student,'assessment',a.submittedAt))}});
@@ -736,6 +763,8 @@ async function loadTutor(pin){
   $('pinMsg').textContent='';$('hfilter').value='';show('history');
  }catch(e){$('pinMsg').textContent='The online record could not be reached. Check the internet connection and try again.'}
 }
+$('vmodal').addEventListener('click',e=>{if(e.target.id==='vmodal')closeVid()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vmodal').classList.contains('on'))closeVid()});
 $('pinGo').addEventListener('click',()=>loadTutor($('pin').value.trim()));
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')loadTutor($('pin').value.trim())});
 $('tRefresh').addEventListener('click',()=>{let p='';try{p=sessionStorage.getItem(LS+'pin')||''}catch{}if(p)loadTutor(p)});
@@ -746,11 +775,12 @@ function renderAll(){if(S.view==='start')renderStart();if(S.view==='history')ren
 function start(data){
  S.student=lsGet('student')||'';$('student').value=S.student;
  const ip=data?.test?data:lsGet('inprogress');
- if(ip?.test){Object.assign(S,{test:ip.test,ans:ip.ans||{},start:ip.start||Date.now(),student:ip.student||S.student,mode:ip.mode});show('test');renderTest();tick()}else show('start');
- window.claude?.hot?.snapshot?.(()=>({test:S.test,ans:S.ans,start:S.start,student:S.student,mode:S.mode}));
+ if(ip?.test){Object.assign(S,{test:ip.test,ans:ip.ans||{},help:ip.help||{},start:ip.start||Date.now(),student:ip.student||S.student,mode:ip.mode});show('test');renderTest();tick()}else show('start');
+ window.claude?.hot?.snapshot?.(()=>({test:S.test,ans:S.ans,help:S.help,start:S.start,student:S.student,mode:S.mode}));
  connect();
 }
 function connect(){dbState='local';attempts=mergeLocal([]);renderAll()}
+
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
