@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Maths Pre-Assessment</title>
+<meta name="claude:search" content="An online GED maths pre-assessment for adult learners, with 40 multiple choice questions across eight maths domains and five grade levels. The learner answers one question at a time with a bubble answer sheet, flags and a timer, then gets a detailed report showing working grade level, strengths, gaps, likely causes and a study plan, with a PDF download. Like a computer-based placement test or diagnostic quiz.">
+<meta property="og:title" content="GED Maths Pre-Assessment | EDUsynthesis">
+<meta property="og:description" content="Find your starting point: 40 questions, 8 domains, an instant report.">
+<meta property="og:image" content="https://edusynthesis.github.io/math-assessments/EDUsynthesis_OG_Banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#0a0a0a,#f5f5f5);--mute:light-dark(#555,#bdbdbd);--line:light-dark(#8c8c8c,#8a8a8a);--soft:light-dark(#f1f1f1,#2b2b2b);--red:#f02711;--redt:light-dark(#c71c08,#ff7a68);--ok:light-dark(#0b7340,#4fd693);--okbg:light-dark(#e2f6ea,#123524);--mid:light-dark(#8a5a00,#ffc35c);--midbg:light-dark(#fff1d3,#3a2c0e);--badbg:light-dark(#fde8e5,#431a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.15;margin:0}
+.band{padding:clamp(22px,3.5vw,46px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}.hide{display:none!important}
+.dark{background:#0a0a0a;color:#fff;border-bottom:5px solid var(--red)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.panel h2{font-size:23px;margin-bottom:12px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:is(button,input,select,a):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.note{color:var(--mute);font-size:15px;margin:8px 0 0}.err{color:var(--redt);min-height:1.4em;margin:8px 0;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hd{display:flex;gap:clamp(16px,4vw,44px);align-items:center;flex-wrap:wrap}.hd img{width:clamp(170px,24vw,250px);height:auto}
+.hd h1{font-size:clamp(31px,5vw,50px);line-height:1.05}.hd p{margin:8px 0 0;font-size:18px}.hd>div{flex:1 1 300px}
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+.rules{margin:0;padding-left:1.25em}.rules li{margin:8px 0}
+.bar{position:sticky;top:0;z-index:5;background:#0a0a0a;color:#fff;padding:10px max(5vw,16px);border-bottom:3px solid var(--red)}
+.bar .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.who{flex:1 1 130px;font-weight:600;overflow-wrap:anywhere}.timer{background:#fff;color:#0a0a0a;border-radius:9px;padding:3px 11px;font-weight:700;font-variant-numeric:tabular-nums}.timer.low{background:var(--red);color:#fff}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.qnum{font-weight:700;font-size:18px}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600}.chip.nc{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stem{font-size:clamp(20px,2.4vw,23px);line-height:1.45;font-weight:500;margin:6px 0 18px}
+.fig{margin:0 0 18px}.fig svg{display:block;width:100%;max-width:400px;height:auto;color:var(--ink)}
+.opts{display:grid;gap:11px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;text-align:left;min-height:58px;padding:9px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:19px}
+.bub{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:16px}
+.opt.sel{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}.opt.sel .bub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.un{font-size:17px;border-style:dashed}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.sp{flex:1}
+.flag.on{background:var(--midbg);color:var(--mid);border-color:var(--mid)}
+.sheet h3{font-size:19px;margin-bottom:6px}.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}.sec{font-size:14px;font-weight:600;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+.cell{height:44px;border-radius:50%;width:44px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:600;cursor:pointer;padding:0;position:relative}
+.cell.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cell.q{border-style:dashed;background:var(--soft)}.cell.cur{outline:3px solid var(--red);outline-offset:2px}
+.cell.fl::after{content:"";position:absolute;top:-4px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ffb020;border:2px solid var(--card)}
+.sheet .btn{width:100%;margin-top:18px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-size:.88em}.fr b{font-weight:inherit;padding:0 4px}.fr b:first-child{border-bottom:2px solid currentColor}.mx{display:inline-flex;align-items:center;white-space:nowrap}
+sup{line-height:0;font-size:.7em}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px;z-index:20}.modal .panel{max-width:480px;width:100%;max-height:90vh;overflow:auto}.modal .nav{justify-content:flex-end}
+.rh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:24px}
+.lvl{background:var(--red);color:#fff;border-radius:18px;padding:18px 24px;text-align:center}.lvl small{display:block;font-size:15px;font-weight:600}.lvl strong{font:700 clamp(28px,5vw,44px)/1.1 Poppins,sans-serif}
+.rh h2{font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere}.rh p{margin:8px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:9px;margin-top:20px}.facts div{border:1.5px solid #777;border-radius:11px;padding:7px 12px}.facts small{display:block;font-size:14px;color:#d0d0d0}.facts b{font-size:18px}
+.rep{display:grid;gap:22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em 7.6em;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--mute);font-size:14px}.row b{text-align:right}
+.track{height:18px;border-radius:9px;border:1.5px solid var(--line);background:var(--soft);overflow:hidden}.track i{display:block;height:100%}
+.st{display:inline-block;border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700;text-align:center;border:1.5px solid currentColor}.s2{color:var(--ok);background:var(--okbg)}.s1{color:var(--mid);background:var(--midbg)}.s0{color:var(--redt);background:var(--badbg)}
+.f2{background:var(--ok)}.f1{background:var(--mid)}.f0{background:var(--redt)}
+.map{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:15px}.map th{font-weight:600;text-align:left;font-size:14px;line-height:1.25}.map th:first-child{width:36%}.map thead th+th,.map td{text-align:center}.map td{border-radius:8px;height:40px;font-weight:700;border:1.5px solid currentColor}
+.gap{padding:13px 0;border-bottom:1px solid var(--line)}.gap:last-child{border:0}.gap p{margin:4px 0 0}.gap h3{font-size:17px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ul.pl{margin:6px 0 0;padding-left:1.2em}ul.pl li{margin:5px 0}
+.rq{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.rq .stem{font-size:18px;margin:6px 0 10px}.rq p{margin:6px 0 0}.ex{background:var(--soft);border-radius:10px;padding:9px 12px}
+.tf{margin:0}.tf div{border-color:var(--line)}.tf small{color:var(--mute)}.att{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}.att h3{font-size:19px;overflow-wrap:anywhere}.att p{margin:4px 0 0}@media(max-width:700px){.att{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.test,.start,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rh{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto auto}.row .track{grid-column:1/-1;grid-row:2}.map{border-spacing:3px;font-size:14px}.map th{font-size:13px}.map th:first-child{width:38%}.bar img{display:none}.opt{font-size:17px}}
+</style>
+</head>
+<body>
+<main id="vStart">
+  <header class="dark band"><div class="wrap hd"><img src="assets/lockup_dark.png" alt="EDUsynthesis, ...infinite learning." width="884" height="356"><div><h1>GED Maths Pre-Assessment</h1><p>Find your strengths, your gaps and the right place to start.</p></div></div></header>
+  <div class="band"><div class="wrap start">
+    <form class="panel" id="fStart" novalidate>
+      <h2>Before you begin</h2>
+      <label for="inName">Full name</label><input id="inName" autocomplete="name" maxlength="60">
+      <label for="inLast">When did you last study maths?</label>
+      <select id="inLast"><option value="">Choose one</option><option>Within the last year</option><option>1 to 5 years ago</option><option>6 to 10 years ago</option><option>More than 10 years ago</option></select>
+      <label for="inConf">How confident do you feel about maths?</label>
+      <select id="inConf"><option value="">Choose one</option><option>1 - Not at all</option><option>2 - A little</option><option>3 - Somewhat</option><option>4 - Confident</option><option>5 - Very confident</option></select>
+      <label for="inWhen">When do you hope to take the GED? (optional)</label><input id="inWhen" maxlength="40" placeholder="e.g. March 2027">
+      <p class="err" id="startErr" role="alert"></p>
+      <button class="btn pri" type="submit" style="width:100%">Start the assessment</button>
+      <p class="note" id="privacy"></p><p class="note"><a href="#tutor" style="color:inherit;display:inline-block;padding:10px 0">Tutor page</a></p>
+    </form>
+    <div class="panel"><h2>Instructions</h2><ol class="rules">
+      <li>There are <b>40 questions</b>, worth 1 mark each. They start easy and get harder.</li>
+      <li><b>Section A</b> (questions 1 to 16): no calculator.</li>
+      <li><b>Section B</b> (questions 17 to 40): use a calculator if you like. A formula sheet is provided.</li>
+      <li>Work on rough paper, then tap one answer. You can change it before you submit.</li>
+      <li>If you don't know, tap <b>I'm not sure yet</b>. It helps your tutor far more than a guess.</li>
+      <li>Tap <b>Flag</b> to come back to a question. Tap a number on the answer sheet to jump to it.</li>
+      <li>The suggested time is <b>75 minutes</b>. You can carry on after that. Your answers are kept on this device if the page closes.</li>
+      <li>Tap <b>Submit</b> at the end to see your report and download it as a PDF.</li>
+    </ol><p class="note">This is not a pass-or-fail test. It is not an official GED test and does not give a GED score.</p></div>
+  </div></div>
+</main>
+
+<div id="vTest" class="hide">
+  <div class="bar"><div class="wrap"><img src="assets/lockup_dark.png" alt="" width="884" height="356" style="width:92px;height:auto"><span class="who" id="tWho"></span><span id="tProg"></span><span class="timer" id="tTimer"></span></div></div>
+  <main class="band"><div class="wrap test">
+    <section class="panel"><div class="qhead"><span class="qnum" id="qNum" tabindex="-1"></span><span class="chip" id="qCalc"></span></div>
+      <div class="stem" id="qStem"></div><div class="fig" id="qFig"></div><div class="opts" id="qOpts"></div>
+      <div class="nav"><button class="btn" id="bPrev">Previous</button><button class="btn flag" id="bFlag">Flag</button><button class="btn" id="bForm">Formulas</button><span class="sp"></span><button class="btn pri" id="bNext">Next</button></div></section>
+    <aside class="panel sheet"><h3>Answer sheet</h3><div class="key"><span>Filled: answered</span><span>Dashed: not sure</span><span>Yellow dot: flagged</span></div><div id="sheet"></div><button class="btn pri" id="bSubmit">Submit</button></aside>
+  </div></main>
+</div>
+
+<div id="vTutor" class="hide">
+  <header class="dark band"><div class="wrap hd"><img src="assets/lockup_dark.png" alt="EDUsynthesis, ...infinite learning." width="884" height="356"><div><h1>Tutor page</h1><p>Every submitted GED assessment, with the full report.</p></div></div></header>
+  <main class="band"><div class="wrap rep">
+    <form class="panel" id="tGate" style="max-width:520px"><h2>Open the results</h2><label for="tPin">Tutor PIN</label><input id="tPin" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="tErr" role="alert"></p><div class="acts"><button class="btn pri" id="tOpen">Open results</button><button class="btn" type="button" data-home>Back to the assessment</button></div></form>
+    <div id="tBody" class="hide"><div class="facts tf" id="tStats"></div><div class="acts" style="margin:18px 0"><input id="tFind" aria-label="Find a student" placeholder="Find a student" style="flex:1 1 200px;width:auto"><button class="btn" id="tRef">Refresh</button><button class="btn" id="tOut">Lock tutor page</button></div><p class="note" id="tMsg" role="status" style="margin:0 0 12px"></p><div id="tList"></div></div>
+  </div></main>
+</div>
+
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="panel"><h2 id="mT"></h2><div id="mB"></div><div class="nav"><button class="btn" id="mNo"></button><button class="btn pri" id="mYes"></button></div></div></div>
+
+<div id="vRep" class="hide">
+  <header class="dark band"><div class="wrap"><img src="assets/lockup_dark.png" id="logo" alt="EDUsynthesis, ...infinite learning." width="884" height="356" style="width:170px;height:auto"><div class="rh"><div class="lvl"><small>Working level</small><strong id="rLvl"></strong></div><div><h2 id="rName"></h2><p id="rSum"></p></div></div><div class="facts" id="rFacts"></div></div></header>
+  <main class="band"><div class="wrap rep">
+    <div><div class="acts"><button class="btn pri" id="bPdf">Download report (PDF)</button><button class="btn" id="bCopy">Copy summary</button><button class="btn" id="bNew">New attempt</button><button class="btn hide" id="bBack">Back to all results</button></div><p class="note" id="msg" role="status"></p></div>
+    <section class="panel"><h2>Grade levels: what the learner can handle</h2><div id="rLv"></div><p class="note" id="rLvNote"></p></section>
+    <section class="panel"><h2>Results by domain</h2><div id="rDom"></div></section>
+    <section class="panel"><h2>Skills map</h2><table class="map" id="rMap"></table><p class="note">✓ correct &nbsp; ✗ incorrect &nbsp; ? not sure &nbsp; – left blank. Each box is one question, so treat a single box as a clue and confirm it in the first lesson.</p></section>
+    <div class="two"><section class="panel"><h2>Strengths</h2><div id="rStr"></div></section><section class="panel"><h2>How the learner worked</h2><div id="rHab"></div></section></div>
+    <section class="panel"><h2>Gaps, and what likely caused them</h2><div id="rGap"></div></section>
+    <section class="panel"><h2>Recommended learning plan</h2><div id="rPlan"></div></section>
+    <section class="panel"><h2>Question by question</h2><div class="acts" id="rTabs" style="margin-bottom:14px"><button class="btn on" data-f="all">All</button><button class="btn" data-f="x">To review</button><button class="btn" data-f="r">Correct</button></div><div id="rList"></div></section>
+  </div></main>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='edus-ged-v1', LIMIT=75*60, L='ABCD';
+const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbw9L4eW2DEioBLEVDY8fxSjkOZkd9P3DdSjdDO0adCRi-TfA8zPWes3W97bXf2ZLuAF/exec';
+// Same 'GCSE attempts store' web app as gcse-daily.html. GED records carry no 'topics', so the GCSE tutor view skips them.
+const STORE='https://script.google.com/macros/s/AKfycbw81csab5ubChwEYxiR3wCApJItZf_qcA987i7p8HmLJAK07QMw5PCJwv5zRE-qw8h4eg/exec', KIND='ged';
+const ONLINE=/\.github\.io$/.test(location.hostname);
+const LV=['Grades 3–4','Grades 5–6','Grade 7','Grade 8','Grades 9–10'];
+const LVD=['Whole numbers and basic problem solving','Fractions, rates, area and coordinates','Percentages, negatives, probability and two-step equations','Exponents, slope, Pythagoras and equations with brackets','Algebra 1 and geometry: quadratics, functions and growth'];
+const DM=['Number and operations','Ratio, rate and percent','Geometry and measurement','Data and probability','Expressions and polynomials','Equations','Graphs and lines','Functions and patterns'];
+const DS=['Number','Ratio and percent','Geometry','Data','Expressions','Equations','Graphs','Functions'];
+
+/* ---- figures ---- */
+const T=(x,y,s,a='middle',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="15" font-family="Arial,sans-serif" fill="currentColor" ${e}>${s}</text>`;
+const svg=(w,h,b,l)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" color="#0a0a0a" role="img" aria-label="${l}" fill="none" stroke-linecap="round">${b}</svg>`;
+const ln=(x1,y1,x2,y2,w=2,c='currentColor',o=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+function plot(xm,xs,ym,ys,xl,yl,draw,label){const X=v=>50+v*300/xm,Y=v=>230-v*205/ym;let b='';
+ for(let v=0;v<=xm;v+=xs){b+=ln(X(v),25,X(v),230,1,'currentColor',.35)+T(X(v),249,v)}
+ for(let v=0;v<=ym;v+=ys){b+=ln(50,Y(v),350,Y(v),1,'currentColor',.35)+(v?T(42,Y(v)+5,v,'end'):'')}
+ b+=ln(50,25,50,230)+ln(50,230,350,230)+T(200,272,xl)+T(50,14,yl,'start');return svg(370,280,b+draw(X,Y),label)}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#f02711"/>`;
+const FIG={
+ line:()=>{let b=ln(20,60,380,60);for(let i=0;i<=8;i++){const x=30+i*42.5;b+=ln(x,i%4?52:46,x,i%4?68:74);if(i%4===0)b+=T(x,94,i*5)}const a=30+7*42.5;return svg(400,105,b+ln(a,14,a,38,3,'#f02711')+`<path d="M${a-7} 34L${a} 46L${a+7} 34Z" fill="#f02711"/>`,'Number line marked 0, 20 and 40, with four equal steps between marked numbers and an arrow at the seventh step')},
+ bars:()=>plot(4,5,50,10,'','Phones sold',(X,Y)=>[['Mon',20],['Tue',30],['Wed',25],['Thu',45]].map(([n,v],i)=>`<rect x="${66+i*74}" y="${Y(v)}" width="46" height="${230-Y(v)}" fill="currentColor"/>`+T(89+i*74,249,n)).join(''),'Bar chart of phones sold: Monday 20, Tuesday 30, Wednesday 25, Thursday 45').replace(/<text x="50" y="249"[^>]*>0<\/text>/,''),
+ ell:()=>svg(330,240,`<path d="M40 30H180V105H280V215H40Z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity=".1"/>`+T(160,235,'10 ft')+T(32,128,'8 ft','end')+T(188,72,'3 ft','start')+T(232,97,'4 ft'),'L-shaped room: 10 ft along the bottom, 8 ft on the left, with a corner 4 ft by 3 ft missing at the top right'),
+ pt:()=>plot(8,1,8,1,'x','y',(X,Y)=>dot(X(3),Y(5))+T(X(3)+12,Y(5)-8,'P','start','font-weight="700"'),'Coordinate grid with point P, 3 across and 5 up'),
+ pay:()=>plot(6,1,90,15,'Hours worked','Pay ($)',(X,Y)=>ln(X(0),Y(0),X(6),Y(90),3,'#f02711')+dot(X(4),Y(60)),'Straight line graph of pay against hours, from the origin through 4 hours and 60 dollars'),
+ ladder:()=>svg(280,250,ln(200,15,200,220,4)+ln(30,220,250,220,3)+ln(110,220,200,32,4,'#f02711')+`<path d="M186 220V206H200" stroke="currentColor" stroke-width="2"/>`+T(140,122,'13 ft','end')+T(155,240,'5 ft')+T(210,130,'?','start'),'Right triangle: a 13 ft ladder leans on a wall with its foot 5 ft from the wall'),
+ fit:()=>plot(8,1,100,20,'Hours studied (x)','Test score (y)',(X,Y)=>[[1,49],[2,50],[3,61],[4,60],[6,79],[7,79],[8,91]].map(p=>dot(X(p[0]),Y(p[1]))).join('')+ln(X(0),Y(40),X(8),Y(88),3),'Scatter plot of test score against hours studied, with a rising line of best fit'),
+ slope:()=>plot(6,1,12,2,'x','y',(X,Y)=>ln(X(0),Y(2),X(5),Y(12),3,'#f02711')+dot(X(0),Y(2))+dot(X(4),Y(10)),'Straight line through (0, 2) and (4, 10)')};
+
+/* q: question, s: skill, o: options with the correct one first and [text, likely cause] for the rest, e: solution, p: practice, f: figure */
+const Q=[
+/* Grades 3-4 */
+{s:'Subtracting whole numbers with regrouping',q:'Work out 4,006 − 1,278.',o:['2,728',['3,272','Took the smaller digit from the larger one in each column instead of regrouping'],['2,738','Regrouped but lost track of the tens'],['3,728','Did not reduce the thousands after regrouping']],e:'Regroup across the zeros: 4,006 − 1,278 = 2,728. Check: 2,728 + 1,278 = 4,006.',p:'Column subtraction across zeros, checked by adding back'},
+{s:'Choosing and using division',q:'Bottles come in packs of 6. A shop needs 84 bottles. How many packs should it order?',o:['14',['504','Multiplied when the problem needed division'],['78','Subtracted when the problem needed division'],['12','Chose division but made a slip in the working']],e:'84 ÷ 6 = 14, because 14 × 6 = 84.',p:'Deciding which operation a word problem needs, then division facts'},
+{s:'Perimeter of a rectangle',q:'A garden is a rectangle 9 ft long and 6 ft wide. How much fence is needed to go all the way around it?',o:['30 ft',['54 ft','Found the area instead of the perimeter'],['15 ft','Added only two of the four sides'],['21 ft','Added only three of the four sides']],e:'All four sides: 9 + 6 + 9 + 6 = 30 ft.',p:'Telling perimeter from area with everyday examples'},
+{s:'Reading a bar chart',f:'bars',q:'The chart shows phones sold in four days. How many more were sold on Thursday than on Wednesday?',o:['20',['45','Read one bar but did not compare the two'],['70','Added the two bars instead of finding the difference'],['15','Misread a bar that sits between gridlines']],e:'Thursday is 45 and Wednesday is 25. 45 − 25 = 20.',p:'Reading scales and comparing values on charts'},
+{s:'Writing a number expression',q:'Sam buys 3 packs of pens with 5 pens in each pack, and 2 extra pens. Which expression gives the total number of pens?',o:['3 × 5 + 2',['3 + 5 + 2','Added the packs instead of multiplying'],['3 × (5 + 2)','Put the extra pens inside every pack'],['5 × 2 + 3','Matched the numbers to the wrong parts of the story']],e:'3 packs of 5 is 3 × 5. Then add the 2 extra: 3 × 5 + 2 = 17.',p:'Turning short stories into number expressions'},
+{s:'Finding a missing number',q:'What number goes in the box?<br>▢ + 27 = 63',o:['36',['90','Added 27 instead of undoing it'],['44','Took the smaller digit from the larger in the ones column'],['46','Forgot to reduce the tens after regrouping']],e:'Undo the + 27: 63 − 27 = 36.',p:'Using inverse operations to find missing numbers'},
+{s:'Reading a number line',f:'line',q:'What number is the arrow pointing to?',o:['35',['23','Counted each step as 1'],['50','Counted each step as 10'],['30','Stopped one step short']],e:'There are 4 steps from 0 to 20, so each step is 5. The arrow is 3 steps after 20: 20 + 15 = 35.',p:'Working out the value of each step on a scale'},
+{s:'Continuing a number pattern',q:'What is the next number in this pattern?<br>5, 11, 17, 23, …',o:['29',['28','Added 5 instead of the common difference, 6'],['24','Added 1 instead of finding the rule'],['34','Added the second number, 11, instead of the common difference']],e:'The numbers go up by 6 each time, so the next is 23 + 6 = 29.',p:'Finding the rule between terms'},
+/* Grades 5-6 */
+{s:'Adding fractions with different denominators',q:'Work out [3/4] + [2/3].',o:['[1 5/12]',['[5/7]','Added the tops and added the bottoms'],['[5/12]','Found the common denominator but did not change the tops'],['[1/2]','Multiplied the fractions instead of adding']],e:'Use twelfths: 9/12 + 8/12 = 17/12 = 1 5/12.',p:'Common denominators, starting with fraction strips'},
+{s:'Unit rates',q:'A bus travels 150 miles in 3 hours. At the same speed, how far does it travel in 5 hours?',o:['250 miles',['152 miles','Added the 2 extra hours to the miles'],['50 miles','Found the distance for 1 hour but stopped there'],['750 miles','Multiplied by 5 without finding the 1-hour distance first']],e:'150 ÷ 3 = 50 miles each hour. 50 × 5 = 250 miles.',p:'Finding "for one" first, then scaling up'},
+{s:'Area of a compound shape',f:'ell',q:'The diagram shows the floor of a room. What is its area?',o:['68 sq ft',['80 sq ft','Did not take away the missing corner'],['92 sq ft','Added the missing corner instead of subtracting it'],['36 sq ft','Found the perimeter instead of the area']],e:'Full rectangle: 10 × 8 = 80. Missing corner: 4 × 3 = 12. Area: 80 − 12 = 68 sq ft.',p:'Splitting shapes into rectangles'},
+{s:'Finding the median',q:'Five deliveries took 8, 3, 12, 5 and 4 minutes. What is the median time?',o:['5 minutes',['12 minutes','Took the middle number without putting them in order'],['6.4 minutes','Found the mean instead of the median'],['9 minutes','Found the range instead of the median']],e:'In order: 3, 4, 5, 8, 12. The middle number is 5.',p:'Telling mean, median and range apart'},
+{s:'Substituting into an expression',q:'What is the value of 2a² − 3b when a = 3 and b = 4?',o:['6',['24','Squared the 2 as well as the 3'],['0','Doubled the 3 instead of squaring it'],['11','Read 3b as 3 + b instead of 3 × b']],e:'2 × 3² − 3 × 4 = 2 × 9 − 12 = 18 − 12 = 6.',p:'Substitution and order of operations with powers'},
+{s:'One-step equations',q:'Solve [x/4] = 12.',o:['x = 48',['x = 3','Divided by 4 instead of undoing the division'],['x = 8','Subtracted 4 instead of multiplying'],['x = 16','Added 4 instead of multiplying']],e:'Undo ÷ 4 by multiplying: x = 12 × 4 = 48.',p:'Inverse operations in one-step equations'},
+{s:'Reading coordinates',f:'pt',q:'What are the coordinates of point P?',o:['(3, 5)',['(5, 3)','Swapped the across and up numbers'],['(3, 4)','Misread the height by one line'],['(4, 5)','Misread the distance across by one line']],e:'Go 3 across, then 5 up: (3, 5).',p:'Plotting and reading points, across then up'},
+{s:'Finding the rule in a table',q:'When x = 2, y = 8. When x = 3, y = 12. When x = 5, y = 20. Which rule fits?',o:['y = 4x',['y = x + 6','Checked the rule on the first pair only'],['y = x + 4','Used the gap between y-values as an amount to add'],['x = 4y','Wrote the relationship the wrong way round']],e:'Each y is 4 times its x: 2 × 4 = 8, 3 × 4 = 12, 5 × 4 = 20.',p:'Testing a rule against every pair in a table'},
+/* Grade 7 */
+{s:'Negative numbers and order of operations',q:'Work out −7 + 3 × (−2).',o:['−13',['8','Worked left to right instead of multiplying first'],['−1','Treated 3 × (−2) as positive 6'],['13','Lost the negative signs']],e:'Multiply first: 3 × (−2) = −6. Then −7 + (−6) = −13.',p:'Order of operations with negative numbers'},
+{s:'Percentage change',q:'Hourly pay goes up from $16 to $18. What is the percentage increase?',o:['12.5%',['2%','Gave the difference in dollars as a percentage'],['11.1%','Divided by the new pay instead of the original pay'],['112.5%','Compared the whole new amount, not just the increase']],e:'The increase is $2. 2 ÷ 16 = 0.125 = 12.5%.',p:'Percentage change: always compare with the original amount'},
+{s:'Area of a circle',q:'A round table is 6 ft across (its diameter). What is the area of the top? Use π = 3.14.',o:['28.26 sq ft',['113.04 sq ft','Used the diameter as the radius'],['18.84 sq ft','Found the distance around instead of the area'],['9.42 sq ft','Forgot to square the radius']],e:'The radius is 3 ft. Area = 3.14 × 3 × 3 = 28.26 sq ft.',p:'Radius, diameter, circumference and area'},
+{s:'Probability of an event not happening',q:'A box holds 4 red, 3 blue and 3 green pens. One pen is picked at random. What is the probability that it is not red?',o:['[3/5]',['[2/5]','Found the chance of red instead of not red'],['[2/3]','Compared red with not red instead of using the total'],['[3/10]','Counted only one of the other colours']],e:'6 of the 10 pens are not red: 6/10 = 3/5.',p:'Probability as favourable outcomes out of the total'},
+{s:'Expanding brackets and collecting terms',q:'Simplify 4(x − 2) − x.',o:['3x − 8',['3x − 2','Multiplied only the first term in the brackets'],['5x − 8','Added x instead of subtracting it'],['−5x','Combined x-terms with plain numbers']],e:'4(x − 2) = 4x − 8. Then 4x − x − 8 = 3x − 8.',p:'The distributive property and like terms'},
+{s:'Two-step equations',q:'Solve 3x − 5 = 16.',o:['x = 7',['x = 11','Subtracted 5 instead of adding it, and did not divide by 3'],['x = 18','Subtracted 3 at the end instead of dividing'],['x = 63','Multiplied by 3 at the end instead of dividing']],e:'Add 5: 3x = 21. Divide by 3: x = 7.',p:'Undoing two steps in the right order'},
+{s:'Unit rate from a graph',f:'pay',q:'The graph shows pay for hours worked. How much is earned per hour?',o:['$15',['$60','Read one point but did not divide by the hours'],['$4','Read the hours instead of the pay'],['$30','Read the pay for 2 hours, not 1']],e:'At 4 hours the pay is $60. 60 ÷ 4 = $15 per hour.',p:'Reading what a point means and finding the rate'},
+{s:'Writing an expression for a real situation',q:'A gym charges a $30 joining fee plus $15 per month. Which expression gives the total cost after m months?',o:['30 + 15m',['45m','Charged the joining fee every month'],['15 + 30m','Swapped the one-time fee and the monthly fee'],['30 − 15m','Subtracted the monthly cost instead of adding it']],e:'$30 is paid once. $15 is paid m times, which is 15m. Total: 30 + 15m.',p:'Telling fixed amounts from amounts that repeat'},
+/* Grade 8 */
+{s:'Scientific notation',q:'Work out (3 × 10<sup>4</sup>) × (2 × 10<sup>3</sup>).',o:['6 × 10<sup>7</sup>',['6 × 10<sup>12</sup>','Multiplied the powers instead of adding them'],['5 × 10<sup>7</sup>','Added 3 and 2 instead of multiplying'],['6 × 10<sup>1</sup>','Subtracted the powers instead of adding them']],e:'3 × 2 = 6, and 10^4 × 10^3 = 10^7. So the answer is 6 × 10^7.',p:'Powers of 10 and scientific notation'},
+{s:'Comparing rates given in different ways',q:'Printer A prints 45 pages in 3 minutes. Printer B follows the rule y = 12x, where y is pages and x is minutes. Which is faster, and by how much?',o:['A, by 3 pages per minute',['B, by 3 pages per minute','Found both rates but compared them the wrong way round'],['A, by 33 pages per minute','Compared 45 pages with 12 without finding A\'s rate'],['They are the same speed','Did not connect the 12 in the rule to a speed']],e:'A prints 45 ÷ 3 = 15 pages per minute. B prints 12. A is faster by 3.',p:'Finding a rate in words, tables, graphs and equations'},
+{s:'Pythagorean theorem',f:'ladder',q:'A 13 ft ladder leans against a wall. Its foot is 5 ft from the wall. How high up the wall does it reach?',o:['12 ft',['8 ft','Subtracted the lengths without squaring'],['13.9 ft','Added the squares, treating the ladder as a short side'],['18 ft','Added the two lengths']],e:'13² − 5² = 169 − 25 = 144. The square root of 144 is 12 ft.',p:'Finding the longest side first, then squares and roots'},
+{s:'Using a line of best fit',f:'fit',q:'The line of best fit is y = 6x + 40. What score does it predict for 5 hours of study?',o:['70',['51','Added 6, 5 and 40 instead of multiplying 6 by 5'],['230','Added 6 and 40 before multiplying'],['30','Left out the starting value, 40']],e:'y = 6 × 5 + 40 = 30 + 40 = 70.',p:'Using a trend line to predict'},
+{s:'Laws of exponents',q:'Simplify [x<sup>5</sup> × x<sup>3</sup>/x<sup>2</sup>].',o:['x<sup>6</sup>',['x<sup>13</sup>','Multiplied the powers on the top'],['x<sup>4</sup>','Divided the powers instead of subtracting'],['x<sup>10</sup>','Added all the powers']],e:'On top, add the powers: x^8. Then subtract the 2: x^6.',p:'Exponent rules, checked by writing the factors out'},
+{s:'Equations with brackets and x on both sides',q:'Solve 4(x − 2) = 2x + 10.',o:['x = 9',['x = 6','Multiplied only the first term in the brackets'],['x = 1','Lost a sign when moving the 8'],['x = 3','Added 2x instead of subtracting it']],e:'4x − 8 = 2x + 10. Subtract 2x: 2x − 8 = 10. Add 8: 2x = 18, so x = 9.',p:'Expanding, then collecting x on one side'},
+{s:'Slope of a line',f:'slope',q:'The line passes through (0, 2) and (4, 10). What is its slope?',o:['2',['[1/2]','Divided across by up instead of up by across'],['8','Found the rise but did not divide by the run'],['2.5','Used one point instead of the change between two']],e:'Rise ÷ run = (10 − 2) ÷ (4 − 0) = 8 ÷ 4 = 2.',p:'Slope as rise over run'},
+{s:'Comparing two linear plans',q:'Gym A costs $30 to join plus $15 per month. Gym B costs $20 per month with no joining fee. After how many months is the total cost the same?',o:['6',['2','Divided the joining fee by A\'s monthly fee only'],['5','Gave the difference in monthly fees'],['3','Set up the comparison but halved the answer']],e:'30 + 15m = 20m, so 30 = 5m and m = 6. Both cost $120.',p:'Setting two rules equal, with a table as a check'},
+/* Grades 9-10 */
+{s:'Fractional powers and roots',q:'What is the value of 16<sup>3/4</sup>?',o:['8',['12','Multiplied 16 by the fraction'],['4','Took the square root only'],['64','Used the square root instead of the fourth root']],e:'The fourth root of 16 is 2. Then 2³ = 8.',p:'Linking fractional powers to roots'},
+{s:'Compound growth',q:'$2,000 is saved at 5% interest a year, compounded yearly. How much is there after 2 years?',o:['$2,205',['$2,200','Used the first year\'s interest twice'],['$2,010','Added $5 a year instead of 5%'],['$2,100','Stopped after 1 year']],e:'2,000 × 1.05 = 2,100. Then 2,100 × 1.05 = $2,205.',p:'Repeated percentage change with a multiplier'},
+{s:'Working backwards from a volume',q:'A cylinder has volume 282.6 cubic inches and radius 3 inches. What is its height? Use V = πr²h with π = 3.14.',o:['10 inches',['30 inches','Forgot to square the radius'],['15 inches','Used the distance around the base instead of its area'],['31.4 inches','Left π out of the calculation']],e:'πr² = 3.14 × 9 = 28.26. Height = 282.6 ÷ 28.26 = 10 inches.',p:'Rearranging formulas to find a missing measure'},
+{s:'Probability of two events',q:'A box holds 10 pens and 4 are red. Two pens are taken at random, without putting the first one back. What is the probability that both are red?',o:['[2/15]',['[4/25]','Treated the first pen as if it had been put back'],['[11/15]','Added the probabilities instead of multiplying'],['[2/5]','Gave the probability for the first pen only']],e:'4/10 × 3/9 = 12/90 = 2/15.',p:'Multiplying probabilities when the total changes'},
+{s:'Multiplying two brackets',q:'Expand and simplify (x + 3)(x − 5).',o:['x² − 2x − 15',['x² − 15','Multiplied only the first terms and the last terms'],['x² + 2x − 15','Got the sign of the middle term wrong'],['x² − 2x − 2','Added 3 and −5 instead of multiplying them']],e:'x² − 5x + 3x − 15 = x² − 2x − 15.',p:'Area model for multiplying brackets'},
+{s:'Solving quadratics by factoring',q:'Solve x² − 7x + 12 = 0.',o:['x = 3 or x = 4',['x = −3 or x = −4','Factored correctly but gave the wrong signs'],['x = 2 or x = 6','Found numbers that multiply to 12 but do not add to 7'],['x = 7 or x = 12','Read the numbers from the equation without solving']],e:'(x − 3)(x − 4) = 0, so x = 3 or x = 4.',p:'Factor pairs, then setting each bracket to zero'},
+{s:'Equation of a parallel line',q:'Which line is parallel to y = 3x − 4 and passes through (2, 5)?',o:['y = 3x − 1',['y = 3x + 5','Used the y-value of the point as the intercept'],['y = −[1/3]x + [17/3]','Used the slope for a perpendicular line'],['y = 3x + 11','Made a sign error when finding the intercept']],e:'Parallel lines share slope 3. 5 = 3 × 2 + b gives b = −1, so y = 3x − 1.',p:'Writing y = mx + b from a slope and a point'},
+{s:'Function notation with negatives',q:'If f(x) = x² − 4x + 1, what is f(−2)?',o:['13',['−3','Got the sign of −4 × (−2) wrong'],['5','Squared −2 and got −4'],['−11','Made sign errors in both terms']],e:'(−2)² − 4 × (−2) + 1 = 4 + 8 + 1 = 13.',p:'Substituting negatives into functions, using brackets'}
+];
+const N=Q.length,lv=i=>Math.floor(i/8),dm=i=>i%8;
+
+/* ---- text helpers ---- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=s=>s.replace(/\[(?:(\d+) )?((?:[^\[\]\/]|<\/)+)\/((?:[^\[\]\/]|<\/)+)\]/g,(m,w,a,b)=>(w?`<span class="mx">${w}`:'')+`<span class="fr"><b>${a}</b><b>${b}</b></span>`+(w?'</span>':''));
+const plain=s=>String(s).replace(/<br>/g,' ').replace(/<sup>(.*?)<\/sup>/g,(m,a)=>'^'+(a.includes('/')?`(${a})`:a)).replace(/<[^>]+>/g,'').replace(/\[(?:(\d+) )?([^\[\]]+)\/([^\[\]\/]+)\]/g,(m,w,a,b)=>(w?w+' ':'')+(/ /.test(a)?`(${a})`:a)+'/'+b);
+const ot=(q,k)=>k===0?q.o[0]:q.o[k][0];
+const mt=s=>{const m=Math.floor(s/60);return m?`${m} min${s%60?' '+s%60+' s':''}`:`${s} s`};
+const ck=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function order(seed,i){let x=(seed%2147483647+i*7919+17)>>>0;const r=()=>(x=(x*1103515245+12345)&0x7fffffff)/0x7fffffff;for(let k=0;k<5;k++)r();const a=[0,1,2,3];for(let j=3;j>0;j--){const k=Math.floor(r()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+
+/* ---- state ---- */
+let S=null,R=null,clock=null,filter='all',shared=false,fromList=false,rows=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&valid(s)?s:null}catch(e){return null}};
+const valid=s=>s&&typeof s.name==='string'&&Array.isArray(s.a)&&s.a.length===N&&s.a.every(v=>v===null||v==='u'||[0,1,2,3].includes(v))&&Array.isArray(s.t)&&s.t.length===N&&s.t.every(Number.isFinite)&&Number.isFinite(s.start);
+const show=v=>{for(const x of['vStart','vTest','vRep','vTutor'])$(x).classList.toggle('hide',x!==v);scrollTo(0,0)};
+let onYes=null;
+function ask(t,b,yes,no,fn){$('mT').textContent=t;$('mB').innerHTML=b;$('mYes').textContent=yes;$('mNo').textContent=no;$('mNo').classList.toggle('hide',!no);onYes=fn;$('modal').classList.remove('hide');$('mYes').focus()}
+$('mNo').onclick=()=>$('modal').classList.add('hide');$('mYes').onclick=()=>{$('modal').classList.add('hide');onYes&&onYes()};
+const used=s=>Math.round(s.t.reduce((a,b)=>a+b,0));
+
+/* ---- test ---- */
+$('privacy').textContent=ONLINE?'When you submit, your name, answers and result are sent to your tutor, Olusegun Ilori.':'Your result stays on this device. Download the PDF at the end and send it to your tutor.';
+$('fStart').onsubmit=e=>{e.preventDefault();const n=$('inName').value.trim();
+ if(n.length<2){$('startErr').textContent='Please type your full name.';$('inName').focus();return}
+ if(!$('inLast').value||!$('inConf').value){$('startErr').textContent='Please answer both questions about your maths.';(!$('inLast').value?$('inLast'):$('inConf')).focus();return}
+ S={name:n,last:$('inLast').value,conf:$('inConf').value,when:$('inWhen').value.trim(),a:Array(N).fill(null),t:Array(N).fill(0),f:Array(N).fill(false),cur:0,start:Date.now(),done:0};save();run()};
+function run(){show('vTest');$('tWho').textContent=S.name;draw();clearInterval(clock);
+ clock=setInterval(()=>{if(document.hidden||S.done)return;S.t[S.cur]++;tick();if(S.t[S.cur]%5===0)save();
+  if(used(S)>=LIMIT&&!S.over){S.over=true;save();ask('75 minutes have passed','<p>You can keep going. Your report will show how long you took.</p>','Submit now','Keep going',finish)}},1000);tick()}
+function tick(){const l=LIMIT-used(S);$('tTimer').textContent=l>=0?ck(l):'+'+ck(-l);$('tTimer').classList.toggle('low',l<300)}
+function draw(){const i=S.cur,q=Q[i],o=order(S.start,i),A=i<16;
+ $('qNum').textContent=`Question ${i+1} of ${N}`;$('qCalc').textContent=A?'Section A: no calculator':'Section B: calculator allowed';$('qCalc').className='chip'+(A?' nc':'');
+ $('qStem').innerHTML=fr(q.q);$('qFig').innerHTML=q.f?FIG[q.f]().replace('color="#0a0a0a"',''):'';$('qFig').classList.toggle('hide',!q.f);
+ $('qOpts').innerHTML=o.map((k,p)=>`<button class="opt${S.a[i]===k?' sel':''}" data-k="${k}" aria-pressed="${S.a[i]===k}"><span class="bub">${L[p]}</span><span>${fr(ot(q,k))}</span></button>`).join('')+`<button class="opt un${S.a[i]==='u'?' sel':''}" data-k="u" aria-pressed="${S.a[i]==='u'}"><span class="bub">?</span><span>I'm not sure yet</span></button>`;
+ $('bPrev').disabled=i===0;$('bNext').textContent=i===N-1?'Finish':'Next';$('bFlag').classList.toggle('on',S.f[i]);$('bFlag').textContent=S.f[i]?'Flagged':'Flag';$('bForm').classList.toggle('hide',A);
+ const cells=(a,b)=>Array.from({length:b-a},(_,j)=>{const x=a+j,v=S.a[x];return `<button class="cell${v==='u'?' q':v!==null?' ans':''}${x===i?' cur':''}${S.f[x]?' fl':''}" data-i="${x}" aria-label="Question ${x+1}${v==='u'?', not sure':v!==null?', answered':', not answered'}${S.f[x]?', flagged':''}">${x+1}</button>`}).join('');
+ $('sheet').innerHTML=`<p class="sec">Section A, no calculator</p><div class="grid">${cells(0,16)}</div><p class="sec">Section B, calculator allowed</p><div class="grid">${cells(16,N)}</div>`;
+ $('tProg').textContent=`${S.a.filter(x=>x!==null).length} of ${N} answered`}
+function go(i){if(i<0||i>=N)return;S.cur=i;save();draw();scrollTo(0,0);$('qNum').focus({preventScroll:true})}
+$('qOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.a[S.cur]=b.dataset.k==='u'?'u':+b.dataset.k;save();draw();$('qOpts').querySelector('.sel').focus({preventScroll:true})};
+$('sheet').onclick=e=>{const b=e.target.closest('.cell');if(b)go(+b.dataset.i)};
+$('bPrev').onclick=()=>go(S.cur-1);$('bNext').onclick=()=>S.cur===N-1?submit():go(S.cur+1);
+$('bFlag').onclick=()=>{S.f[S.cur]=!S.f[S.cur];save();draw()};$('bSubmit').onclick=submit;
+$('bForm').onclick=()=>ask('Formula sheet','<ul class="pl"><li>Area of a circle: A = πr²</li><li>Circumference: C = 2πr</li><li>Volume of a cylinder: V = πr²h</li><li>Pythagorean theorem: a² + b² = c²</li><li>Slope: m = (y₂ − y₁) ÷ (x₂ − x₁)</li><li>Equation of a line: y = mx + b</li></ul>','Close','',null);
+function submit(){const b=S.a.filter(x=>x===null).length,f=S.f.filter(Boolean).length;ask('Submit your assessment?',`<p>${b?`${b} question${b>1?'s are':' is'} not answered. `:'You have answered every question. '}${f?`${f} flagged. `:''}You cannot change answers after you submit.</p>`,'Submit','Go back',finish)}
+function finish(){clearInterval(clock);S.done=Date.now();save();R=S;shared=false;report();send()}
+
+/* ---- analysis: one model for the page, the PDF and the summary ---- */
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function model(r){
+ const ok=r.a.map(v=>v===0),m={ok,score:ok.filter(Boolean).length};m.pct=Math.round(m.score/N*100);
+ m.lv=LV.map((n,l)=>{const s=ok.slice(l*8,l*8+8).filter(Boolean).length;return{n,s,st:s>=6?2:s>=4?1:0}});
+ m.w=0;while(m.w<5&&m.lv[m.w].st===2)m.w++;
+ m.dom=DM.map((n,d)=>{const x=LV.map((_,l)=>ok[l*8+d]),s=x.filter(Boolean).length;let u=0;while(u<5&&x[u])u++;return{n,d,s,u,x,st:s>=4?2:s>=2?1:0}});
+ m.gaps=Q.map((q,i)=>({q,i,l:lv(i),d:dm(i),v:r.a[i],late:Q.some((_,j)=>dm(j)===dm(i)&&j>i&&ok[j])})).filter(g=>!ok[g.i]);
+ m.unsure=r.a.filter(v=>v==='u').length;m.blank=r.a.filter(v=>v===null).length;m.wrong=N-m.score-m.unsure-m.blank;
+ m.label=m.w?LV[m.w-1]:'Below Grades 3–4';
+ const top=m.dom.filter(d=>d.st===2),low=m.dom.filter(d=>d.st===0);
+ m.above=m.lv.map((x,l)=>({...x,l})).filter(x=>x.l>m.w&&x.st===2);
+ m.sum=(m.w===5?'Secure at every level tested, up to Grades 9–10.':m.w?`Secure up to ${LV[m.w-1]}. Teaching should start at ${LV[m.w]}, where the first gaps appear.`:'Not yet secure at Grades 3–4, so teaching should start with the basics of number and problem solving.')
+  +(top.length===8?' Strong in every domain.':top.length?` Strongest in ${lst(top.sort((a,b)=>b.s-a.s).slice(0,3).map(d=>d.n.toLowerCase()))}.`:'')+(low.length===8?' Support is needed in every domain.':low.length?` Most support needed in ${lst(low.sort((a,b)=>a.s-b.s).slice(0,3).map(d=>d.n.toLowerCase()))}.`:'');
+ m.lvNote='A level is secure at 6 or more out of 8, developing at 4 or 5, and a gap at 3 or fewer. The working level is the highest one reached with every level below it also secure.'+(m.above.length?` ${lst(m.above.map(x=>x.n))} also scored secure, so the learner knows some harder work despite gaps lower down.`:'');
+ m.dom.sort((a,b)=>a.d-b.d);
+ m.str=top.slice().sort((a,b)=>b.s-a.s).map(d=>`${d.n}: ${d.s} out of 5`+(d.u?`, with no gaps up to ${LV[d.u-1]}`:''));
+ m.strRel=!top.length;if(m.strRel)m.str=m.dom.filter(d=>d.s>0).sort((a,b)=>b.s-a.s||b.u-a.u).slice(0,2).map(d=>`${d.n}: ${d.s} out of 5`);
+ m.skills=Q.map((q,i)=>({q,i})).filter(x=>ok[x.i]).sort((a,b)=>lv(b.i)-lv(a.i)||a.i-b.i).slice(0,5).map(x=>`${x.q.s} (${LV[lv(x.i)]})`);
+ const q=ok.slice(0,40),qn=q.filter((v,i)=>v&&dm(i)<4).length,al=m.score-qn;m.quant=qn;m.alg=al;
+ const u=used(r),fast=r.a.map((v,i)=>({v,i})).filter(x=>[1,2,3].includes(x.v)&&r.t[x.i]>0&&r.t[x.i]<10).map(x=>x.i+1),slow=r.t.map((t,i)=>({t,i})).filter(x=>x.t>=180).map(x=>x.i+1);
+ const A=ok.slice(0,16).filter(Boolean).length,B=m.score-A;
+ m.hab=[`Time: ${mt(u)}${u>LIMIT?`, which is ${mt(u-LIMIT)} over the suggested 75 minutes`:', within the suggested 75 minutes'}.`,
+  `Without a calculator: ${A} out of 16. With a calculator allowed: ${B} out of 24.`,
+  `Number, geometry and data: ${qn} out of 20. Algebra and functions: ${al} out of 20.`,
+  `${m.unsure} marked "not sure", ${m.wrong} answered incorrectly, ${m.blank} left blank.`];
+ if(m.unsure||m.wrong)m.hab.push(m.unsure>m.wrong?'Most missed questions were marked "not sure". This points to topics not yet learned or forgotten, more than to wrong methods.':'Most missed questions had a wrong answer rather than "not sure". Look for wrong methods to correct as well as topics to teach.');
+ if(fast.length)m.hab.push(`Answered incorrectly in under 10 seconds: question${fast.length>1?'s':''} ${lst(fast)}. Check whether these were guesses.`);
+ if(slow.length)m.hab.push(`Spent 3 minutes or more on question${slow.length>1?'s':''} ${lst(slow)}.`);
+ m.hab.push(`Before starting, the learner rated their confidence ${r.conf||'(not given)'} and last studied maths ${String(r.last||'(not given)').toLowerCase()}.`+(r.when?` GED planned for: ${r.when}.`:''));
+ const ph=(t,w,a)=>({t,w,it:m.gaps.filter(g=>a.includes(g.l))});
+ m.plan=[ph('Step 1: Rebuild the foundations','Grades 3–6 skills that everything else depends on.',[0,1]),ph('Step 2: Close the middle-grade gaps','Grade 7 skills used throughout the GED.',[2]),ph('Step 3: Build GED-level algebra and geometry','Grade 8 to 10 skills.',[3,4])].filter(p=>p.it.length);
+ m.ready=m.w>=4&&m.lv[4].s>=6?'Ready to move to official-style GED practice and timed work. Use the first lessons to confirm the few gaps listed.':m.w>=3?'Within reach of GED content. Close the Grade 8 and Grades 9–10 gaps, then begin timed GED practice.':m.w>=2?'The basics are in place. Grade 7 and 8 skills need teaching before full GED practice will be useful.':'Build the foundations first. Starting on GED papers now would mostly test skills that have not been taught yet.';
+ return m}
+const ST=['Gap','Developing','Strength'],SL=['Gap','Developing','Secure'];
+const why=g=>g.v==='u'?'Marked "not sure": likely not yet learned, or forgotten.':g.v===null?'Left blank.':g.q.o[g.v][1]+'.';
+
+/* ---- report page ---- */
+function report(){const r=R,m=model(r);show('vRep');clearInterval(clock);
+ $('rLvl').textContent=m.label;$('rName').textContent=r.name;$('rSum').textContent=m.sum;
+ $('rFacts').innerHTML=[['Score',`${m.score} / ${N}`],['Percentage',m.pct+'%'],['Time',mt(used(r))],['Not sure or blank',m.unsure+m.blank],['Completed',new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+ const row=(n,d,s,t,st,lab)=>`<div class="row"><div><strong>${n}</strong><small>${d}</small></div><div class="track"><i class="f${st}" style="width:${s/t*100}%"></i></div><b>${s}/${t}</b><span class="st s${st}">${lab}</span></div>`;
+ $('rLv').innerHTML=m.lv.map((x,l)=>row(x.n,LVD[l],x.s,8,x.st,SL[x.st])).join('');$('rLvNote').textContent=m.lvNote;
+ $('rDom').innerHTML=m.dom.map(d=>row(d.n,d.u?`No gaps up to ${LV[d.u-1]}`:'First gap at Grades 3–4',d.s,5,d.st,ST[d.st])).join('');
+ $('rMap').innerHTML=`<thead><tr><th>Domain</th>${['3–4','5–6','7','8','9–10'].map(g=>`<th scope="col">Gr ${g}</th>`).join('')}</tr></thead><tbody>${DS.map((n,d)=>`<tr><th scope="row">${n}</th>${LV.map((g,l)=>{const v=r.a[l*8+d],c=v===0?2:v==='u'?1:0;return`<td class="s${c}" title="${esc(Q[l*8+d].s)}"><span aria-label="${v===0?'correct':v==='u'?'not sure':v===null?'blank':'incorrect'}">${v===0?'✓':v==='u'?'?':v===null?'–':'✗'}</span></td>`}).join('')}</tr>`).join('')}</tbody>`;
+ const ul=a=>`<ul class="pl">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('rStr').innerHTML=(m.str.length?(m.strRel?'<p style="margin:0">No domain reached the strength mark yet. The best results were:</p>':'')+ul(m.str):'<p style="margin:0">No correct answers yet, so strengths will need to be explored in the first lesson.</p>')+(m.skills.length?'<p style="margin:14px 0 0"><strong>Hardest skills answered correctly</strong></p>'+ul(m.skills):'');
+ $('rHab').innerHTML=ul(m.hab);
+ $('rGap').innerHTML=m.gaps.length?m.gaps.map(g=>`<div class="gap"><h3>${esc(g.q.s)} <span class="chip">${LV[g.l]}</span></h3><p><b>Q${g.i+1}, ${DM[g.d]}.</b> ${esc(why(g))}${g.late?' Harder work in this domain was correct, so this may be a quick fix.':''}</p><p class="note">Practise: ${esc(g.q.p)}.</p></div>`).join(''):'<p style="margin:0">No gaps found at the levels tested.</p>';
+ $('rPlan').innerHTML=`<p style="margin:0 0 6px"><b>GED readiness:</b> ${m.ready}</p>`+m.plan.map(p=>`<div class="gap"><h3>${p.t}</h3><p>${p.w}</p>${ul(p.it.map(g=>g.q.s))}</div>`).join('')+'<p class="note">This assessment does not predict a GED score. Use the official GED Ready practice test nearer the exam. The real GED also includes more graph reading and multi-step problems than can be tested here.</p>';
+ filter='all';[...$('rTabs').children].forEach((b,i)=>b.classList.toggle('on',!i));list();$('bNew').classList.toggle('hide',shared);$('bBack').classList.toggle('hide',!fromList);$('msg').textContent=''}
+function list(){const r=R;$('rList').innerHTML=Q.map((q,i)=>{const v=r.a[i],k=v===0;if(filter==='x'&&k||filter==='r'&&!k)return'';
+ return`<article class="rq"><div class="qhead"><span class="qnum">Question ${i+1}</span><span><span class="chip">${LV[lv(i)]}</span> <span class="st s${k?2:v==='u'?1:0}">${k?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect'}</span></span></div><div class="stem">${fr(q.q)}</div>${q.f?`<div class="fig">${FIG[q.f]().replace('color="#0a0a0a"','')}</div>`:''}${k||v===null||v==='u'?'':`<p>Answer given: ${fr(ot(q,v))}</p>`}<p><b>Correct answer: ${fr(q.o[0])}</b></p><p class="ex">${esc(q.e)}</p></article>`}).join('')||'<p class="note">Nothing to show here.</p>'}
+$('rTabs').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;filter=b.dataset.f;[...$('rTabs').children].forEach(x=>x.classList.toggle('on',x===b));list()};
+
+/* ---- report link: the answers travel in the part after #, which is not sent to the web server ---- */
+const code=r=>[...new TextEncoder().encode(JSON.stringify([r.name,r.last,r.conf,r.when,r.start,r.done,r.a.map(v=>v===null?'-':v).join(''),r.t]))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function decode(h){try{const j=JSON.parse(new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)))));const r={name:String(j[0]).slice(0,60),last:String(j[1]||''),conf:String(j[2]||''),when:String(j[3]||''),start:j[4],done:j[5],a:[...j[6]].map(c=>c==='-'?null:c==='u'?'u':+c),t:j[7]};return valid(r)&&Number.isFinite(r.done)?r:null}catch(e){return null}}
+const link=r=>location.href.split('#')[0]+'#report-'+code(r);
+function text(r){const m=model(r);return[`GED Maths Pre-Assessment: ${r.name}`,`Date: ${new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,`Score: ${m.score}/${N} (${m.pct}%)`,`Working level: ${m.label}`,'',m.sum,'','Levels: '+m.lv.map(x=>`${x.n} ${x.s}/8`).join('; '),'Domains: '+m.dom.map(d=>`${d.n} ${d.s}/5`).join('; '),...(ONLINE?['','Full report: '+link(r)]:[])].join('\n')}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text(R));$('msg').textContent='Summary copied.'}catch(e){$('msg').textContent='Copying is blocked here. Download the PDF instead.'}};
+$('bNew').onclick=()=>ask('Start a new attempt?','<p>This clears the current report from this device. Download the PDF first if you need it.</p>','Clear and start','Go back',()=>{try{localStorage.removeItem(KEY)}catch(e){}S=R=null;$('fStart').reset();show('vStart')});
+async function send(){if(!ONLINE||S.sent)return;const m=model(S);try{await fetch(STORE,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:KIND,student:S.name,items:[],mode:'ged',submittedAt:S.done,score:m.score,total:N,pct:m.pct,grade:'Working level: '+m.label,mins:Math.max(1,Math.round(used(S)/60)),code:code(S)})});await fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({date:new Date(S.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),assessment:'GED Maths Pre-Assessment',curriculum:`GED · ${mt(used(S))} · Levels: ${m.lv.map(x=>`${x.n} ${x.s}/8`).join('; ')} · Domains: ${m.dom.map(d=>`${d.n} ${d.s}/5`).join('; ')} · Gaps: ${m.gaps.map(g=>'Q'+(g.i+1)+' '+g.q.s).join('; ')||'none'} · Full report: ${link(S)}`,studentName:S.name,score:`${m.score}/${N} (${m.pct}%)`,readiness:`Working level: ${m.label}`})});S.sent=true;save();$('msg').textContent='Your result has been sent to your tutor.'}catch(e){$('msg').textContent='Your result could not be sent. Download the PDF and send it to your tutor.'}}
+
+/* ---- PDF ---- */
+let lib=null;
+const getLib=()=>lib||(lib=new Promise((y,n)=>{if(window.jspdf)return y(window.jspdf.jsPDF);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>y(window.jspdf.jsPDF);s.onerror=()=>{lib=null;n()};document.head.append(s)}));
+const P=s=>plain(s).replace(/&quot;/g,'"').replace(/▢/g,'__').replace(/π/g,'pi').replace(/[−–—]/g,'-').replace(/…/g,'...').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\n\x20-\x7e\xa0-\xff]/g,'?');
+function pic(src,w,h,bg){return new Promise(y=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);y(c.toDataURL('image/jpeg',.9))}catch(e){y(null)}};im.onerror=()=>y(null);im.src=src})}
+async function pdf(r){const J=await getLib(),d=new J({unit:'mm',format:'a4'}),m=model(r),X=16,W=178,INK=[10,10,10],MU=[85,85,85],RED=[240,39,17],COL=[[199,28,8],[150,98,0],[11,115,64]],BG=[[253,232,229],[255,241,211],[226,246,234]];
+ const logo=await pic($('logo').src,884,356,'#0a0a0a');let y=0;
+ const need=h=>{if(y+h>280){d.addPage();y=20}};
+ const tx=(s,o={})=>{const z=o.z||10,h=z*.45;const set=()=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(z);d.setTextColor(...(o.c||INK))};set();for(const l of d.splitTextToSize(P(s),o.w||W-((o.x||X)-X))){need(h);set();d.text(l,o.x||X,y);y+=h}y+=o.a??1.5};
+ const head=(s,k=22)=>{need(k);y+=4;tx(s,{b:1,z:14,a:0});d.setDrawColor(...RED);d.setLineWidth(.7);d.line(X,y-1.5,X+22,y-1.5);y+=5};
+ const bul=(s,o={})=>{const x=(o.x||X);d.setFontSize(10);const n=d.splitTextToSize(P(s),W-(x-X)-5).length;need(n*4.5);d.setFillColor(...RED);d.circle(x+1.2,y-1.2,.8,'F');tx(s,{x:x+5,a:1.6})};
+ const bars=(rows)=>rows.forEach(([n,sub,s,t,st,lab])=>{need(12);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...INK);d.text(P(n),X,y);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(...MU);d.text(P(sub),X,y+4);d.setDrawColor(130,130,130);d.setLineWidth(.25);d.setFillColor(...COL[st]);if(s)d.rect(114,y-2.6,40*s/t,4.6,'F');d.rect(114,y-2.6,40,4.6);d.setFontSize(10);d.setTextColor(...INK);d.text(`${s}/${t}`,158,y+1);d.setFont('helvetica','bold');d.setTextColor(...COL[st]);d.text(lab,194,y+1,{align:'right'});y+=10.5});
+ d.setFillColor(10,10,10);d.rect(0,0,210,36,'F');d.setFillColor(...RED);d.rect(0,36,210,1.6,'F');if(logo)d.addImage(logo,'JPEG',X-2,6,59,23.8);
+ d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(17);d.text('GED Maths Pre-Assessment',194,17,{align:'right'});d.setFont('helvetica','normal');d.setFontSize(11);d.text('Learner report',194,24,{align:'right'});
+ y=50;tx(r.name,{b:1,z:20,a:0});tx(`Completed ${new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}    Time: ${mt(used(r))}`,{c:MU,a:4});
+ d.setFillColor(...RED);d.roundedRect(X,y,72,24,3,3,'F');d.setTextColor(255,255,255);d.setFontSize(10);d.text('Working level',X+6,y+8);d.setFont('helvetica','bold');d.setFontSize(16);d.text(P(m.label),X+6,y+17);
+ d.setFillColor(10,10,10);d.roundedRect(X+76,y,102,24,3,3,'F');d.setFontSize(20);d.text(`${m.score} / ${N}`,X+83,y+15.5);d.setFontSize(12);d.text(m.pct+'%',X+116,y+10);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text(`${m.wrong} incorrect, ${m.unsure} not sure, ${m.blank} blank`,X+116,y+17);y+=33;
+ tx(m.sum,{z:11,a:3});tx('GED readiness: '+m.ready,{z:11,b:1,a:2});
+ head('Grade levels: what the learner can handle',70);bars(m.lv.map((x,l)=>[x.n,LVD[l],x.s,8,x.st,SL[x.st]]));tx(m.lvNote,{z:9,c:MU});
+ d.addPage();y=20;head('Results by domain');bars(m.dom.map(q=>[q.n,q.u?`No gaps up to ${LV[q.u-1]}`:'First gap at Grades 3-4',q.s,5,q.st,ST[q.st]]));
+ head('Skills map',85);d.setFontSize(9);d.setFont('helvetica','bold');d.setTextColor(...INK);const cx=l=>78+l*23.4;LV.forEach((g,l)=>d.text(P(g),cx(l)+11,y,{align:'center'}));y+=3;
+ DS.forEach((n,k)=>{d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...INK);d.text(n,X,y+5);LV.forEach((g,l)=>{const v=r.a[l*8+k],c=v===0?2:v==='u'?1:0;d.setFillColor(...BG[c]);d.setDrawColor(...COL[c]);d.setLineWidth(.3);d.rect(cx(l),y,22,7.4,'FD');d.setTextColor(...COL[c]);d.setFontSize(8.5);d.text(v===0?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect',cx(l)+11,y+5,{align:'center'})});y+=8.6});y+=4;
+ tx('Each box is one question, so treat a single box as a clue and confirm it in the first lesson.',{z:9,c:MU});
+ head('Strengths',26);if(m.strRel&&m.str.length)tx('No domain reached the strength mark yet. The best results were:');if(!m.str.length)tx('No correct answers yet. Explore strengths in the first lesson.');m.str.forEach(s=>bul(s));if(m.skills.length){need(16);y+=2;tx('Hardest skills answered correctly',{b:1,a:2});m.skills.forEach(s=>bul(s))}
+ head('How the learner worked',26);m.hab.forEach(s=>bul(s));
+ if(m.gaps.length){head('Gaps, and what likely caused them',34);m.gaps.forEach(g=>{need(21);tx(`${g.q.s}  (${LV[g.l]})`,{b:1,a:.6});tx(`Q${g.i+1}, ${DM[g.d]}. ${why(g)}${g.late?' Harder work in this domain was correct, so this may be a quick fix.':''}`,{a:.6});tx(`Practise: ${g.q.p}.`,{c:MU,a:3.4})})}
+ head('Recommended learning plan',34);if(!m.plan.length)tx('No gaps were found at the levels tested. Move to GED-style practice.');m.plan.forEach(p=>{need(22);tx(p.t,{b:1,z:11,a:.8});tx(p.w,{c:MU,a:2});p.it.forEach(g=>bul(g.q.s));y+=2});
+ tx('This assessment does not predict a GED score. Use the official GED Ready practice test nearer the exam. The real GED also includes more graph reading and multi-step problems than can be tested here.',{z:9,c:MU});
+ d.addPage();y=20;head('Question by question');
+ for(let i=0;i<N;i++){const q=Q[i],v=r.a[i],c=v===0?2:v==='u'?1:0;let im=null,w=0,h=0;if(q.f&&v!==0){const s=FIG[q.f](),b=s.match(/viewBox="0 0 (\d+) (\d+)"/);w=+b[1];h=+b[2];im=await pic('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s),w*3,h*3,'#fff')}
+  need(im?26+h*.16:26);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...COL[c]);d.text(v===0?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect',194,y,{align:'right'});tx(`Question ${i+1}  (${LV[lv(i)]}, ${DS[dm(i)]})`,{b:1,a:.8});tx(q.q,{a:.8});
+  if(im){d.addImage(im,'JPEG',X,y-2,w*.16,h*.16);y+=h*.16+3}
+  if([1,2,3].includes(v))tx('Answer given: '+ot(q,v),{c:COL[0],a:.6});tx('Correct answer: '+q.o[0],{b:1,a:.6});if(v!==0)tx('Method: '+q.e,{z:9.5,c:MU,a:.6});y+=1;d.setDrawColor(190,190,190);d.setLineWidth(.2);d.line(X,y,194,y);y+=6}
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...MU);d.text('Olusegun Ilori, Maths Tutor  |  +2348189466140  |  maths@edusynthesisonline.com',X,291);d.text(`Page ${i} of ${n}`,194,291,{align:'right'})}
+ return d}
+async function makePdf(r,msg){msg.textContent='Preparing the PDF...';try{const d=await pdf(r),name=`GED Maths Report - ${r.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'learner'}.pdf`;
+ if(window.claude?.use){const dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:name,data:d.output('arraybuffer')})}else d.save(name);msg.textContent='PDF ready.'}
+ catch(e){msg.textContent=e?.code==='declined'?'':'The PDF could not be made here. Check your internet connection and try again.'}}
+$('bPdf').onclick=async()=>{const b=$('bPdf');b.disabled=true;await makePdf(R,$('msg'));b.disabled=false};
+
+/* ---- tutor page ---- */
+const pin={get(){try{return sessionStorage.getItem(KEY+'-pin')||''}catch(e){return''}},set(v){try{v?sessionStorage.setItem(KEY+'-pin',v):sessionStorage.removeItem(KEY+'-pin')}catch(e){}}};
+const gate=on=>{$('tGate').classList.toggle('hide',!on);$('tBody').classList.toggle('hide',on)};
+function tutor(){show('vTutor');if(rows.length&&pin.get()){gate(false);listAll()}else{gate(true);if(pin.get())loadAll(pin.get())}}
+async function loadAll(p){const say=t=>{$('tErr').textContent=$('tMsg').textContent=t};
+ if(!ONLINE)return say('The tutor page works on the live website only. This is a preview.');
+ if(!p)return say('Please type your PIN.');say('Loading results...');
+ try{const j=await(await fetch(STORE+'?pin='+encodeURIComponent(p)+'&t='+Date.now())).json();
+  if(!j.ok){pin.set('');gate(true);return say(j.error==='pin'?'That PIN is not right.':'The results could not be read.')}
+  pin.set(p);$('tPin').value='';rows=(j.attempts||[]).filter(a=>a&&a.kind===KIND&&typeof a.code==='string').map(a=>decode(a.code)).filter(Boolean).sort((a,b)=>b.done-a.done);
+  gate(false);listAll();say(`Updated at ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)
+ }catch(e){say('The results could not be reached. Check your internet connection and try again.')}}
+function listAll(){const f=$('tFind').value.trim().toLowerCase(),v=rows.map((r,i)=>({r,i})).filter(x=>x.r.name.toLowerCase().includes(f)),ms=v.map(x=>model(x.r));
+ $('tStats').innerHTML=[['Assessments',v.length],['Average score',v.length?Math.round(ms.reduce((a,m)=>a+m.pct,0)/v.length)+'%':'-'],['Latest',v.length?new Date(v[0].r.done).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'-']].map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('');
+ $('tList').innerHTML=v.map(({r,i},k)=>{const m=ms[k],lo=m.dom.filter(d=>d.st===0).map(d=>d.n);return`<article class="att"><div><h3>${esc(r.name)}</h3><p><b>Working level: ${m.label}</b> | ${m.score}/${N} (${m.pct}%) | ${mt(used(r))}</p><p class="note">${new Date(r.done).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}${lo.length?' | Biggest gaps: '+lo.join(', '):''}</p></div><div class="acts"><button class="btn pri" data-v="${i}">View report</button><button class="btn" data-p="${i}">PDF</button></div></article>`}).join('')||`<p class="note">${rows.length?'No student matches that name.':'No results yet. They appear here after a student submits. Tap Refresh to check again.'}</p>`}
+$('tGate').onsubmit=e=>{e.preventDefault();loadAll($('tPin').value.trim())};$('tRef').onclick=()=>loadAll(pin.get());$('tFind').oninput=listAll;
+$('tOut').onclick=()=>{pin.set('');rows=[];$('tErr').textContent='';gate(true)};
+document.querySelector('[data-home]').onclick=()=>{location.hash=''};
+$('tList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){R=rows[+b.dataset.v];shared=fromList=true;report()}else{b.disabled=true;makePdf(rows[+b.dataset.p],$('tMsg')).then(()=>b.disabled=false)}};
+$('bBack').onclick=()=>{fromList=false;tutor()};
+
+/* ---- open ---- */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mNo').textContent)$('modal').classList.add('hide')});
+function open(){clearInterval(clock);fromList=false;if(location.hash==='#tutor')return tutor();const h=location.hash.match(/^#report-([0-9a-f]+)$/);if(h){const r=decode(h[1]);if(r){R=r;shared=true;return report()}}
+ S=load();if(S&&S.done){R=S;shared=false;report();send()}else if(S)run();else show('vStart')}
+addEventListener('hashchange',open);open();
+}
+</script>
+</body>
+</html>
