@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED English Pre-Assessment</title>
+<meta name="claude:search" content="An online GED English pre-assessment for adult learners, with five reading passages, 40 multiple choice questions on reading, grammar and editing across five grade levels, and a short writing task. The learner answers one question at a time with a bubble answer sheet, flags and a timer, then gets a detailed report showing working grade level, strengths, gaps, likely causes and a study plan, with a PDF download. Like a computer-based placement test or diagnostic quiz.">
+<meta property="og:title" content="GED English Pre-Assessment | Farrah Tutors">
+<meta property="og:description" content="Find your starting point in reading, grammar and writing, with an instant report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#0a0a0a,#f5f5f5);--mute:light-dark(#555,#bdbdbd);--line:light-dark(#8c8c8c,#8a8a8a);--soft:light-dark(#f1f1f1,#2b2b2b);--red:#2f6fd0;--redt:light-dark(#c71c08,#ff7a68);--ok:light-dark(#0b7340,#4fd693);--okbg:light-dark(#e2f6ea,#123524);--mid:light-dark(#8a5a00,#ffc35c);--midbg:light-dark(#fff1d3,#3a2c0e);--badbg:light-dark(#fde8e5,#431a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.15;margin:0}
+.band{padding:clamp(22px,3.5vw,46px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}.hide{display:none!important}
+.dark img,.bar img{background:#fff;border-radius:10px;padding:6px 10px}.bar img{padding:3px 6px;border-radius:7px}.dark{background:#12396b;color:#fff;border-bottom:5px solid var(--red)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.panel h2{font-size:23px;margin-bottom:12px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center}a.btn.hide{display:none}.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:is(button,input,select,a):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.note{color:var(--mute);font-size:15px;margin:8px 0 0}.err{color:var(--redt);min-height:1.4em;margin:8px 0;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hd{display:flex;gap:clamp(16px,4vw,44px);align-items:center;flex-wrap:wrap}.hd img{width:clamp(220px,28vw,320px);height:auto}
+.hd h1{font-size:clamp(30px,3.9vw,46px);line-height:1.05}.hd p{margin:8px 0 0;font-size:18px}.hd>div{flex:1 1 300px}
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+.rules{margin:0;padding-left:1.25em}.rules li{margin:8px 0}
+.bar{position:sticky;top:0;z-index:5;background:#12396b;color:#fff;padding:10px max(5vw,16px);border-bottom:3px solid var(--red)}
+.bar .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.who{flex:1 1 130px;font-weight:600;overflow-wrap:anywhere}.timer{background:#fff;color:#0a0a0a;border-radius:9px;padding:3px 11px;font-weight:700;font-variant-numeric:tabular-nums}.timer.low{background:var(--red);color:#fff}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.qnum{font-weight:700;font-size:18px}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600}.chip.nc{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stem{font-size:clamp(20px,2.4vw,23px);line-height:1.45;font-weight:500;margin:6px 0 18px}
+.fig{margin:0 0 18px}.fig svg{display:block;width:100%;max-width:400px;height:auto;color:var(--ink)}
+.opts{display:grid;gap:11px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;text-align:left;min-height:58px;padding:9px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:19px}
+.bub{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:16px}
+.opt.sel{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}.opt.sel .bub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.un{font-size:17px;border-style:dashed}
+.pas{border:2px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 18px;background:var(--soft)}.pas summary{font-weight:700;padding:12px 0;min-height:48px;cursor:pointer}.pas p{margin:0 0 12px;max-width:68ch}.stem p{font-size:17px;font-weight:400;margin:8px 0 0}textarea{width:100%;font:inherit;font-size:17px;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}.cell.w{width:auto;border-radius:22px;padding:0 16px;grid-column:1/-1}.wt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:10px;padding:12px 14px}.rub{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.rub th,.rub td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.rub td:last-child{width:5.5em}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.sp{flex:1}
+.flag.on{background:var(--midbg);color:var(--mid);border-color:var(--mid)}
+.sheet h3{font-size:19px;margin-bottom:6px}.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}.sec{font-size:14px;font-weight:600;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+.cell{height:44px;border-radius:50%;width:44px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:600;cursor:pointer;padding:0;position:relative}
+.cell.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cell.q{border-style:dashed;background:var(--soft)}.cell.cur{outline:3px solid var(--red);outline-offset:2px}
+.cell.fl::after{content:"";position:absolute;top:-4px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ffb020;border:2px solid var(--card)}
+.sheet .btn{width:100%;margin-top:18px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-size:.88em}.fr b{font-weight:inherit;padding:0 4px}.fr b:first-child{border-bottom:2px solid currentColor}.mx{display:inline-flex;align-items:center;white-space:nowrap}
+sup{line-height:0;font-size:.7em}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px;z-index:20}.modal .panel{max-width:480px;width:100%;max-height:90vh;overflow:auto}.modal .nav{justify-content:flex-end}
+.rh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:24px}
+.lvl{background:var(--red);color:#fff;border-radius:18px;padding:18px 24px;text-align:center}.lvl small{display:block;font-size:15px;font-weight:600}.lvl strong{font:700 clamp(28px,5vw,44px)/1.1 Poppins,sans-serif}
+.rh h2{font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere}.rh p{margin:8px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:9px;margin-top:20px}.facts div{border:1.5px solid #8fb0dc;border-radius:11px;padding:7px 12px}.facts small{display:block;font-size:14px;color:#d5e2f5}.facts b{font-size:18px}
+.rep{display:grid;gap:22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em 7.6em;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--mute);font-size:14px}.row b{text-align:right}
+.track{height:18px;border-radius:9px;border:1.5px solid var(--line);background:var(--soft);overflow:hidden}.track i{display:block;height:100%}
+.st{white-space:nowrap;display:inline-block;border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700;text-align:center;border:1.5px solid currentColor}.s2{color:var(--ok);background:var(--okbg)}.s1{color:var(--mid);background:var(--midbg)}.s0{color:var(--redt);background:var(--badbg)}
+.f2{background:var(--ok)}.f1{background:var(--mid)}.f0{background:var(--redt)}
+.map{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:15px}.map th{font-weight:600;text-align:left;font-size:14px;line-height:1.25}.map th:first-child{width:36%}.map thead th+th,.map td{text-align:center}.map td{border-radius:8px;height:40px;font-weight:700;border:1.5px solid currentColor}
+.gap{padding:13px 0;border-bottom:1px solid var(--line)}.gap:last-child{border:0}.gap p{margin:4px 0 0}.gap h3{font-size:17px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ul.pl{margin:6px 0 0;padding-left:1.2em}ul.pl li{margin:5px 0}
+.rq{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.rq .stem{font-size:18px;margin:6px 0 10px}.rq p{margin:6px 0 0}.ex{background:var(--soft);border-radius:10px;padding:9px 12px}
+.tf{margin:0}.tf div{border-color:var(--line)}.tf small{color:var(--mute)}.att{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}.att h3{font-size:19px;overflow-wrap:anywhere}.att p{margin:4px 0 0}@media(max-width:700px){.att{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.test,.start,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rh{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto auto}.row .track{grid-column:1/-1;grid-row:2}.map{border-spacing:3px;font-size:14px}.map th{font-size:13px}.map th:first-child{width:38%}.bar img{display:none}.opt{font-size:17px}}
+</style>
+</head>
+<body>
+<main id="vStart">
+  <header class="dark band"><div class="wrap hd"><img src="assets/farrah_logo.jpg" alt="Farrah Tutors" width="535" height="125"><div><h1>GED English Pre-Assessment</h1><p>Find your strengths, your gaps and the right place to start.</p><p><i>…where learning meets growth</i></p></div></div></header>
+  <div class="band"><div class="wrap start">
+    <form class="panel" id="fStart" novalidate>
+      <h2>Before you begin</h2>
+      <label for="inName">Full name</label><input id="inName" autocomplete="name" maxlength="60">
+      <label for="inLast">When did you last study English?</label>
+      <select id="inLast"><option value="">Choose one</option><option>Within the last year</option><option>1 to 5 years ago</option><option>6 to 10 years ago</option><option>More than 10 years ago</option></select>
+      <label for="inConf">How confident do you feel about reading and writing in English?</label>
+      <select id="inConf"><option value="">Choose one</option><option>1 - Not at all</option><option>2 - A little</option><option>3 - Somewhat</option><option>4 - Confident</option><option>5 - Very confident</option></select>
+      <label for="inWhen">When do you hope to take the GED? (optional)</label><input id="inWhen" maxlength="40" placeholder="e.g. March 2027">
+      <p class="err" id="startErr" role="alert"></p>
+      <button class="btn pri" type="submit" style="width:100%">Start the assessment</button>
+      <p class="note" id="privacy"></p><p class="note hide" data-other><a href="farrah-ged.html" style="color:inherit;display:inline-block;padding:10px 0">Go to the Maths pre-assessment</a></p><p class="note"><a href="#tutor" style="color:inherit;display:inline-block;padding:10px 0">Tutor page</a></p>
+    </form>
+    <div class="panel"><h2>Instructions</h2><ol class="rules">
+      <li>There are <b>40 questions</b>, worth 1 mark each, and one short <b>writing task</b>.</li>
+      <li>The questions come in five sets. Each set has a passage with 4 reading questions, then 4 questions on grammar and editing. They get harder as you go.</li>
+      <li>Read the passage, then tap one answer. You can change it before you submit. The passage stays with its questions.</li>
+      <li>If you don't know, tap <b>I'm not sure yet</b>. It helps your tutor far more than a guess.</li>
+      <li>Please don't use a dictionary, a translator or AI help. Your tutor needs to see your own work.</li>
+      <li>Tap <b>Flag</b> to come back to a question. Tap a number on the answer sheet to jump to it.</li>
+      <li>The suggested time is <b>75 minutes</b>: about 45 for the questions and 30 for the writing. You can carry on after that. Your work is kept on this device if the page closes.</li>
+      <li>Tap <b>Submit</b> at the end to see your report and download it as a PDF.</li>
+    </ol><p class="note">This is not a pass-or-fail test. It is not an official GED test and does not give a GED score.</p></div>
+  </div></div>
+</main>
+
+<div id="vTest" class="hide">
+  <div class="bar"><div class="wrap"><img src="assets/farrah_logo.jpg" alt="" width="535" height="125" style="width:118px;height:auto"><span class="who" id="tWho"></span><span id="tProg"></span><span class="timer" id="tTimer"></span></div></div>
+  <main class="band"><div class="wrap test">
+    <section class="panel"><div class="qhead"><span class="qnum" id="qNum" tabindex="-1"></span><span class="chip" id="qCalc"></span></div>
+      <details class="pas hide" id="qPas" open><summary id="pT"></summary><div id="pB"></div></details><div class="stem" id="qStem"></div><div class="opts" id="qOpts"></div><div id="qW" class="hide"><label for="wr">Your response</label><textarea id="wr" rows="12" maxlength="4000" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea><p class="note" id="wc"></p></div>
+      <div class="nav"><button class="btn" id="bPrev">Previous</button><button class="btn flag" id="bFlag">Flag</button><span class="sp"></span><button class="btn pri" id="bNext">Next</button></div></section>
+    <aside class="panel sheet"><h3>Answer sheet</h3><div class="key"><span>Filled: answered</span><span>Dashed: not sure</span><span>Yellow dot: flagged</span></div><div id="sheet"></div><button class="btn pri" id="bSubmit">Submit</button></aside>
+  </div></main>
+</div>
+
+<div id="vTutor" class="hide">
+  <header class="dark band"><div class="wrap hd"><img src="assets/farrah_logo.jpg" alt="Farrah Tutors" width="535" height="125"><div><h1>Tutor page</h1><p>Every submitted GED English assessment, with the full report.</p></div></div></header>
+  <main class="band"><div class="wrap rep">
+    <form class="panel" id="tGate" style="max-width:520px"><h2>Open the results</h2><label for="tPin">Tutor PIN</label><input id="tPin" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="tErr" role="alert"></p><div class="acts"><button class="btn pri" id="tOpen">Open results</button><button class="btn" type="button" data-home>Back to the assessment</button></div></form>
+    <div id="tBody" class="hide"><div class="facts tf" id="tStats"></div><div class="acts" style="margin:18px 0"><input id="tFind" aria-label="Find a student" placeholder="Find a student" style="flex:1 1 200px;width:auto"><button class="btn" id="tRef">Refresh</button><a class="btn hide" data-other href="farrah-ged.html#tutor">Maths results</a><button class="btn" id="tOut">Lock tutor page</button></div><p class="note" id="tMsg" role="status" style="margin:0 0 12px"></p><div id="tList"></div></div>
+  </div></main>
+</div>
+
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="panel"><h2 id="mT"></h2><div id="mB"></div><div class="nav"><button class="btn" id="mNo"></button><button class="btn pri" id="mYes"></button></div></div></div>
+
+<div id="vRep" class="hide">
+  <header class="dark band"><div class="wrap"><img src="assets/farrah_logo.jpg" id="logo" alt="Farrah Tutors" width="535" height="125" style="width:230px;height:auto"><div class="rh"><div class="lvl"><small>Working level</small><strong id="rLvl"></strong></div><div><h2 id="rName"></h2><p id="rSum"></p></div></div><div class="facts" id="rFacts"></div></div></header>
+  <main class="band"><div class="wrap rep">
+    <div><div class="acts"><button class="btn pri" id="bPdf">Download report (PDF)</button><button class="btn" id="bCopy">Copy summary</button><a class="btn hide" id="bOther" href="farrah-ged.html">Go to the Maths pre-assessment</a><button class="btn" id="bNew">New attempt</button><button class="btn hide" id="bBack">Back to all results</button></div><p class="note" id="msg" role="status"></p></div>
+    <section class="panel"><h2>Grade levels: what the learner can handle</h2><div id="rLv"></div><p class="note" id="rLvNote"></p></section>
+    <section class="panel"><h2>Results by skill area</h2><div id="rDom"></div></section>
+    <section class="panel"><h2>Skills map</h2><table class="map" id="rMap"></table><p class="note">✓ correct &nbsp; ✗ incorrect &nbsp; ? not sure &nbsp; – left blank. Each box is one question, so treat a single box as a clue and confirm it in the first lesson.</p></section>
+    <div class="two"><section class="panel"><h2>Strengths</h2><div id="rStr"></div></section><section class="panel"><h2>How the learner worked</h2><div id="rHab"></div></section></div>
+    <section class="panel"><h2>Gaps, and what likely caused them</h2><div id="rGap"></div></section>
+    <section class="panel"><h2>Writing task</h2><div id="rWr"></div></section>
+    <section class="panel"><h2>Recommended learning plan</h2><div id="rPlan"></div></section>
+    <section class="panel"><h2>Question by question</h2><div class="acts" id="rTabs" style="margin-bottom:14px"><button class="btn on" data-f="all">All</button><button class="btn" data-f="x">To review</button><button class="btn" data-f="r">Correct</button></div><div id="rList"></div></section>
+  </div></main>
+</div>
+
+<footer class="band note" style="margin:0;padding-top:0;text-align:center">Farrah Tutors | www.farrahtutors.com | contacts@farrahtutors.com</footer>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='farrah-ged-eng-v1', LIMIT=75*60, L='ABCD';
+const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbw9L4eW2DEioBLEVDY8fxSjkOZkd9P3DdSjdDO0adCRi-TfA8zPWes3W97bXf2ZLuAF/exec';
+// Same 'GCSE attempts store' web app as gcse-daily.html. GED records carry no 'topics', so the GCSE tutor view skips them.
+const STORE='https://script.google.com/macros/s/AKfycbw81csab5ubChwEYxiR3wCApJItZf_qcA987i7p8HmLJAK07QMw5PCJwv5zRE-qw8h4eg/exec', KIND='ged-eng-farrah';
+const ONLINE=/\.github\.io$/.test(location.hostname);
+const LV=['Grades 3–4','Grades 5–6','Grades 7–8','Grades 9–10','Grades 11–12'];
+const LVD=['Short notices, complete sentences and capitals','Work emails, summaries, tenses and apostrophes','Stories, inference, pronouns and commas','Articles, evidence, tone and parallel structure','Opposing arguments, complex sentences and formal style'];
+const DM=['Main idea and summary','Details and inference','Words in context','Purpose and argument','Grammar and agreement','Sentence structure','Punctuation and capitals','Word choice and editing'];
+const DS=['Main idea','Details','Words','Purpose','Grammar','Sentences','Punctuation','Word choice'];
+
+/* passages: original texts written for this assessment, one per level */
+const PASS=[
+{t:'Riverside Community Garden (notice)',b:['The Riverside Community Garden opens this Saturday. Anyone who lives in the area can use it, and there is no charge. Gates open at 8 a.m. and close at 6 p.m. every day except Monday, when volunteers water and tidy the beds.','Each family may plant one bed. Bring your own seeds and gloves. Tools are kept in the green shed, and you must return them before you leave. Last year, several tools went missing, so we now ask everyone to sign the tool book.','If you have never grown food before, do not worry. Experienced gardeners give free lessons on Saturday mornings. Many beginners were picking their own tomatoes within three months.']},
+{t:'New break times (work email)',b:['To: All warehouse staff<br>From: Dana Cole, Shift Manager','Starting next Monday, afternoon breaks will move from 3:00 to 2:30. We are making this change because delivery trucks now arrive at 3:00, and we need a full team at the loading doors at that time.','The length of the break will not change. You will still have twenty minutes. The canteen has agreed to open early so that hot food is ready by 2:30.','I know that some of you arrange phone calls home or school pick-ups around your break. If the new time is a problem, please speak to me before Friday. I cannot promise to solve every case, but I will do what I can. Two people have already agreed to swap shifts, and that has worked well.','Thank you for your patience during what has been a hectic month. Orders have doubled since January, and you have kept up.']},
+{t:'The Speech (short story)',b:['Amara had practiced the speech forty times, mostly to the bathroom mirror, which had been a patient listener. Now, behind the curtain, the words seemed to have packed their bags and gone.','“Two minutes,” whispered the stage manager.','She looked down at the card in her hand. Her grandmother had written it that morning in careful blue letters: <i>Speak to one person. The rest will listen.</i> At breakfast Amara had smiled politely and slipped it into her pocket, the way you accept a sweet you do not intend to eat.','The curtain rose. Beyond the lights there was only darkness, and the darkness coughed and rustled. Amara’s mouth went dry. Then, in the third row, she saw a blue scarf, and above it a face she would have known anywhere, nodding as if to say, “Go on.”','“When I was six,” Amara began, and the words, one after another, came home.']},
+{t:'Counting Trees (article)',b:['On a hot afternoon, a street with mature trees can feel noticeably cooler than one without them. Shade is part of the reason, because it keeps pavement and walls from storing heat. Trees also release water vapor through their leaves, and this process draws heat from the surrounding air.','For this reason, many city leaders now treat trees as equipment rather than decoration. They plant in large numbers and announce impressive totals. The totals, however, can be misleading. A young tree provides little shade, and in its first years it needs regular watering and protection from damage. Without that care, many young trees die before they are large enough to help.','Planting is the inexpensive part, and it photographs well. Maintenance is neither cheap nor exciting, so it is often the first item cut from a budget. A city that plants fewer trees but looks after them may end up with more shade than one that plants thousands and walks away.','The useful question, then, is not how many trees a city has planted this year. It is how many will still be alive in twenty.']},
+{t:'Should Eastfield’s buses stop taking cash? (two speakers)',b:['<b>Speaker A, transport director</b>','Eastfield should stop taking cash on its buses. Drivers currently spend about ten seconds on each cash fare, and at busy stops those seconds become minutes. When the neighboring town of Norbridge went cash-free last year, its average journey time fell by six percent. Cash must also be counted, guarded and transported, which costs us roughly $90,000 a year. That sum would pay for an extra evening service, which passengers have requested for years. Some worry about people without bank cards. We will sell reloadable travel cards at forty shops, so nobody who wants to travel will be turned away.','<b>Speaker B, chair of the passengers’ group</b>','Speed matters, but so does the passenger left at the stop. In our survey of 600 riders, one in eight said they usually pay in cash, and most of those were over sixty-five or on low incomes. A reloadable card sounds simple until you notice that thirty-four of the forty shops are in the town center. The riders who depend on cash mostly live outside it. Norbridge did become faster, but it also opened two new bus lanes in the same month, a detail the director does not mention. We are not against change. Introduce the cards, sell them where they are needed, and remove cash once the figures show that people have actually switched.']}
+];
+const TASK={q:'Which speaker makes the stronger case about cash on Eastfield’s buses?',h:'Decide which speaker supports their view with better evidence. Explain your choice in your own words, using details from <b>both</b> speeches. It does not matter which side you personally agree with. Aim for 3 or 4 paragraphs (about 150 to 300 words).'};
+const RUB=[['Argument and evidence','Makes a clear claim about which case is stronger, and uses details from both speeches'],['Ideas and organization','Ideas are explained, follow a sensible order and are linked with transitions'],['Clear, correct English','Sentences are complete and varied, with few errors in grammar, spelling and punctuation']];
+
+/* q: question, s: skill, o: options with the correct one first and [text, likely cause] for the rest, e: explanation, p: practice */
+const Q=[
+/* Grades 3-4 */
+{s:'Finding the topic of a notice',q:'What is this notice mostly about?',o:['A garden that local people can use for free',['How to grow tomatoes at home','Chose a small detail instead of the main topic'],['Why garden tools went missing','Chose one example instead of the main topic'],['Paid jobs for experienced gardeners','Added an idea that is not in the text']],e:'Every paragraph is about using the community garden: when it opens, the rules and help for beginners.',p:'Asking "What is every paragraph about?" with short notices'},
+{s:'Finding a stated detail',q:'When is the garden closed to visitors?',o:['On Mondays',['On Saturdays','Picked a different day named in the text'],['On Sundays','Chose an answer the text does not give'],['Every day after 8 p.m.','Mixed up the opening and closing times']],e:'The text says the gates open "every day except Monday".',p:'Scanning for key words, then rereading the whole sentence'},
+{s:'Working out a word from nearby clues',q:'In the last paragraph, what does “experienced” mean?',o:['Having done something many times',['Trying something for the first time','Chose the opposite meaning'],['Being paid to do a job','Used a guess about jobs instead of clues in the text'],['Being friendly to new people','Described how the gardeners act, not what the word means']],e:'These gardeners teach people who have "never grown food before", so they must have done it many times.',p:'Using the words around a new word to work out its meaning'},
+{s:'Why a writer includes a detail',q:'Why does the writer mention that tools went missing last year?',o:['To explain why people must sign the tool book',['To warn people not to come to the garden','Read a reason as a warning'],['To ask people to pay for new tools','Added a request that is not in the text'],['To show that the garden is badly run','Judged the garden instead of finding the writer\'s reason']],e:'The word "so" links the two ideas: tools went missing, so everyone must sign the book.',p:'Noticing linking words such as so, because and but'},
+{s:'Subject and verb agreement',q:'Choose the correct word.<br>My sister and her friend ____ to work by bus.',o:['go',['goes','Matched the verb to "friend" only, not to both people'],['going','Used an -ing form without a helping verb'],['gone','Used "gone" without a helping verb']],e:'Two people need the plural verb: they go.',p:'Finding who does the action, then matching the verb'},
+{s:'Recognising a complete sentence',q:'Which of these is a complete sentence?',o:['The shop closed early.',['Because the shop closed early.','Took a "because" part as a whole sentence'],['Closed early on Friday.','Did not notice that the subject is missing'],['The shop on the corner.','Did not notice that the verb is missing']],e:'A complete sentence has a subject (the shop) and a verb (closed), and makes sense by itself.',p:'Checking each sentence for a subject, a verb and a full thought'},
+{s:'Capital letters and end marks',q:'Which sentence is written correctly?',o:['We visited Lagos in June.',['we visited Lagos in June.','Missed the capital letter at the start'],['We visited lagos in june.','Missed the capitals for names of places and months'],['We visited Lagos in June','Missed the period']],e:'Start with a capital, use capitals for Lagos and June, and end with a period.',p:'Proofreading for capitals and end marks'},
+{s:'Their, there and they\'re',q:'Choose the correct word.<br>They left ____ coats at home.',o:['their',['there','Used the word for a place'],['they\'re','Used the short form of "they are"'],['thier','Chose a common misspelling']],e:'"Their" shows that something belongs to them.',p:'Common sound-alike words, learned in short sentences'},
+/* Grades 5-6 */
+{s:'Choosing the best summary',q:'Which sentence best sums up the email?',o:['Breaks will start earlier so a full team can meet the trucks.',['Breaks will be shorter because orders have doubled.','Mixed up details from different parts of the text'],['The canteen will open early to serve hot food.','Chose a supporting detail instead of the main point'],['Staff must swap shifts from next Monday.','Turned one example into a rule for everyone']],e:'The main point is the earlier break and the reason for it: trucks now arrive at 3:00.',p:'Summing up a text in one sentence: what is happening, and why'},
+{s:'Cause and effect',q:'According to the email, why is the break time changing?',o:['Delivery trucks now arrive at 3:00.',['Orders have doubled since January.','Linked a nearby fact that is not given as the reason'],['The canteen wants to open earlier.','Took a result of the change for its cause'],['Staff asked for an earlier break.','Chose a reason the text does not give']],e:'"We are making this change because delivery trucks now arrive at 3:00."',p:'Finding causes using signal words such as because and so that'},
+{s:'Using context clues',q:'In the last paragraph, what does “hectic” mean?',o:['Very busy',['Very calm','Chose the opposite meaning'],['Very short','Linked the word to the break length instead of the month'],['Very unusual','Missed the clue that orders have doubled']],e:'The next sentence says orders have doubled, so the month has been very busy.',p:'Reading the sentence after a new word for clues'},
+{s:'Understanding a writer\'s attitude',q:'What does the fourth paragraph, about phone calls and school pick-ups, show about Dana?',o:['She understands that the change may be hard for some staff.',['She will find a solution for every member of staff.','Overlooked "I cannot promise to solve every case"'],['She is annoyed that staff make phone calls at work.','Read a criticism that is not there'],['She may cancel the change before Friday.','Mixed up asking for a talk with changing the plan']],e:'She names the difficulties herself and offers to do what she can.',p:'Asking what a writer\'s words show about their feelings'},
+{s:'Verb tense',q:'Choose the correct word or words.<br>Yesterday the driver ____ the boxes by the door.',o:['left',['leaves','Used the present for a finished action'],['has left','Used "has left" with a finished time (yesterday)'],['leaving','Used an -ing form without a helping verb']],e:'"Yesterday" is a finished time, so use the simple past: left.',p:'Matching the verb to time words such as yesterday and now'},
+{s:'Fixing run-on sentences',q:'Which is written correctly?',o:['The bus was late, so I walked.',['The bus was late I walked.','Ran two sentences together'],['The bus was late, I walked.','Joined two sentences with only a comma'],['Because the bus was late. I walked.','Left the "because" part as a sentence on its own']],e:'Two complete thoughts need a joining word such as "so" after the comma, or a period between them.',p:'Joining sentences with and, but, so and because'},
+{s:'Apostrophes to show belonging',q:'The office belongs to one manager. Which sentence is correct?',o:['The manager\'s office is upstairs.',['The managers office is upstairs.','Left out the apostrophe'],['The managers\' office is upstairs.','Placed the apostrophe for more than one manager'],['The manager\'s office is upstair\'s.','Added an apostrophe to a word that owns nothing']],e:'For one owner, add \'s: the manager\'s office.',p:'Apostrophes: one owner, many owners and plain plurals'},
+{s:'Choosing a linking word',q:'Choose the best linking word.<br>The store was crowded. ____, we found what we needed quickly.',o:['However',['Therefore','Chose a word that shows a result'],['For example','Chose a word that introduces an example'],['In addition','Chose a word that adds a similar idea']],e:'The second sentence is a surprise after the first, so it needs a contrast word: However.',p:'Sorting linking words by job: contrast, result, example, addition'},
+/* Grades 7-8 */
+{s:'Theme of a story',q:'Which idea does the story mainly show?',o:['Support from someone you trust can help you find courage.',['Practicing a speech many times is a waste of time.','Turned one moment into a general rule'],['Bright stage lights make it hard to see an audience.','Chose a detail of the setting instead of the message'],['Older people are better at giving speeches.','Went beyond what the story shows']],e:'Amara\'s words come back when she sees a trusted face and follows the advice on the card.',p:'Moving from "what happens" to "what it shows about life"'},
+{s:'Making an inference',q:'Who does Amara most likely see in the third row?',o:['Her grandmother',['The stage manager','Chose another person named in the story'],['A stranger in a blue scarf','Missed "a face she would have known anywhere"'],['Her teacher','Chose a person the story never mentions']],e:'It is a face she knows well, nodding her on, just after the story describes her grandmother\'s advice.',p:'Putting two clues together to reach a conclusion'},
+{s:'Figurative language',q:'What does “the words seemed to have packed their bags and gone” mean?',o:['Amara could not remember her speech.',['Amara had lost her written notes.','Took the words literally as something missing'],['Amara wanted to leave the theater.','Applied the leaving to Amara instead of the words'],['Amara had decided not to speak.','Read a decision where the text shows a memory problem']],e:'The words are described like travelers who have left: she has forgotten them.',p:'Asking what is being compared, and in what way'},
+{s:'Why an author makes a comparison',q:'Why does the author compare taking the card to accepting “a sweet you do not intend to eat”?',o:['To show that Amara did not take the advice seriously at first',['To show that her grandmother also gave her a sweet','Took the comparison literally'],['To show that Amara was angry with her grandmother','Read a stronger feeling than the text shows'],['To show that Amara was too nervous to eat breakfast','Linked the wrong idea from the same scene']],e:'She takes the card to be polite, but does not plan to use it. That changes later.',p:'Explaining how a comparison shapes the reader\'s view'},
+{s:'Pronouns',q:'Choose the correct word.<br>Between you and ____, the plan needs more work.',o:['me',['I','Used the subject form after "between"'],['myself','Used "myself" to sound formal'],['mine','Used a word that shows belonging']],e:'After a word like "between", use me, him, her, us or them.',p:'Pronouns after words such as between, for and with'},
+{s:'Placing describing phrases',q:'Which sentence is clear and correct?',o:['Walking to work, I saw a rainbow.',['Walking to work, a rainbow appeared.','Made it sound as if the rainbow was walking'],['I saw a rainbow walking to work.','Placed the phrase beside the wrong word'],['Walking to work and saw a rainbow.','Left out the subject']],e:'The person walking must come straight after the opening phrase: I saw.',p:'Asking "Who is doing this?" after an opening phrase'},
+{s:'Commas after opening phrases',q:'Which sentence is punctuated correctly?',o:['After the meeting ended, we cleaned the room.',['After the meeting ended we, cleaned the room.','Put the comma between the subject and its verb'],['After, the meeting ended we cleaned the room.','Put the comma after the first word, not the whole phrase'],['After the meeting ended; we cleaned the room.','Used a semicolon after a part that is not a full sentence']],e:'The comma goes after the whole opening part, just before the main sentence starts.',p:'Finding where the main sentence begins'},
+{s:'Affect and effect',q:'Choose the correct word.<br>The new rule will ____ everyone on the team.',o:['affect',['effect','Used the noun instead of the verb'],['affects','Added -s after "will"'],['effects','Used the noun, and added -s']],e:'"Affect" is usually the verb, meaning to change something. After "will", use the plain form.',p:'Often-confused words used at work'},
+/* Grades 9-10 */
+{s:'Central idea of an article',q:'What is the central idea of the article?',o:['Caring for trees matters more than planting large numbers of them.',['Cities should stop planting new trees.','Took the writer\'s point too far'],['Trees cool streets by providing shade.','Chose background information instead of the main argument'],['Planting trees costs more than most cities can afford.','Reversed what the text says about cost']],e:'The article moves from why trees help to its main argument: survival and care count, not totals.',p:'Separating background facts from the writer\'s argument'},
+{s:'Choosing the best evidence',q:'Which sentence best supports the idea that planting totals can be misleading?',o:['“Without that care, many young trees die before they are large enough to help.”',['“They plant in large numbers and announce impressive totals.”','Chose the claim being questioned instead of the evidence against it'],['“Shade is part of the reason, because it keeps pavement and walls from storing heat.”','Chose a true detail that supports a different point'],['“Many city leaders now treat trees as equipment rather than decoration.”','Chose a sentence on the topic that does not prove the point']],e:'If many planted trees die, the number planted does not show the number that will give shade.',p:'Testing evidence by asking whether it proves the point'},
+{s:'Tone and implied meaning',q:'What does the writer suggest by saying that planting “photographs well”?',o:['Planting is good publicity for city leaders.',['Trees are easy to take pictures of.','Read the phrase literally and missed the tone'],['Cities should photograph every tree they plant.','Read a comment as advice'],['Planting is done mainly by photographers.','Misread who is doing the action']],e:'The writer contrasts eye-catching planting with dull but important maintenance.',p:'Noticing when a writer means more than the words say'},
+{s:'Purpose of a paragraph',q:'What is the main purpose of the final paragraph?',o:['To replace a common measure of success with a better one',['To introduce a new problem with city trees','Mistook a conclusion for a new topic'],['To repeat how trees cool the air','Confused it with the first paragraph'],['To prove that most city trees die within twenty years','Read a question as a proven fact']],e:'It swaps "how many were planted" for "how many will still be alive".',p:'Labelling what each paragraph does in the argument'},
+{s:'Agreement when words come between',q:'Choose the correct word.<br>The box of old letters ____ in the attic.',o:['is',['are','Matched the verb to "letters" instead of "box"'],['were','Matched a past verb to "letters" instead of "box"'],['be','Used the base form instead of a matching verb']],e:'The subject is "box", which is singular. "Of old letters" only describes it.',p:'Crossing out the words between the subject and the verb'},
+{s:'Parallel structure',q:'Choose the best ending.<br>The job involves answering phones, greeting visitors, and ____.',o:['filing reports',['to file reports','Switched to a "to" form in an -ing list'],['files reports','Switched to a present-tense verb in the list'],['the reports are filed','Switched to a full sentence in the list']],e:'Items in a list should match: answering, greeting, filing.',p:'Checking that every item in a list has the same form'},
+{s:'Semicolons with linking words',q:'Which sentence is punctuated correctly?',o:['The road was closed; however, we arrived on time.',['The road was closed, however, we arrived on time.','Joined two sentences with only commas'],['The road was closed however; we arrived on time.','Put the semicolon after the linking word'],['The road was closed; however we arrived, on time.','Put the comma in the wrong place after the semicolon']],e:'Use a semicolon before "however" and a comma after it when it joins two complete sentences.',p:'Joining sentences with however, therefore and as a result'},
+{s:'Cutting repeated ideas',q:'Which sentence says the idea without repeating it?',o:['We meet every Monday.',['We meet every Monday on a weekly basis.','Missed that "every Monday" already means weekly'],['On Mondays each week we have a weekly meeting.','Missed that the same idea appears more than once'],['Our weekly meetings are held on Mondays every week.','Mistook a longer sentence for a better one']],e:'"Every Monday" already means weekly, so nothing else is needed.',p:'Editing sentences to remove words that add nothing'},
+/* Grades 11-12 */
+{s:'The central disagreement in two texts',q:'What do the two speakers mainly disagree about?',o:['Whether cash should go before everyone has a practical alternative',['Whether bus journeys in Eastfield should be faster','Chose a point both speakers accept'],['Whether reloadable travel cards should be sold at all','Missed that Speaker B supports introducing the cards'],['Whether Norbridge is a better-run town than Eastfield','Chose an example instead of the main issue']],e:'Both want faster buses and accept the cards. They differ on when cash should end.',p:'Listing what two writers agree on before finding where they differ'},
+{s:'What a counterargument implies',q:'What does Speaker B suggest by mentioning Norbridge’s new bus lanes?',o:['The faster journeys may not have been caused by going cash-free.',['Norbridge’s journeys did not really get faster.','Missed that B agrees Norbridge "did become faster"'],['Eastfield should build two new bus lanes as well.','Read a criticism of evidence as a proposal'],['The director made up the six percent figure.','Went further than the text allows']],e:'Two things changed in the same month, so the speed-up could have come from the lanes.',p:'Checking whether another cause could explain the evidence'},
+{s:'Meaning of a phrase in an argument',q:'In Speaker B’s first sentence, who is “the passenger left at the stop”?',o:['Someone who would be shut out by the change',['Someone who arrives too late for the bus','Took the phrase literally'],['Someone who prefers slower buses','Linked it to "speed" and missed the contrast'],['Someone who refuses to pay a fare','Missed that these riders do pay, in cash']],e:'The rest of the speech is about riders who pay in cash and could no longer travel.',p:'Reading on to see how a phrase is explained'},
+{s:'Evaluating an argument',q:'Which weakness in the director’s plan does Speaker B support with a specific figure?',o:['Most shops selling the cards are far from the riders who need them.',['The travel cards will be too expensive for riders.','Chose a likely concern that B never raises'],['Counting and guarding cash is not really costly.','Chose a point of A\'s that B does not challenge'],['Drivers need ten seconds to take each cash fare.','Chose Speaker A\'s evidence instead of B\'s']],e:'Thirty-four of the forty shops are in the town center, while cash users mostly live outside it.',p:'Matching each claim to its evidence, then judging the match'},
+{s:'Sequence of past actions',q:'Choose the correct words.<br>By the time the inspector arrived, the crew ____ the repairs.',o:['had finished',['has finished','Used a present form for something before a past event'],['finishes','Used the present for a past event'],['will finish','Used the future for a past event']],e:'The repairs were finished before another past event, so use "had finished".',p:'Showing which past action came first'},
+{s:'Combining sentences clearly',q:'Which sentence best combines these ideas?<br>The report was long. It was clearly written. The board approved it.',o:['Although the report was long, it was clearly written, and the board approved it.',['The report was long, it was clearly written, the board approved it.','Joined three sentences with only commas'],['The report was long because it was clearly written, so the board approved it.','Created a cause that the ideas do not have'],['Being long, the report, clearly written, the board approved.','Lost the clear order of subject and verb']],e:'"Although" shows the contrast and "and" adds the result, with every part complete.',p:'Combining short sentences with although, while, since and which'},
+{s:'Commas around extra information',q:'The writer has only one brother. Which sentence is correct?',o:['My brother, who lives in Accra, is visiting.',['My brother who lives in Accra, is visiting.','Used only the second comma of the pair'],['My brother, who lives in Accra is visiting.','Used only the first comma of the pair'],['My brother; who lives in Accra; is visiting.','Used semicolons instead of commas']],e:'"Who lives in Accra" is extra information, so it needs a comma on each side.',p:'Removing the extra part to see whether the sentence still works'},
+{s:'Matching tone to purpose',q:'Which sentence best suits a formal letter to a new client?',o:['I am writing to confirm our meeting on Tuesday.',['Just checking we’re still on for Tuesday!','Too casual for a new client'],['Hey, Tuesday’s meeting is happening, right?','Used spoken, informal language'],['It is hereby made known that said meeting shall transpire Tuesday.','Mistook stiff, old-fashioned wording for formal']],e:'It is polite, clear and direct, without slang or old-fashioned wording.',p:'Rewriting one message for a friend, a manager and a client'}
+];
+const N=Q.length,lv=i=>Math.floor(i/8),dm=i=>i%8;
+
+/* ---- text helpers ---- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=s=>s.replace(/\[(?:(\d+) )?((?:[^\[\]\/]|<\/)+)\/((?:[^\[\]\/]|<\/)+)\]/g,(m,w,a,b)=>(w?`<span class="mx">${w}`:'')+`<span class="fr"><b>${a}</b><b>${b}</b></span>`+(w?'</span>':''));
+const plain=s=>String(s).replace(/<br>/g,' ').replace(/<sup>(.*?)<\/sup>/g,(m,a)=>'^'+(a.includes('/')?`(${a})`:a)).replace(/<[^>]+>/g,'').replace(/\[(?:(\d+) )?([^\[\]]+)\/([^\[\]\/]+)\]/g,(m,w,a,b)=>(w?w+' ':'')+(/ /.test(a)?`(${a})`:a)+'/'+b);
+const ot=(q,k)=>k===0?q.o[0]:q.o[k][0];
+const mt=s=>{const m=Math.floor(s/60);return m?`${m} min${s%60?' '+s%60+' s':''}`:`${s} s`};
+const ck=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function order(seed,i){let x=(seed%2147483647+i*7919+17)>>>0;const r=()=>(x=(x*1103515245+12345)&0x7fffffff)/0x7fffffff;for(let k=0;k<5;k++)r();const a=[0,1,2,3];for(let j=3;j>0;j--){const k=Math.floor(r()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+
+/* ---- state ---- */
+let S=null,R=null,clock=null,filter='all',shared=false,fromList=false,rows=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&valid(s)?s:null}catch(e){return null}};
+const valid=s=>s&&typeof s.name==='string'&&Array.isArray(s.a)&&s.a.length===N&&s.a.every(v=>v===null||v==='u'||[0,1,2,3].includes(v))&&Array.isArray(s.t)&&s.t.length===N+1&&(s.w===undefined||typeof s.w==='string')&&s.t.every(Number.isFinite)&&Number.isFinite(s.start);
+const show=v=>{for(const x of['vStart','vTest','vRep','vTutor'])$(x).classList.toggle('hide',x!==v);scrollTo(0,0)};
+let onYes=null;
+function ask(t,b,yes,no,fn){$('mT').textContent=t;$('mB').innerHTML=b;$('mYes').textContent=yes;$('mNo').textContent=no;$('mNo').classList.toggle('hide',!no);onYes=fn;$('modal').classList.remove('hide');$('mYes').focus()}
+$('mNo').onclick=()=>$('modal').classList.add('hide');$('mYes').onclick=()=>{$('modal').classList.add('hide');onYes&&onYes()};
+const words=t=>(String(t||'').match(/[\p{L}\p{N}’'-]+/gu)||[]).length;
+const used=s=>Math.round(s.t.reduce((a,b)=>a+b,0));
+
+/* ---- test ---- */
+$('privacy').textContent=ONLINE?'When you submit, your name, answers and result are sent to Olusegun Ilori at Farrah Tutors.':'Your result stays on this device. Download the PDF at the end and send it to your tutor.';
+$('fStart').onsubmit=e=>{e.preventDefault();const n=$('inName').value.trim();
+ if(n.length<2){$('startErr').textContent='Please type your full name.';$('inName').focus();return}
+ if(!$('inLast').value||!$('inConf').value){$('startErr').textContent='Please answer both questions about your English.';(!$('inLast').value?$('inLast'):$('inConf')).focus();return}
+ S={name:n,last:$('inLast').value,conf:$('inConf').value,when:$('inWhen').value.trim(),a:Array(N).fill(null),t:Array(N+1).fill(0),f:Array(N+1).fill(false),w:'',cur:0,start:Date.now(),done:0};save();run()};
+function run(){show('vTest');$('tWho').textContent=S.name;draw();clearInterval(clock);
+ clock=setInterval(()=>{if(document.hidden||S.done)return;S.t[S.cur]++;tick();if(S.t[S.cur]%5===0)save();
+  if(used(S)>=LIMIT&&!S.over){S.over=true;save();ask('75 minutes have passed','<p>You can keep going. Your report will show how long you took.</p>','Submit now','Keep going',finish)}},1000);tick()}
+function tick(){const l=LIMIT-used(S);$('tTimer').textContent=l>=0?ck(l):'+'+ck(-l);$('tTimer').classList.toggle('low',l<300)}
+function draw(){const i=S.cur,W=i===N,q=Q[i],l=W?4:lv(i),rd=W||dm(i)<4;
+ $('qNum').textContent=W?'Writing task':`Question ${i+1} of ${N}`;$('qCalc').textContent=W?'About 30 minutes':rd?'Reading':'Grammar and editing';
+ $('qPas').classList.toggle('hide',!rd);if(rd&&$('qPas').dataset.l!==String(l)){$('qPas').dataset.l=l;$('qPas').open=true;$('pT').textContent=PASS[l].t;$('pB').innerHTML=PASS[l].b.map(p=>`<p>${p}</p>`).join('')}
+ $('qStem').innerHTML=W?TASK.q+`<p>${TASK.h}</p>`:q.q;$('qOpts').classList.toggle('hide',W);$('qW').classList.toggle('hide',!W);
+ if(W){if($('wr').value!==S.w)$('wr').value=S.w;count()}
+ else $('qOpts').innerHTML=order(S.start,i).map((k,p)=>`<button class="opt${S.a[i]===k?' sel':''}" data-k="${k}" aria-pressed="${S.a[i]===k}"><span class="bub">${L[p]}</span><span>${ot(q,k)}</span></button>`).join('')+`<button class="opt un${S.a[i]==='u'?' sel':''}" data-k="u" aria-pressed="${S.a[i]==='u'}"><span class="bub">?</span><span>I'm not sure yet</span></button>`;
+ $('bPrev').disabled=i===0;$('bNext').textContent=W?'Finish':'Next';$('bFlag').classList.toggle('on',S.f[i]);$('bFlag').textContent=S.f[i]?'Flagged':'Flag';
+ const cells=l=>Array.from({length:8},(_,j)=>{const x=l*8+j,v=S.a[x];return `<button class="cell${v==='u'?' q':v!==null?' ans':''}${x===i?' cur':''}${S.f[x]?' fl':''}" data-i="${x}" aria-label="Question ${x+1}${v==='u'?', not sure':v!==null?', answered':', not answered'}${S.f[x]?', flagged':''}">${x+1}</button>`}).join('');
+ $('sheet').innerHTML=LV.map((_,l)=>`<p class="sec">Set ${l+1}</p><div class="grid">${cells(l)}</div>`).join('')+`<p class="sec">Writing</p><div class="grid"><button class="cell w${S.w.trim()?' ans':''}${W?' cur':''}${S.f[N]?' fl':''}" data-i="${N}">Writing task</button></div>`;
+ $('tProg').textContent=`${S.a.filter(x=>x!==null).length} of ${N} answered`}
+function count(){const n=words(S.w);$('wc').textContent=`${n} word${n===1?'':'s'}. Your work is saved as you type.`}
+$('wr').oninput=()=>{S.w=$('wr').value;save();count()};
+function go(i){if(i<0||i>N)return;S.cur=i;save();draw();scrollTo(0,0);$('qNum').focus({preventScroll:true})}
+$('qOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.a[S.cur]=b.dataset.k==='u'?'u':+b.dataset.k;save();draw();$('qOpts').querySelector('.sel').focus({preventScroll:true})};
+$('sheet').onclick=e=>{const b=e.target.closest('.cell');if(b)go(+b.dataset.i)};
+$('bPrev').onclick=()=>go(S.cur-1);$('bNext').onclick=()=>S.cur===N?submit():go(S.cur+1);
+$('bFlag').onclick=()=>{S.f[S.cur]=!S.f[S.cur];save();draw()};$('bSubmit').onclick=submit;
+function submit(){const b=S.a.filter(x=>x===null).length,f=S.f.filter(Boolean).length;ask('Submit your assessment?',`<p>${b?`${b} question${b>1?'s are':' is'} not answered. `:'You have answered every question. '}${f?`${f} flagged. `:''}${S.w.trim()?'':'The writing task is empty. '}You cannot change answers after you submit.</p>`,'Submit','Go back',finish)}
+function finish(){clearInterval(clock);S.done=Date.now();save();R=S;shared=false;report();send()}
+
+/* ---- analysis: one model for the page, the PDF and the summary ---- */
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function model(r){
+ const ok=r.a.map(v=>v===0),m={ok,score:ok.filter(Boolean).length};m.pct=Math.round(m.score/N*100);
+ m.lv=LV.map((n,l)=>{const s=ok.slice(l*8,l*8+8).filter(Boolean).length;return{n,s,st:s>=6?2:s>=4?1:0}});
+ m.w=0;while(m.w<5&&m.lv[m.w].st===2)m.w++;
+ m.dom=DM.map((n,d)=>{const x=LV.map((_,l)=>ok[l*8+d]),s=x.filter(Boolean).length;let u=0;while(u<5&&x[u])u++;return{n,d,s,u,x,st:s>=4?2:s>=2?1:0}});
+ m.gaps=Q.map((q,i)=>({q,i,l:lv(i),d:dm(i),v:r.a[i],late:Q.some((_,j)=>dm(j)===dm(i)&&j>i&&ok[j])})).filter(g=>!ok[g.i]);
+ m.unsure=r.a.filter(v=>v==='u').length;m.blank=r.a.filter(v=>v===null).length;m.wrong=N-m.score-m.unsure-m.blank;
+ m.label=m.w?LV[m.w-1]:'Below Grades 3–4';
+ const top=m.dom.filter(d=>d.st===2),low=m.dom.filter(d=>d.st===0);
+ m.above=m.lv.map((x,l)=>({...x,l})).filter(x=>x.l>m.w&&x.st===2);
+ m.sum=(m.w===5?'Secure at every level tested, up to Grades 9–10.':m.w?`Secure up to ${LV[m.w-1]}. Teaching should start at ${LV[m.w]}, where the first gaps appear.`:'Not yet secure at Grades 3–4, so teaching should start with short texts and basic sentences.')
+  +(top.length===8?' Strong in every skill area.':top.length?` Strongest in ${lst(top.sort((a,b)=>b.s-a.s).slice(0,3).map(d=>d.n.toLowerCase()))}.`:'')+(low.length===8?' Support is needed in every skill area.':low.length?` Most support needed in ${lst(low.sort((a,b)=>a.s-b.s).slice(0,3).map(d=>d.n.toLowerCase()))}.`:'');
+ m.lvNote='A level is secure at 6 or more out of 8, developing at 4 or 5, and a gap at 3 or fewer. The working level is the highest one reached with every level below it also secure.'+(m.above.length?` ${lst(m.above.map(x=>x.n))} also scored secure, so the learner knows some harder work despite gaps lower down.`:'');
+ m.dom.sort((a,b)=>a.d-b.d);
+ m.str=top.slice().sort((a,b)=>b.s-a.s).map(d=>`${d.n}: ${d.s} out of 5`+(d.u?`, with no gaps up to ${LV[d.u-1]}`:''));
+ m.strRel=!top.length;if(m.strRel)m.str=m.dom.filter(d=>d.s>0).sort((a,b)=>b.s-a.s||b.u-a.u).slice(0,2).map(d=>`${d.n}: ${d.s} out of 5`);
+ m.skills=Q.map((q,i)=>({q,i})).filter(x=>ok[x.i]).sort((a,b)=>lv(b.i)-lv(a.i)||a.i-b.i).slice(0,5).map(x=>`${x.q.s} (${LV[lv(x.i)]})`);
+ const q=ok.slice(0,40),qn=q.filter((v,i)=>v&&dm(i)<4).length,al=m.score-qn;m.quant=qn;m.alg=al;
+ const u=used(r),fast=r.a.map((v,i)=>({v,i})).filter(x=>[1,2,3].includes(x.v)&&r.t[x.i]>0&&r.t[x.i]<10).map(x=>x.i+1),slow=r.t.slice(0,N).map((t,i)=>({t,i})).filter(x=>x.t>=180).map(x=>x.i+1);
+ m.words=words(r.w);m.paras=String(r.w||'').split(/\n+/).filter(x=>x.trim()).length;
+ m.hab=[`Time: ${mt(u)}${u>LIMIT?`, which is ${mt(u-LIMIT)} over the suggested 75 minutes`:', within the suggested 75 minutes'}.`,
+    `Reading: ${qn} out of 20. Grammar and editing: ${al} out of 20.`,
+  m.words?`Writing task: ${m.words} words in ${m.paras} paragraph${m.paras===1?'':'s'}, taking ${mt(r.t[N])}.`:'Writing task: not attempted.',
+  `${m.unsure} marked "not sure", ${m.wrong} answered incorrectly, ${m.blank} left blank.`];
+ if(m.unsure||m.wrong)m.hab.push(m.unsure>m.wrong?'Most missed questions were marked "not sure". This points to topics not yet learned or forgotten, more than to misunderstandings.':'Most missed questions had a wrong answer rather than "not sure". Look for misunderstandings to correct as well as topics to teach.');
+ if(fast.length)m.hab.push(`Answered incorrectly in under 10 seconds: question${fast.length>1?'s':''} ${lst(fast)}. Check whether these were guesses.`);
+ if(slow.length)m.hab.push(`Spent 3 minutes or more on question${slow.length>1?'s':''} ${lst(slow)}.`);
+ m.hab.push(`Before starting, the learner rated their confidence ${r.conf||'(not given)'} and last studied English ${String(r.last||'(not given)').toLowerCase()}.`+(r.when?` GED planned for: ${r.when}.`:''));
+ const ph=(t,w,a)=>({t,w,it:m.gaps.filter(g=>a.includes(g.l))});
+ m.plan=[ph('Step 1: Rebuild the foundations','Reading for the main point and writing correct sentences.',[0,1]),ph('Step 2: Strengthen reading and sentence control','Inference, theme, pronouns and commas.',[2]),ph('Step 3: Build GED-level reading and editing','Judging evidence and arguments, and polishing longer sentences.',[3,4])].filter(p=>p.it.length);
+ m.ready=m.w>=4&&m.lv[4].s>=6?'Ready to move to official-style GED practice with longer passages and timed essays. Use the first lessons to confirm the few gaps listed.':m.w>=3?'Within reach of GED content. Close the gaps from Grade 9 upwards, then begin timed GED practice.':m.w>=2?'The basics are in place. Inference, evidence and sentence control need teaching before full GED practice will be useful.':'Build the foundations first. GED passages are long, so starting on GED papers now would mostly test skills that have not been taught yet.';
+ return m}
+const ST=['Gap','Developing','Strength'],SL=['Gap','Developing','Secure'];
+const why=g=>g.v==='u'?'Marked "not sure": likely not yet learned, or forgotten.':g.v===null?'Left blank.':g.q.o[g.v][1]+'.';
+
+/* ---- report page ---- */
+function report(){const r=R,m=model(r);show('vRep');clearInterval(clock);
+ $('rLvl').textContent=m.label;$('rName').textContent=r.name;$('rSum').textContent=m.sum;
+ $('rFacts').innerHTML=[['Score',`${m.score} / ${N}`],['Percentage',m.pct+'%'],['Time',mt(used(r))],['Not sure or blank',m.unsure+m.blank],['Completed',new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+ const row=(n,d,s,t,st,lab)=>`<div class="row"><div><strong>${n}</strong><small>${d}</small></div><div class="track"><i class="f${st}" style="width:${s/t*100}%"></i></div><b>${s}/${t}</b><span class="st s${st}">${lab}</span></div>`;
+ $('rLv').innerHTML=m.lv.map((x,l)=>row(x.n,LVD[l],x.s,8,x.st,SL[x.st])).join('');$('rLvNote').textContent=m.lvNote;
+ $('rDom').innerHTML=m.dom.map(d=>row(d.n,d.u?`No gaps up to ${LV[d.u-1]}`:'First gap at Grades 3–4',d.s,5,d.st,ST[d.st])).join('');
+ $('rMap').innerHTML=`<thead><tr><th>Skill area</th>${['3–4','5–6','7','8','9–10'].map(g=>`<th scope="col">Gr ${g}</th>`).join('')}</tr></thead><tbody>${DS.map((n,d)=>`<tr><th scope="row">${n}</th>${LV.map((g,l)=>{const v=r.a[l*8+d],c=v===0?2:v==='u'?1:0;return`<td class="s${c}" title="${esc(Q[l*8+d].s)}"><span aria-label="${v===0?'correct':v==='u'?'not sure':v===null?'blank':'incorrect'}">${v===0?'✓':v==='u'?'?':v===null?'–':'✗'}</span></td>`}).join('')}</tr>`).join('')}</tbody>`;
+ const ul=a=>`<ul class="pl">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('rStr').innerHTML=(m.str.length?(m.strRel?'<p style="margin:0">No skill area reached the strength mark yet. The best results were:</p>':'')+ul(m.str):'<p style="margin:0">No correct answers yet, so strengths will need to be explored in the first lesson.</p>')+(m.skills.length?'<p style="margin:14px 0 0"><strong>Hardest skills answered correctly</strong></p>'+ul(m.skills):'');
+ $('rHab').innerHTML=ul(m.hab);
+ $('rGap').innerHTML=m.gaps.length?m.gaps.map(g=>`<div class="gap"><h3>${esc(g.q.s)} <span class="chip">${LV[g.l]}</span></h3><p><b>Q${g.i+1}, ${DM[g.d]}.</b> ${esc(why(g))}${g.late?' Harder work in this area was correct, so this may be a quick fix.':''}</p><p class="note">Practice: ${esc(g.q.p)}.</p></div>`).join(''):'<p style="margin:0">No gaps found at the levels tested.</p>';
+ $('rPlan').innerHTML=`<p style="margin:0 0 6px"><b>GED readiness:</b> ${m.ready}</p>`+m.plan.map(p=>`<div class="gap"><h3>${p.t}</h3><p>${p.w}</p>${ul(p.it.map(g=>g.q.s))}</div>`).join('')+'<p class="note">This assessment does not predict a GED score. Use the official GED Ready practice test nearer the exam. The real GED uses longer passages and a 45-minute essay.</p>';
+ $('rWr').innerHTML=`<p style="margin:0"><b>Task:</b> ${TASK.q}</p><p class="note">${m.words} words, ${m.paras} paragraph${m.paras===1?'':'s'}. This part is marked by the tutor and is not in the score.</p>`+(m.words?`<p class="wt">${esc(r.w)}</p>`:'<p>No response was written.</p>')+`<table class="rub"><thead><tr><th>Tutor marks each from 0 to 2</th><th>Mark</th></tr></thead><tbody>${RUB.map(x=>`<tr><td><b>${x[0]}</b><br>${x[1]}</td><td>&nbsp;/ 2</td></tr>`).join('')}</tbody></table>`;
+ filter='all';[...$('rTabs').children].forEach((b,i)=>b.classList.toggle('on',!i));list();$('bNew').classList.toggle('hide',shared);$('bOther').classList.toggle('hide',shared||!ONLINE);$('bBack').classList.toggle('hide',!fromList);$('msg').textContent=''}
+function list(){const r=R;$('rList').innerHTML=Q.map((q,i)=>{const v=r.a[i],k=v===0;if(filter==='x'&&k||filter==='r'&&!k)return'';
+ return`<article class="rq"><div class="qhead"><span class="qnum">Question ${i+1}</span><span><span class="chip">${LV[lv(i)]}</span> <span class="st s${k?2:v==='u'?1:0}">${k?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect'}</span></span></div><div class="stem">${fr(q.q)}</div>${dm(i)<4?`<p class="note">Passage: ${PASS[lv(i)].t}</p>`:''}${k||v===null||v==='u'?'':`<p>Answer given: ${fr(ot(q,v))}</p>`}<p><b>Correct answer: ${fr(q.o[0])}</b></p><p class="ex">${esc(q.e)}</p></article>`}).join('')||'<p class="note">Nothing to show here.</p>'}
+$('rTabs').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;filter=b.dataset.f;[...$('rTabs').children].forEach(x=>x.classList.toggle('on',x===b));list()};
+
+/* ---- report link: the answers travel in the part after #, which is not sent to the web server ---- */
+const code=r=>[...new TextEncoder().encode(JSON.stringify([r.name,r.last,r.conf,r.when,r.start,r.done,r.a.map(v=>v===null?'-':v).join(''),r.t,r.w||'']))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function decode(h){try{const j=JSON.parse(new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)))));const r={name:String(j[0]).slice(0,60),last:String(j[1]||''),conf:String(j[2]||''),when:String(j[3]||''),start:j[4],done:j[5],a:[...j[6]].map(c=>c==='-'?null:c==='u'?'u':+c),t:j[7],w:String(j[8]||'').slice(0,4000)};return valid(r)&&Number.isFinite(r.done)?r:null}catch(e){return null}}
+const link=r=>location.href.split('#')[0]+'#report-'+code(r);
+function text(r){const m=model(r);return['Farrah Tutors',`GED English Pre-Assessment: ${r.name}`,`Date: ${new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,`Score: ${m.score}/${N} (${m.pct}%)`,`Working level: ${m.label}`,'',m.sum,'','Levels: '+m.lv.map(x=>`${x.n} ${x.s}/8`).join('; '),'Skill areas: '+m.dom.map(d=>`${d.n} ${d.s}/5`).join('; '),m.words?`Writing task: ${m.words} words, to be marked by the tutor`:'Writing task: not attempted',...(ONLINE?['','Full report: '+link(r)]:[])].join('\n')}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text(R));$('msg').textContent='Summary copied.'}catch(e){$('msg').textContent='Copying is blocked here. Download the PDF instead.'}};
+$('bNew').onclick=()=>ask('Start a new attempt?','<p>This clears the current report from this device. Download the PDF first if you need it.</p>','Clear and start','Go back',()=>{try{localStorage.removeItem(KEY)}catch(e){}S=R=null;$('fStart').reset();show('vStart')});
+async function send(){if(!ONLINE||S.sent)return;const m=model(S);try{await fetch(STORE,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:KIND,student:S.name,items:[],mode:'ged',submittedAt:S.done,score:m.score,total:N,pct:m.pct,grade:'Working level: '+m.label,mins:Math.max(1,Math.round(used(S)/60)),code:code(S)})});await fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({date:new Date(S.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),assessment:'GED English Pre-Assessment (Farrah Tutors)',curriculum:`GED English · Writing: ${m.words} words · ${mt(used(S))} · Levels: ${m.lv.map(x=>`${x.n} ${x.s}/8`).join('; ')} · Domains: ${m.dom.map(d=>`${d.n} ${d.s}/5`).join('; ')} · Gaps: ${m.gaps.map(g=>'Q'+(g.i+1)+' '+g.q.s).join('; ')||'none'} · Full report: ${link(S)}`,studentName:S.name,score:`${m.score}/${N} (${m.pct}%)`,readiness:`Working level: ${m.label}`})});S.sent=true;save();$('msg').textContent='Your result has been sent to your tutor.'}catch(e){$('msg').textContent='Your result could not be sent. Download the PDF and send it to your tutor.'}}
+
+/* ---- PDF ---- */
+let lib=null;
+const getLib=()=>lib||(lib=new Promise((y,n)=>{if(window.jspdf)return y(window.jspdf.jsPDF);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>y(window.jspdf.jsPDF);s.onerror=()=>{lib=null;n()};document.head.append(s)}));
+const P=s=>plain(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/▢/g,'__').replace(/π/g,'pi').replace(/[−–—]/g,'-').replace(/…/g,'...').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\n\x20-\x7e\xa0-\xff]/g,'?');
+function pic(src,w,h,bg){return new Promise(y=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);y(c.toDataURL('image/jpeg',.9))}catch(e){y(null)}};im.onerror=()=>y(null);im.src=src})}
+async function pdf(r){const J=await getLib(),d=new J({unit:'mm',format:'a4'}),m=model(r),X=16,W=178,INK=[10,10,10],MU=[85,85,85],RED=[47,111,208],COL=[[199,28,8],[150,98,0],[11,115,64]],BG=[[253,232,229],[255,241,211],[226,246,234]];
+ const logo=await pic($('logo').src,1070,250,'#ffffff');let y=0;
+ const need=h=>{if(y+h>280){d.addPage();y=20}};
+ const tx=(s,o={})=>{const z=o.z||10,h=z*.45;const set=()=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(z);d.setTextColor(...(o.c||INK))};set();for(const l of d.splitTextToSize(P(s),o.w||W-((o.x||X)-X))){need(h);set();d.text(l,o.x||X,y);y+=h}y+=o.a??1.5};
+ const head=(s,k=22)=>{need(k);y+=4;tx(s,{b:1,z:14,a:0});d.setDrawColor(...RED);d.setLineWidth(.7);d.line(X,y-1.5,X+22,y-1.5);y+=5};
+ const bul=(s,o={})=>{const x=(o.x||X);d.setFontSize(10);const n=d.splitTextToSize(P(s),W-(x-X)-5).length;need(n*4.5);d.setFillColor(...RED);d.circle(x+1.2,y-1.2,.8,'F');tx(s,{x:x+5,a:1.6})};
+ const bars=(rows)=>rows.forEach(([n,sub,s,t,st,lab])=>{need(12);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...INK);d.text(P(n),X,y);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(...MU);d.text(P(sub),X,y+4);d.setDrawColor(130,130,130);d.setLineWidth(.25);d.setFillColor(...COL[st]);if(s)d.rect(114,y-2.6,40*s/t,4.6,'F');d.rect(114,y-2.6,40,4.6);d.setFontSize(10);d.setTextColor(...INK);d.text(`${s}/${t}`,158,y+1);d.setFont('helvetica','bold');d.setTextColor(...COL[st]);d.text(lab,194,y+1,{align:'right'});y+=10.5});
+ d.setFillColor(18,57,107);d.rect(0,34,210,2.4,'F');if(logo)d.addImage(logo,'JPEG',X,9,68,15.9);d.setFont('helvetica','italic');d.setFontSize(9);d.setTextColor(...MU);d.text('...where learning meets growth',X+17,29);
+ d.setTextColor(18,57,107);d.setFont('helvetica','bold');d.setFontSize(17);d.text('GED English Pre-Assessment',194,17,{align:'right'});d.setFont('helvetica','normal');d.setFontSize(11);d.text('Learner report',194,24,{align:'right'});
+ y=50;tx(r.name,{b:1,z:20,a:0});tx(`Completed ${new Date(r.done).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}    Time: ${mt(used(r))}`,{c:MU,a:4});
+ d.setFillColor(...RED);d.roundedRect(X,y,72,24,3,3,'F');d.setTextColor(255,255,255);d.setFontSize(10);d.text('Working level',X+6,y+8);d.setFont('helvetica','bold');d.setFontSize(16);d.text(P(m.label),X+6,y+17);
+ d.setFillColor(18,57,107);d.roundedRect(X+76,y,102,24,3,3,'F');d.setFontSize(20);d.text(`${m.score} / ${N}`,X+83,y+15.5);d.setFontSize(12);d.text(m.pct+'%',X+116,y+10);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text(`${m.wrong} incorrect, ${m.unsure} not sure, ${m.blank} blank`,X+116,y+17);y+=33;
+ tx(m.sum,{z:11,a:3});tx('GED readiness: '+m.ready,{z:11,b:1,a:2});
+ head('Grade levels: what the learner can handle',70);bars(m.lv.map((x,l)=>[x.n,LVD[l],x.s,8,x.st,SL[x.st]]));tx(m.lvNote,{z:9,c:MU});
+ d.addPage();y=20;head('Results by skill area');bars(m.dom.map(q=>[q.n,q.u?`No gaps up to ${LV[q.u-1]}`:'First gap at Grades 3-4',q.s,5,q.st,ST[q.st]]));
+ head('Skills map',85);d.setFontSize(9);d.setFont('helvetica','bold');d.setTextColor(...INK);const cx=l=>78+l*23.4;LV.forEach((g,l)=>d.text(P(g),cx(l)+11,y,{align:'center'}));y+=3;
+ DS.forEach((n,k)=>{d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...INK);d.text(n,X,y+5);LV.forEach((g,l)=>{const v=r.a[l*8+k],c=v===0?2:v==='u'?1:0;d.setFillColor(...BG[c]);d.setDrawColor(...COL[c]);d.setLineWidth(.3);d.rect(cx(l),y,22,7.4,'FD');d.setTextColor(...COL[c]);d.setFontSize(8.5);d.text(v===0?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect',cx(l)+11,y+5,{align:'center'})});y+=8.6});y+=4;
+ tx('Each box is one question, so treat a single box as a clue and confirm it in the first lesson.',{z:9,c:MU});
+ head('Strengths',26);if(m.strRel&&m.str.length)tx('No skill area reached the strength mark yet. The best results were:');if(!m.str.length)tx('No correct answers yet. Explore strengths in the first lesson.');m.str.forEach(s=>bul(s));if(m.skills.length){need(16);y+=2;tx('Hardest skills answered correctly',{b:1,a:2});m.skills.forEach(s=>bul(s))}
+ head('How the learner worked',26);m.hab.forEach(s=>bul(s));
+ if(m.gaps.length){head('Gaps, and what likely caused them',34);m.gaps.forEach(g=>{need(21);tx(`${g.q.s}  (${LV[g.l]})`,{b:1,a:.6});tx(`Q${g.i+1}, ${DM[g.d]}. ${why(g)}${g.late?' Harder work in this area was correct, so this may be a quick fix.':''}`,{a:.6});tx(`Practice: ${g.q.p}.`,{c:MU,a:3.4})})}
+ head('Writing task',40);tx(TASK.q,{b:1});tx(`${m.words} words, ${m.paras} paragraph${m.paras===1?'':'s'}. Marked by the tutor and not included in the score.`,{c:MU,a:3});if(m.words)String(r.w).split(/\n+/).filter(x=>x.trim()).forEach(x=>tx(esc(x),{a:2.5}));else tx('No response was written.');
+ need(44);y+=3;tx('Tutor marking (0 to 2 each)',{b:1,a:2});d.setLineWidth(.3);d.setDrawColor(130,130,130);RUB.forEach(x=>{d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...INK);d.rect(X,y-1,W-24,11);d.rect(X+W-24,y-1,24,11);d.text(x[0],X+3,y+3.4);d.text('/ 2',X+W-5,y+6,{align:'right'});d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(...MU);d.text(P(x[1]),X+3,y+7.6);y+=11});y+=6;
+ head('Recommended learning plan',34);if(!m.plan.length)tx('No gaps were found at the levels tested. Move to GED-style practice.');m.plan.forEach(p=>{need(22);tx(p.t,{b:1,z:11,a:.8});tx(p.w,{c:MU,a:2});p.it.forEach(g=>bul(g.q.s));y+=2});
+ tx('This assessment does not predict a GED score. Use the official GED Ready practice test nearer the exam. The real GED uses longer passages and a 45-minute essay.',{z:9,c:MU});
+ d.addPage();y=20;head('Question by question');
+ for(let i=0;i<N;i++){const q=Q[i],v=r.a[i],c=v===0?2:v==='u'?1:0;need(28);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...COL[c]);d.text(v===0?'Correct':v==='u'?'Not sure':v===null?'Blank':'Incorrect',194,y,{align:'right'});tx(`Question ${i+1}  (${LV[lv(i)]}, ${DS[dm(i)]})`,{b:1,a:.8});tx(q.q,{a:.8});
+  if([1,2,3].includes(v))tx('Answer given: '+ot(q,v),{c:COL[0],a:.6});tx('Correct answer: '+q.o[0],{b:1,a:.6});if(v!==0)tx('Why: '+q.e,{z:9.5,c:MU,a:.6});y+=1;d.setDrawColor(190,190,190);d.setLineWidth(.2);d.line(X,y,194,y);y+=6}
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...MU);d.text('Farrah Tutors  |  www.farrahtutors.com  |  contacts@farrahtutors.com',X,291);d.text(`Page ${i} of ${n}`,194,291,{align:'right'})}
+ return d}
+async function makePdf(r,msg){msg.textContent='Preparing the PDF...';try{const d=await pdf(r),name=`Farrah Tutors GED English Report - ${r.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'learner'}.pdf`;
+ if(window.claude?.use){const dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:name,data:d.output('arraybuffer')})}else d.save(name);msg.textContent='PDF ready.'}
+ catch(e){msg.textContent=e?.code==='declined'?'':'The PDF could not be made here. Check your internet connection and try again.'}}
+$('bPdf').onclick=async()=>{const b=$('bPdf');b.disabled=true;await makePdf(R,$('msg'));b.disabled=false};
+
+/* ---- tutor page ---- */
+const pin={get(){try{return sessionStorage.getItem('farrah-ged-pin')||''}catch(e){return''}},set(v){try{v?sessionStorage.setItem('farrah-ged-pin',v):sessionStorage.removeItem('farrah-ged-pin')}catch(e){}}};
+const gate=on=>{$('tGate').classList.toggle('hide',!on);$('tBody').classList.toggle('hide',on)};
+function tutor(){show('vTutor');if(rows.length&&pin.get()){gate(false);listAll()}else{gate(true);if(pin.get())loadAll(pin.get())}}
+async function loadAll(p){const say=t=>{$('tErr').textContent=$('tMsg').textContent=t};
+ if(!ONLINE)return say('The tutor page works on the live website only. This is a preview.');
+ if(!p)return say('Please type your PIN.');say('Loading results...');
+ try{const j=await(await fetch(STORE+'?pin='+encodeURIComponent(p)+'&t='+Date.now())).json();
+  if(!j.ok){pin.set('');gate(true);return say(j.error==='pin'?'That PIN is not right.':'The results could not be read.')}
+  pin.set(p);$('tPin').value='';rows=(j.attempts||[]).filter(a=>a&&a.kind===KIND&&typeof a.code==='string').map(a=>decode(a.code)).filter(Boolean).sort((a,b)=>b.done-a.done);
+  gate(false);listAll();say(`Updated at ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)
+ }catch(e){say('The results could not be reached. Check your internet connection and try again.')}}
+function listAll(){const f=$('tFind').value.trim().toLowerCase(),v=rows.map((r,i)=>({r,i})).filter(x=>x.r.name.toLowerCase().includes(f)),ms=v.map(x=>model(x.r));
+ $('tStats').innerHTML=[['Assessments',v.length],['Average score',v.length?Math.round(ms.reduce((a,m)=>a+m.pct,0)/v.length)+'%':'-'],['Latest',v.length?new Date(v[0].r.done).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'-']].map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('');
+ $('tList').innerHTML=v.map(({r,i},k)=>{const m=ms[k],lo=m.dom.filter(d=>d.st===0).map(d=>d.n);return`<article class="att"><div><h3>${esc(r.name)}</h3><p><b>Working level: ${m.label}</b> | ${m.score}/${N} (${m.pct}%) | ${mt(used(r))} | Writing: ${m.words?m.words+' words':'none'}</p><p class="note">${new Date(r.done).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}${lo.length?' | Biggest gaps: '+lo.join(', '):''}</p></div><div class="acts"><button class="btn pri" data-v="${i}">View report</button><button class="btn" data-p="${i}">PDF</button></div></article>`}).join('')||`<p class="note">${rows.length?'No student matches that name.':'No results yet. They appear here after a student submits. Tap Refresh to check again.'}</p>`}
+$('tGate').onsubmit=e=>{e.preventDefault();loadAll($('tPin').value.trim())};$('tRef').onclick=()=>loadAll(pin.get());$('tFind').oninput=listAll;
+$('tOut').onclick=()=>{pin.set('');rows=[];$('tErr').textContent='';gate(true)};
+document.querySelector('[data-home]').onclick=()=>{location.hash=''};
+$('tList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){R=rows[+b.dataset.v];shared=fromList=true;report()}else{b.disabled=true;makePdf(rows[+b.dataset.p],$('tMsg')).then(()=>b.disabled=false)}};
+$('bBack').onclick=()=>{fromList=false;tutor()};
+
+/* ---- open ---- */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mNo').textContent)$('modal').classList.add('hide')});
+function open(){clearInterval(clock);fromList=false;if(location.hash==='#tutor')return tutor();const h=location.hash.match(/^#report-([0-9a-f]+)$/);if(h){const r=decode(h[1]);if(r){R=r;shared=true;return report()}}
+ S=load();if(S&&S.done){R=S;shared=false;report();send()}else if(S)run();else show('vStart')}
+if(ONLINE)document.querySelectorAll('[data-other]').forEach(x=>x.classList.remove('hide'));
+addEventListener('hashchange',open);open();
+}
+</script>
+</body>
+</html>
